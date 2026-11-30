@@ -296,7 +296,7 @@ const id = (field: string) => `socio-${props.mode}-${field}`;
       <button
         type="submit"
         :disabled="loading || disabled"
-        class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <Save class="h-4 w-4" />
 

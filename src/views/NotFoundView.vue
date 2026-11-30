@@ -27,7 +27,7 @@ const router = useRouter();
 
     <button
       type="button"
-      class="mt-5 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90"
+      class="mt-5 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90"
       @click="router.push('/')"
     >
       Ir al inicio

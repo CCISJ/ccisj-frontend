@@ -441,7 +441,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
     <div>
       <button
         type="button"
-        class="mb-3 flex items-center gap-2 text-base font-medium text-slate-600 transition hover:text-ccisj"
+        class="mb-3 flex items-center gap-2 text-base font-medium text-slate-600 transition hover:text-ccisj-ink"
         @click="goBack"
       >
         <ArrowLeft class="h-4 w-4" />
@@ -630,7 +630,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
                 class="rounded-full border px-3 py-1.5 text-base transition"
                 :class="
                   form.categoriaIds.includes(category.id)
-                    ? 'border-ccisj bg-ccisj-light font-medium text-ccisj'
+                    ? 'border-ccisj bg-ccisj-light font-medium text-ccisj-ink'
                     : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
                 "
                 :title="
@@ -902,7 +902,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
         <button
           type="submit"
           :disabled="saving || (isEdit && !isDirty) || (submitted && hasErrors)"
-          class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Save class="h-4 w-4" />
 

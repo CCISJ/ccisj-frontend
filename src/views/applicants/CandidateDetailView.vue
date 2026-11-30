@@ -284,7 +284,7 @@ watch(() => route.params.id, loadCandidate, { immediate: true });
           <button
             type="button"
             :disabled="openingCv !== null"
-            class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-base font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            class="inline-flex items-center gap-2 rounded-xl bg-exito px-4 py-2 text-base font-semibold text-blanco hover:bg-exito-hover disabled:opacity-50"
             @click="openCv(cv.id)"
           >
             <ExternalLink class="h-4 w-4" />

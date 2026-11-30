@@ -22,6 +22,8 @@ import {
   X,
 } from 'lucide-vue-next';
 
+import ThemeToggle from '@/components/ThemeToggle.vue';
+
 import { useAuthStore } from '@/stores/auth';
 import { useNotificationsStore } from '@/stores/notifications';
 import { useUiStore } from '@/stores/ui';
@@ -255,12 +257,12 @@ onMounted(async () => {
   <!-- Fondo oscuro detrás del panel, solo mientras está abierto en mobile -->
   <div
     v-if="ui.sidebarOpen"
-    class="fixed inset-0 z-40 bg-slate-900/50 lg:hidden"
+    class="fixed inset-0 z-40 bg-black/50 lg:hidden"
     @click="ui.closeSidebar"
   />
 
   <aside
-    class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-ccisj-deep text-white transition-transform lg:translate-x-0"
+    class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-ccisj-deep text-blanco transition-transform lg:translate-x-0"
     :class="ui.sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
   >
     <div class="flex shrink-0 items-start justify-between gap-2 px-6 pb-4 pt-6">
@@ -274,7 +276,7 @@ onMounted(async () => {
 
       <button
         type="button"
-        class="-mr-2 rounded-lg p-2 text-white/80 transition hover:bg-white/10 hover:text-white lg:hidden"
+        class="-mr-2 rounded-lg p-2 text-blanco/80 transition hover:bg-blanco/10 hover:text-blanco lg:hidden"
         aria-label="Cerrar menú"
         @click="ui.closeSidebar"
       >
@@ -303,8 +305,8 @@ onMounted(async () => {
               class="flex min-h-12 items-center gap-3 rounded-xl px-3 text-base transition"
               :class="
                 isCurrent(item)
-                  ? 'bg-white font-bold text-ccisj-deep'
-                  : 'font-medium text-white/90 hover:bg-white/10 hover:text-white'
+                  ? 'bg-white font-bold text-ccisj-heading'
+                  : 'font-medium text-blanco/90 hover:bg-blanco/10 hover:text-blanco'
               "
               :aria-current="isCurrent(item) ? 'page' : undefined"
             >
@@ -315,8 +317,8 @@ onMounted(async () => {
                 class="flex min-h-6 min-w-6 items-center justify-center rounded-full px-2 text-sm font-bold"
                 :class="
                   isCurrent(item)
-                    ? 'bg-ccisj-deep text-white'
-                    : 'bg-white text-ccisj-deep'
+                    ? 'bg-ccisj-deep text-blanco'
+                    : 'bg-white text-ccisj-heading'
                 "
                 :aria-label="`${badgeFor(item)} sin leer`"
               >
@@ -329,11 +331,11 @@ onMounted(async () => {
               v-else
               aria-disabled="true"
               title="Todavía no disponible"
-              class="flex min-h-12 cursor-not-allowed items-center gap-3 rounded-xl px-3 text-base font-medium text-white/50"
+              class="flex min-h-12 cursor-not-allowed items-center gap-3 rounded-xl px-3 text-base font-medium text-blanco/50"
             >
               <component :is="item.icon" class="h-5 w-5 shrink-0" />
               <span class="flex-1">{{ item.label }}</span>
-              <span class="rounded-full bg-white/10 px-2 py-0.5 text-sm">
+              <span class="rounded-full bg-blanco/10 px-2 py-0.5 text-sm">
                 Pronto
               </span>
             </span>
@@ -343,11 +345,11 @@ onMounted(async () => {
     </nav>
 
     <!-- Quién está usando el sistema, y salir -->
-    <div class="shrink-0 border-t border-white/15 px-5 py-4">
+    <div class="shrink-0 border-t border-blanco/15 px-5 py-4">
       <div class="flex items-center gap-3">
         <span
           aria-hidden="true"
-          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ccisj-light font-bold text-ccisj-deep"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ccisj-light font-bold text-ccisj-heading"
         >
           {{ initials }}
         </span>
@@ -363,20 +365,22 @@ onMounted(async () => {
       <div class="mt-3 flex gap-2">
         <RouterLink
           :to="{ name: 'mi-cuenta' }"
-          class="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-white/30 text-base text-white transition hover:bg-white/10"
-          active-class="bg-white/15"
+          class="flex min-h-11 flex-1 items-center justify-center rounded-xl border border-blanco/30 text-base text-blanco transition hover:bg-blanco/10"
+          active-class="bg-blanco/15"
         >
           Mi cuenta
         </RouterLink>
 
         <button
           type="button"
-          class="min-h-11 flex-1 rounded-xl border border-white/30 text-base text-white transition hover:bg-white/10"
+          class="min-h-11 flex-1 rounded-xl border border-blanco/30 text-base text-blanco transition hover:bg-blanco/10"
           @click="handleLogout"
         >
           Cerrar sesión
         </button>
       </div>
+
+      <ThemeToggle sobre-verde class="mt-2 w-full" />
     </div>
   </aside>
 </template>

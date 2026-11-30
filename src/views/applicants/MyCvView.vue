@@ -350,11 +350,11 @@ const input =
   'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-ccisj focus:ring-2 focus:ring-emerald-100';
 const item = 'relative rounded-lg border border-ccisj-line p-4';
 const addButton =
-  'flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-ccisj transition hover:bg-slate-50';
+  'flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-ccisj-ink transition hover:bg-slate-50';
 const removeButton =
   'absolute right-3 top-3 rounded-md p-1 text-slate-600 transition hover:bg-red-50 hover:text-red-600';
 const doneButton =
-  'absolute right-11 top-2 flex items-center gap-1 rounded-md px-2 py-1 text-sm font-semibold text-ccisj transition hover:bg-ccisj-light';
+  'absolute right-11 top-2 flex items-center gap-1 rounded-md px-2 py-1 text-sm font-semibold text-ccisj-ink transition hover:bg-ccisj-light';
 const iconButton =
   'rounded-md p-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900';
 const empty = 'text-base text-slate-600';
@@ -372,7 +372,7 @@ const empty = 'text-base text-slate-600';
           postulás a sus ofertas y, si lo elegiste en
           <RouterLink
             :to="{ name: 'mi-perfil' }"
-            class="font-medium text-ccisj underline"
+            class="font-medium text-ccisj-ink underline"
             >Mi perfil</RouterLink
           >, también te pueden encontrar en la bolsa de candidatos.
         </p>
@@ -382,7 +382,7 @@ const empty = 'text-base text-slate-600';
         v-if="!loading && !loadError"
         type="button"
         :disabled="saving"
-        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         @click="save"
       >
         <LoaderCircle v-if="saving" class="h-4 w-4 animate-spin" />
@@ -410,7 +410,7 @@ const empty = 'text-base text-slate-600';
       <div :class="[card, 'px-5 py-4']">
         <div class="flex items-center justify-between text-base">
           <span class="font-medium text-slate-700">CV completo al</span>
-          <span class="font-semibold text-ccisj">{{ progress }}%</span>
+          <span class="font-semibold text-ccisj-ink">{{ progress }}%</span>
         </div>
 
         <!--
@@ -1021,7 +1021,7 @@ const empty = 'text-base text-slate-600';
         <button
           type="button"
           :disabled="saving"
-          class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           @click="save"
         >
           <LoaderCircle v-if="saving" class="h-4 w-4 animate-spin" />
@@ -1045,7 +1045,7 @@ const empty = 'text-base text-slate-600';
           <button
             type="button"
             :disabled="uploading"
-            class="flex items-center gap-1.5 rounded-lg bg-ccisj px-3 py-1.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
+            class="flex items-center gap-1.5 rounded-lg bg-ccisj px-3 py-1.5 text-sm font-semibold text-blanco transition hover:opacity-90 disabled:opacity-60"
             @click="fileInput?.click()"
           >
             <LoaderCircle v-if="uploading" class="h-3.5 w-3.5 animate-spin" />
@@ -1092,7 +1092,7 @@ const empty = 'text-base text-slate-600';
 
             <button
               type="button"
-              class="flex items-center gap-1 text-sm font-medium text-ccisj hover:underline"
+              class="flex items-center gap-1 text-sm font-medium text-ccisj-ink hover:underline"
               @click="openFile(file)"
             >
               Ver <ExternalLink class="h-3.5 w-3.5" />

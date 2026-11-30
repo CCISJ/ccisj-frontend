@@ -100,7 +100,7 @@ function formatSize(bytes: number) {
       type="file"
       accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
       :required="required"
-      class="block w-full text-base text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-ccisj-light file:px-3 file:py-2 file:text-base file:font-medium file:text-ccisj hover:file:opacity-90"
+      class="block w-full text-base text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-ccisj-light file:px-3 file:py-2 file:text-base file:font-medium file:text-ccisj-ink hover:file:opacity-90"
       @change="onChange"
     />
 

@@ -89,7 +89,7 @@ async function copy() {
 
       <button
         type="button"
-        class="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base font-semibold text-slate-700 transition hover:border-ccisj hover:text-ccisj"
+        class="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base font-semibold text-slate-700 transition hover:border-ccisj hover:text-ccisj-ink"
         @click="start"
       >
         <KeyRound class="h-4 w-4" />
@@ -155,7 +155,7 @@ async function copy() {
 
             <button
               type="button"
-              class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               :disabled="loading"
               @click="generate"
             >
@@ -174,7 +174,7 @@ async function copy() {
 
             <button
               type="button"
-              class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-white transition hover:opacity-90"
+              class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco transition hover:opacity-90"
               @click="close"
             >
               Listo, ya la anoté

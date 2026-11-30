@@ -59,7 +59,7 @@ const detail = computed(() => {
 
       <p
         class="text-xl font-bold"
-        :class="summary.cuotasVencidas > 0 ? 'text-red-700' : 'text-ccisj'"
+        :class="summary.cuotasVencidas > 0 ? 'text-red-700' : 'text-ccisj-ink'"
       >
         <!-- Igual que la lista de socios: al día mientras nada esté vencido. -->
         {{

@@ -221,7 +221,7 @@ onMounted(loadDashboard);
 
           <RouterLink
             to="/socios"
-            class="font-semibold text-ccisj hover:underline"
+            class="font-semibold text-ccisj-ink hover:underline"
           >
             Ver todos en Socios
           </RouterLink>
@@ -242,7 +242,7 @@ onMounted(loadDashboard);
               :style="{ flexGrow: split.sociosPendientes }"
             />
             <span
-              class="bg-red-700"
+              class="bg-peligro"
               :style="{ flexGrow: split.sociosDeudores }"
             />
           </div>
@@ -321,7 +321,7 @@ onMounted(loadDashboard);
                 <td class="px-6 py-3 text-right">
                   <RouterLink
                     :to="{ name: 'socio-detalle', params: { id: member.id } }"
-                    class="font-semibold text-ccisj hover:underline"
+                    class="font-semibold text-ccisj-ink hover:underline"
                   >
                     Ver cuotas
                   </RouterLink>
@@ -351,7 +351,7 @@ onMounted(loadDashboard);
             </h2>
             <RouterLink
               to="/cuotas"
-              class="font-semibold text-ccisj hover:underline"
+              class="font-semibold text-ccisj-ink hover:underline"
             >
               Ir a Cuotas
             </RouterLink>
@@ -405,8 +405,8 @@ onMounted(loadDashboard);
               class="flex min-h-13 items-center justify-between gap-3 rounded-xl px-5 font-semibold transition"
               :class="
                 task.primary
-                  ? 'bg-ccisj text-white hover:bg-ccisj-dark'
-                  : 'border border-slate-300 text-slate-900 hover:border-ccisj hover:text-ccisj'
+                  ? 'bg-ccisj text-blanco hover:bg-ccisj-dark'
+                  : 'border border-slate-300 text-slate-900 hover:border-ccisj hover:text-ccisj-ink'
               "
             >
               {{ task.label }}

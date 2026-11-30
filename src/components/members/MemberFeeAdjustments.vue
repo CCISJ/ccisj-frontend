@@ -28,7 +28,7 @@ const emit = defineEmits<{
 
       <button
         type="button"
-        class="flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 font-semibold text-slate-800 transition hover:border-ccisj hover:text-ccisj"
+        class="flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 font-semibold text-slate-800 transition hover:border-ccisj hover:text-ccisj-ink"
         @click="emit('add')"
       >
         <Plus class="h-4 w-4" />

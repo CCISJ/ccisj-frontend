@@ -51,7 +51,7 @@ const emit = defineEmits<{
       <div class="flex justify-end">
         <button
           type="button"
-          class="rounded-lg bg-ccisj px-5 py-2.5 text-base font-medium text-white transition hover:opacity-90"
+          class="rounded-lg bg-ccisj px-5 py-2.5 text-base font-medium text-blanco transition hover:opacity-90"
           @click="emit('close')"
         >
           Entendido

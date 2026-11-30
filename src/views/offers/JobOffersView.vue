@@ -262,7 +262,7 @@ function details(offer: Offer) {
       <RouterLink
         v-if="isAdmin"
         :to="{ name: 'oferta-nueva' }"
-        class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-5 font-semibold text-white transition hover:bg-ccisj-dark"
+        class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-5 font-semibold text-blanco transition hover:bg-ccisj-dark"
       >
         <Plus class="h-5 w-5" />
         Publicar oferta
@@ -347,14 +347,14 @@ function details(offer: Offer) {
       <p class="text-base text-slate-700">
         <template v-if="usingPreferences">
           Mostrando ofertas de tus rubros:
-          <span class="font-semibold text-ccisj">{{ preferredNames }}</span>
+          <span class="font-semibold text-ccisj-ink">{{ preferredNames }}</span>
         </template>
         <template v-else>Mostrando todas las ofertas</template>
       </p>
 
       <button
         type="button"
-        class="rounded-lg border border-ccisj bg-white px-3 py-1.5 text-base font-semibold text-ccisj transition hover:bg-emerald-50"
+        class="rounded-lg border border-ccisj bg-white px-3 py-1.5 text-base font-semibold text-ccisj-ink transition hover:bg-emerald-50"
         @click="showAll = !showAll"
       >
         {{ usingPreferences ? 'Ver todas' : 'Ver solo mis rubros' }}
@@ -380,7 +380,7 @@ function details(offer: Offer) {
 
       <button
         type="button"
-        class="mt-3 text-base font-medium text-ccisj hover:underline"
+        class="mt-3 text-base font-medium text-ccisj-ink hover:underline"
         @click="loadOffers"
       >
         Intentar de nuevo
@@ -425,7 +425,7 @@ function details(offer: Offer) {
         <button
           v-if="usingPreferences && !hasFilters"
           type="button"
-          class="mt-2 text-base font-medium text-ccisj hover:underline"
+          class="mt-2 text-base font-medium text-ccisj-ink hover:underline"
           @click="showAll = true"
         >
           Ver todas las ofertas
@@ -434,7 +434,7 @@ function details(offer: Offer) {
         <button
           v-else
           type="button"
-          class="mt-2 text-base font-medium text-ccisj hover:underline"
+          class="mt-2 text-base font-medium text-ccisj-ink hover:underline"
           @click="clearFilters"
         >
           Limpiar filtros
@@ -515,7 +515,7 @@ function details(offer: Offer) {
               <span
                 v-for="{ categoria } in offer.categorias"
                 :key="categoria.id"
-                class="rounded-full bg-ccisj-light px-2 py-0.5 text-[11px] font-medium text-ccisj-dark"
+                class="rounded-full bg-ccisj-light px-2 py-0.5 text-[11px] font-medium text-ccisj-ink"
               >
                 {{ categoria.nombre }}
               </span>

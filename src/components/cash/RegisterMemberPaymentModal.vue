@@ -341,7 +341,7 @@ watch(
 
         <button
           type="submit"
-          class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-white transition disabled:opacity-50"
+          class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco transition disabled:opacity-50"
           :disabled="
             submitting || !selectedMemberId || loadingSummary || !feeSummary
           "

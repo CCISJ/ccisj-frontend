@@ -56,7 +56,7 @@ onMounted(async () => {
 
       <div
         v-if="!loading && unreadCount > 0"
-        class="flex min-h-8 items-center justify-center rounded-full bg-green-50 px-3 text-base font-medium text-ccisj"
+        class="flex min-h-8 items-center justify-center rounded-full bg-green-50 px-3 text-base font-medium text-ccisj-ink"
       >
         {{ unreadCount }} sin leer
       </div>
@@ -104,7 +104,7 @@ onMounted(async () => {
                 ? 'bg-amber-100 text-amber-700'
                 : item.leida
                   ? 'bg-slate-100 text-slate-600'
-                  : 'bg-green-100 text-ccisj'
+                  : 'bg-green-100 text-ccisj-ink'
             "
           >
             <TriangleAlert
@@ -150,7 +150,7 @@ onMounted(async () => {
                   <MailOpen
                     v-if="!item.leida"
                     :size="16"
-                    class="text-slate-600 opacity-0 transition group-hover:text-ccisj group-hover:opacity-100"
+                    class="text-slate-600 opacity-0 transition group-hover:text-ccisj-ink group-hover:opacity-100"
                     title="Marcar como leída"
                   />
                 </div>

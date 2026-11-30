@@ -184,7 +184,7 @@ watch(
           <div class="mt-3 flex justify-end">
             <button
               type="button"
-              class="inline-flex items-center gap-2 rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-white transition disabled:opacity-50"
+              class="inline-flex items-center gap-2 rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco transition disabled:opacity-50"
               :disabled="saving"
               @click="addCategory"
             >

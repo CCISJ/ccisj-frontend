@@ -133,7 +133,7 @@ onMounted(async () => {
           ? { name: 'gestion-detalle', params: { id: editingId } }
           : { name: 'gestoria' }
       "
-      class="inline-flex items-center gap-2 font-semibold text-ccisj hover:underline"
+      class="inline-flex items-center gap-2 font-semibold text-ccisj-ink hover:underline"
     >
       <ArrowLeft class="h-5 w-5" />
       {{ editingId ? 'Volver a la gestión' : 'Volver a Gestoría' }}
@@ -215,7 +215,7 @@ onMounted(async () => {
           multiple
           :accept="GESTION_ACCEPT"
           aria-describedby="gestion-archivos-ayuda"
-          class="mt-1 block w-full text-slate-700 file:mr-4 file:min-h-11 file:rounded-xl file:border-0 file:bg-ccisj-light file:px-4 file:font-semibold file:text-ccisj-dark"
+          class="mt-1 block w-full text-slate-700 file:mr-4 file:min-h-11 file:rounded-xl file:border-0 file:bg-ccisj-light file:px-4 file:font-semibold file:text-ccisj-ink"
           @change="onFiles"
         />
         <p id="gestion-archivos-ayuda" class="mt-1 text-sm text-slate-600">
@@ -247,7 +247,7 @@ onMounted(async () => {
         <button
           type="submit"
           :disabled="saving"
-          class="min-h-12 rounded-xl bg-ccisj px-6 font-semibold text-white transition hover:bg-ccisj-dark disabled:opacity-60"
+          class="min-h-12 rounded-xl bg-ccisj px-6 font-semibold text-blanco transition hover:bg-ccisj-dark disabled:opacity-60"
         >
           {{
             saving

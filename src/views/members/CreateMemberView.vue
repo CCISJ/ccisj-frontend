@@ -78,7 +78,7 @@ function verSocio() {
   <div class="space-y-5">
     <div>
       <button
-        class="mb-3 flex items-center gap-2 text-base font-medium text-slate-600 transition hover:text-ccisj"
+        class="mb-3 flex items-center gap-2 text-base font-medium text-slate-600 transition hover:text-ccisj-ink"
         @click="goBack"
       >
         <ArrowLeft class="h-4 w-4" />
@@ -114,7 +114,7 @@ function verSocio() {
       <div class="mt-4 flex flex-wrap gap-2">
         <button
           type="button"
-          class="rounded-lg bg-ccisj px-3.5 py-2 text-base font-semibold text-white transition hover:opacity-90"
+          class="rounded-lg bg-ccisj px-3.5 py-2 text-base font-semibold text-blanco transition hover:opacity-90"
           @click="verSocio"
         >
           Ver ficha del socio

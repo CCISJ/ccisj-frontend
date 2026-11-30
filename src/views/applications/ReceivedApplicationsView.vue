@@ -397,7 +397,7 @@ async function confirmStatusChange() {
 
       <RouterLink
         to="/mis-ofertas"
-        class="mt-4 inline-flex text-base font-medium text-ccisj hover:underline"
+        class="mt-4 inline-flex text-base font-medium text-ccisj-ink hover:underline"
       >
         Ir a Mis ofertas
       </RouterLink>
@@ -471,7 +471,7 @@ async function confirmStatusChange() {
               <td class="px-5 py-3.5 text-center">
                 <FileText
                   v-if="item.cv"
-                  class="mx-auto h-4 w-4 text-ccisj"
+                  class="mx-auto h-4 w-4 text-ccisj-ink"
                   aria-label="Tiene CV"
                 />
 
@@ -493,7 +493,7 @@ async function confirmStatusChange() {
 
                 <button
                   type="button"
-                  class="mt-2 text-base font-medium text-ccisj hover:underline"
+                  class="mt-2 text-base font-medium text-ccisj-ink hover:underline"
                   @click="clearFilters"
                 >
                   Limpiar filtros
@@ -534,7 +534,7 @@ async function confirmStatusChange() {
             class="rounded-lg px-2.5 py-1 transition"
             :class="
               n === page
-                ? 'bg-ccisj-light font-semibold text-ccisj'
+                ? 'bg-ccisj-light font-semibold text-ccisj-ink'
                 : 'hover:bg-slate-100'
             "
             @click="goToPage(n)"

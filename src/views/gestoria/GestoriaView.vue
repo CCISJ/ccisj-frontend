@@ -98,7 +98,7 @@ onMounted(async () => {
       <RouterLink
         v-if="auth.isAdmin"
         :to="{ name: 'gestion-nueva' }"
-        class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-ccisj px-5 font-semibold text-white transition hover:bg-ccisj-dark"
+        class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-ccisj px-5 font-semibold text-blanco transition hover:bg-ccisj-dark"
       >
         <Plus class="h-5 w-5" />
         Nueva gestión
@@ -210,7 +210,7 @@ onMounted(async () => {
               </span>
             </div>
 
-            <p class="mt-1 font-semibold text-ccisj">
+            <p class="mt-1 font-semibold text-ccisj-ink">
               {{ gestion.categoria }}
             </p>
 
