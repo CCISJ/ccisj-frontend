@@ -430,7 +430,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
         class="flex flex-wrap items-center gap-4 rounded-xl border border-ccisj-line bg-white shadow-card p-5"
       >
         <div
-          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ccisj-light text-base font-bold text-ccisj"
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ccisj-light text-base font-bold text-ccisj-ink"
         >
           {{ socio.razonSocial.slice(0, 2).toUpperCase() }}
         </div>
@@ -623,7 +623,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
           <button
             type="submit"
             :disabled="!isDirty || saving || (submitted && hasErrors)"
-            class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Save class="h-4 w-4" />
 

@@ -300,7 +300,7 @@ async function confirmDelete() {
         </button>
 
         <button
-          class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90"
+          class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90"
           @click="handleAddMember"
         >
           <Plus class="h-4 w-4" />
@@ -541,7 +541,7 @@ async function confirmDelete() {
                   <!-- Editar -->
                   <button
                     type="button"
-                    class="rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj"
+                    class="rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj-ink"
                     title="Editar socio"
                     @click="editMember(socio.id)"
                   >
@@ -571,7 +571,7 @@ async function confirmDelete() {
 
                 <button
                   type="button"
-                  class="mt-2 text-base font-medium text-ccisj hover:underline"
+                  class="mt-2 text-base font-medium text-ccisj-ink hover:underline"
                   @click="clearFilters"
                 >
                   Limpiar filtros
@@ -610,7 +610,7 @@ async function confirmDelete() {
             class="rounded-lg px-2.5 py-1 transition"
             :class="
               n === page
-                ? 'bg-ccisj-light font-semibold text-ccisj'
+                ? 'bg-ccisj-light font-semibold text-ccisj-ink'
                 : 'hover:bg-slate-100'
             "
             @click="goToPage(n)"

@@ -121,7 +121,7 @@ function statusClass(fee: Fee) {
     <button
       v-if="hidden > 0 || (limit && expanded)"
       type="button"
-      class="w-full border-t border-ccisj-line px-5 py-3 text-base font-semibold text-ccisj transition hover:bg-slate-50"
+      class="w-full border-t border-ccisj-line px-5 py-3 text-base font-semibold text-ccisj-ink transition hover:bg-slate-50"
       :aria-expanded="expanded"
       @click="expanded = !expanded"
     >

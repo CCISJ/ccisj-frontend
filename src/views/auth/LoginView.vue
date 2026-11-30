@@ -6,6 +6,8 @@ import { useRoute, useRouter } from 'vue-router';
 import logoVerde from '@/assets/CCISJ logo sin fondo - Letras verdes.png';
 import { Eye, EyeOff, LoaderCircle, Lock, Mail } from 'lucide-vue-next';
 
+import ThemeToggle from '@/components/ThemeToggle.vue';
+
 import { useAuthStore } from '@/stores/auth';
 
 const route = useRoute();
@@ -83,7 +85,7 @@ async function handleLogin() {
   <div class="flex min-h-screen bg-slate-50">
     <!-- Panel izquierdo -->
     <section
-      class="hidden w-1/2 flex-col justify-between bg-ccisj-deep p-12 text-white lg:flex"
+      class="hidden w-1/2 flex-col justify-between bg-ccisj-deep p-12 text-blanco lg:flex"
     >
       <div>
         <img
@@ -98,25 +100,28 @@ async function handleLogin() {
           Centro Comercial e Industrial de San José
         </h1>
 
-        <p class="mt-5 text-base leading-relaxed text-white/75">
+        <p class="mt-5 text-base leading-relaxed text-blanco/75">
           Plataforma de gestión para socios, empresas y postulantes.
         </p>
       </div>
 
-      <p class="text-sm text-white">
+      <p class="text-sm text-blanco">
         © 2026 Centro Comercial e Industrial de San José
       </p>
     </section>
 
     <!-- Login -->
-    <section class="flex flex-1 items-center justify-center px-6 py-12">
+    <section
+      class="relative flex flex-1 items-center justify-center px-6 py-12"
+    >
+      <ThemeToggle compacto class="absolute right-4 top-4" />
       <div class="w-full max-w-md">
         <!-- Logo mobile -->
         <div class="mb-10 lg:hidden">
           <img
             :src="logoVerde"
             alt="Centro Comercial e Industrial de San José"
-            class="mx-auto w-52"
+            class="mx-auto w-52 dark:brightness-0 dark:invert"
           />
         </div>
 
@@ -203,7 +208,7 @@ async function handleLogin() {
 
               <button
                 type="button"
-                class="text-sm font-medium text-ccisj hover:underline"
+                class="text-sm font-medium text-ccisj-ink hover:underline"
                 :aria-expanded="showForgotHelp"
                 aria-controls="forgot-help"
                 @click="showForgotHelp = !showForgotHelp"
@@ -267,7 +272,7 @@ async function handleLogin() {
           <button
             type="submit"
             :disabled="loading"
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-ccisj px-4 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-ccisj px-4 py-3 font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
 
@@ -281,7 +286,7 @@ async function handleLogin() {
           ¿Buscás trabajo?
           <RouterLink
             to="/registro"
-            class="font-semibold text-ccisj hover:underline"
+            class="font-semibold text-ccisj-ink hover:underline"
           >
             Registrate acá
           </RouterLink>
@@ -292,7 +297,7 @@ async function handleLogin() {
         <p class="mt-2 text-center text-base text-slate-600">
           <RouterLink
             to="/ofertas"
-            class="font-medium text-slate-600 hover:text-ccisj hover:underline"
+            class="font-medium text-slate-600 hover:text-ccisj-ink hover:underline"
           >
             Ver las ofertas laborales sin ingresar
           </RouterLink>

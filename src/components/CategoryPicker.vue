@@ -38,7 +38,7 @@ function toggle(id: number) {
 
 const chip =
   'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-base font-medium transition disabled:cursor-not-allowed disabled:opacity-60';
-const on = 'border-ccisj bg-ccisj-light text-ccisj';
+const on = 'border-ccisj bg-ccisj-light text-ccisj-ink';
 const off = 'border-slate-200 bg-white text-slate-600 hover:border-slate-300';
 </script>
 
@@ -48,7 +48,7 @@ const off = 'border-slate-200 bg-white text-slate-600 hover:border-slate-300';
       type="button"
       :disabled="disabled"
       :aria-pressed="all"
-      :class="[chip, all ? 'border-ccisj bg-ccisj text-white' : off]"
+      :class="[chip, all ? 'border-ccisj bg-ccisj text-blanco' : off]"
       @click="model = []"
     >
       <Check v-if="all" class="h-3.5 w-3.5" />

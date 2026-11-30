@@ -197,7 +197,7 @@ onMounted(async () => {
       >
         <div class="mb-5 flex items-center gap-3">
           <div
-            class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-50 text-ccisj"
+            class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-50 text-ccisj-ink"
           >
             <Send :size="20" />
           </div>
@@ -371,7 +371,7 @@ onMounted(async () => {
           <button
             type="submit"
             :disabled="sending"
-            class="flex w-full items-center justify-center gap-2 rounded-lg bg-ccisj px-4 py-2.5 text-base font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            class="flex w-full items-center justify-center gap-2 rounded-lg bg-ccisj px-4 py-2.5 text-base font-medium text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Send :size="17" />
 
@@ -385,7 +385,7 @@ onMounted(async () => {
       >
         <div class="shrink-0 border-b border-ccisj-line p-6">
           <div class="flex items-center gap-3">
-            <Bell :size="20" class="text-ccisj" />
+            <Bell :size="20" class="text-ccisj-ink" />
 
             <div>
               <h2 class="font-semibold text-slate-900">Historial</h2>

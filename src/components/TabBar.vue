@@ -51,7 +51,7 @@ async function move(from: number, step: number) {
       class="-mb-px flex min-h-12 shrink-0 items-center gap-2 border-b-[3px] px-4 font-semibold transition"
       :class="
         model === tab.value
-          ? 'border-ccisj text-ccisj'
+          ? 'border-ccisj text-ccisj-ink'
           : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900'
       "
       @click="select(tab.value)"

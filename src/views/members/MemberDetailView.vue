@@ -331,7 +331,7 @@ function goBack() {
   <div class="space-y-5">
     <button
       type="button"
-      class="flex items-center gap-2 text-base font-medium text-slate-600 transition hover:text-ccisj"
+      class="flex items-center gap-2 text-base font-medium text-slate-600 transition hover:text-ccisj-ink"
       @click="goBack"
     >
       <ArrowLeft class="h-4 w-4" />
@@ -374,7 +374,7 @@ function goBack() {
           <RouterLink
             v-if="fullMember.usuario.activo"
             :to="{ name: 'oferta-nueva', query: { socio: socio.id } }"
-            class="flex min-h-11 items-center gap-1.5 rounded-xl px-3 font-semibold text-slate-700 transition hover:bg-white hover:text-ccisj"
+            class="flex min-h-11 items-center gap-1.5 rounded-xl px-3 font-semibold text-slate-700 transition hover:bg-white hover:text-ccisj-ink"
           >
             <Briefcase class="h-4 w-4" />
             Publicar oferta
@@ -382,7 +382,7 @@ function goBack() {
 
           <RouterLink
             :to="{ name: 'socio-editar', params: { id: socio.id } }"
-            class="flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-slate-800 transition hover:border-ccisj hover:text-ccisj"
+            class="flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-slate-800 transition hover:border-ccisj hover:text-ccisj-ink"
           >
             <Pencil class="h-4 w-4" />
             Editar
@@ -390,7 +390,7 @@ function goBack() {
 
           <button
             type="button"
-            class="flex min-h-11 items-center gap-1.5 rounded-xl bg-ccisj px-4 font-semibold max-sm:order-first text-white transition hover:bg-ccisj-dark"
+            class="flex min-h-11 items-center gap-1.5 rounded-xl bg-ccisj px-4 font-semibold max-sm:order-first text-blanco transition hover:bg-ccisj-dark"
             @click="paymentModalOpen = true"
           >
             <Plus class="h-4 w-4" />
@@ -446,7 +446,7 @@ function goBack() {
 
               <button
                 type="button"
-                class="mt-4 font-semibold text-ccisj hover:underline"
+                class="mt-4 font-semibold text-ccisj-ink hover:underline"
                 @click="tab = 'datos'"
               >
                 Ver todos los datos

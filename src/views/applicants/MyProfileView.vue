@@ -308,7 +308,7 @@ const input =
           <button
             type="button"
             :disabled="saving"
-            class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             @click="save"
           >
             <LoaderCircle v-if="saving" class="h-4 w-4 animate-spin" />
@@ -323,7 +323,7 @@ const input =
         <section :class="card">
           <div :class="cardHeader">
             <h2 :class="cardTitle">Mi CV</h2>
-            <span class="text-sm font-semibold text-ccisj">
+            <span class="text-sm font-semibold text-ccisj-ink">
               {{ progress }}% completo
             </span>
           </div>
@@ -350,7 +350,7 @@ const input =
           <div class="border-t border-ccisj-line p-4">
             <RouterLink
               :to="{ name: 'mi-cv' }"
-              class="flex items-center justify-center gap-2 rounded-lg border border-ccisj px-3 py-2 text-base font-semibold text-ccisj transition hover:bg-ccisj-light"
+              class="flex items-center justify-center gap-2 rounded-lg border border-ccisj px-3 py-2 text-base font-semibold text-ccisj-ink transition hover:bg-ccisj-light"
             >
               <FileUser class="h-4 w-4" />
               {{ progress < 100 ? 'Completar mi CV' : 'Editar mi CV' }}

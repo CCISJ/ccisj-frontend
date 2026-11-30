@@ -26,6 +26,24 @@
   --color-ccisj-canvas: #edf1ed;
 
   /*
+   * Colores con un solo uso (modo oscuro, 30/11). Antes `white`, `ccisj` y
+   * algunos rojos y verdes servían para dos cosas: `bg-white` era el fondo de
+   * los paneles y `text-white` la letra sobre un botón verde. En modo oscuro
+   * el fondo cambia y la letra del botón no, así que cada uso tiene su nombre:
+   *
+   * - `blanco`: siempre blanco (letra sobre botones y sobre la barra verde).
+   * - `ccisj-ink`: el verde como letra o enlace; en oscuro se aclara.
+   * - `ccisj-heading`: el verde oscuro de algunos títulos; en oscuro se aclara.
+   * - `peligro`, `exito` y `exito-hover`: fondos llenos de botones y marcas.
+   */
+  --color-blanco: #ffffff;
+  --color-ccisj-ink: #007a37;
+  --color-ccisj-heading: #0d3b24;
+  --color-peligro: oklch(50.5% 0.213 27.518);
+  --color-exito: oklch(50.8% 0.118 165.612);
+  --color-exito-hover: oklch(43.2% 0.095 166.913);
+
+  /*
    * Separación (10/11): con todo blanco y bordes casi invisibles no se veía
    * dónde terminaba cada panel ni cada fila. Los paneles llevan un borde
    * verde grisáceo y una sombra apenas marcada que los despega del fondo; las
@@ -111,6 +129,113 @@ button {
 
 /* El foco siempre visible al navegar con teclado. */
 :focus-visible {
-  outline: 3px solid var(--color-ccisj);
+  outline: 3px solid var(--color-ccisj-ink);
   outline-offset: 2px;
+}
+
+/*
+ * Modo oscuro (30/11). En vez de sumar una variante `dark:` a cada una de las
+ * más de mil clases de color, se cambian los valores de la paleta cuando
+ * `<html>` tiene la clase `dark` (la pone `public/tema.js` antes de pintar y
+ * después `stores/theme.ts`). Así `bg-white` pasa a ser el fondo oscuro de
+ * los paneles y `text-slate-700` una letra clara, sin tocar las pantallas.
+ *
+ * - `slate` se da vuelta: la letra oscura pasa a clara y los fondos claros a
+ *   oscuros. Es una escala propia con un toque verde, para que combine con el
+ *   verde del Centro.
+ * - En rojo, ámbar y verdes se dan vuelta solo los tonos de fondo (50 a 300)
+ *   y los de letra (700 a 900). Los intermedios (400 a 600) quedan igual.
+ * - Los valores van escritos, no con `var()`: intercambiar dos variables que
+ *   se apuntan entre sí sería un ciclo.
+ *
+ * `@custom-variant` queda para los pocos casos que necesitan algo distinto
+ * en oscuro (por ejemplo, el logo).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Ver `apply()` en `stores/theme.ts`: el cambio de modo no se anima. */
+.cambiando-tema,
+.cambiando-tema * {
+  transition: none !important;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-white: #171e1a;
+
+  --color-ccisj-ink: #5fcf8f;
+  --color-ccisj-heading: #cfe9da;
+  --color-ccisj-light: #173a27;
+  --color-ccisj-line: #2f3b34;
+  --color-ccisj-head: #202a24;
+  --color-ccisj-row: #1b231f;
+  --color-ccisj-canvas: #0f1512;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px -2px rgb(0 0 0 / 0.5);
+
+  --color-slate-50: #1e2622;
+  --color-slate-100: #252f2a;
+  --color-slate-200: #34403a;
+  --color-slate-300: #48554e;
+  --color-slate-400: #77837c;
+  --color-slate-500: #939e98;
+  --color-slate-600: #adb7b1;
+  --color-slate-700: #cbd3ce;
+  --color-slate-800: #e2e8e4;
+  --color-slate-900: #eff3f0;
+  --color-slate-950: #f8faf9;
+
+  --color-red-50: oklch(25.8% 0.092 26.042);
+  --color-red-100: oklch(39.6% 0.141 25.723);
+  --color-red-200: oklch(44.4% 0.177 26.899);
+  --color-red-300: oklch(50.5% 0.213 27.518);
+  --color-red-700: oklch(80.8% 0.114 19.571);
+  --color-red-800: oklch(88.5% 0.062 18.334);
+  --color-red-900: oklch(93.6% 0.032 17.717);
+  --color-red-950: oklch(97.1% 0.013 17.38);
+
+  --color-amber-50: oklch(27.9% 0.077 45.635);
+  --color-amber-100: oklch(41.4% 0.112 45.904);
+  --color-amber-200: oklch(47.3% 0.137 46.201);
+  --color-amber-300: oklch(55.5% 0.163 48.998);
+  --color-amber-700: oklch(87.9% 0.169 91.605);
+  --color-amber-800: oklch(92.4% 0.12 95.746);
+  --color-amber-900: oklch(96.2% 0.059 95.617);
+  --color-amber-950: oklch(98.7% 0.022 95.277);
+
+  --color-green-50: oklch(26.6% 0.065 152.934);
+  --color-green-100: oklch(39.3% 0.095 152.535);
+  --color-green-200: oklch(44.8% 0.119 151.328);
+  --color-green-300: oklch(52.7% 0.154 150.069);
+  --color-green-700: oklch(87.1% 0.15 154.449);
+  --color-green-800: oklch(92.5% 0.084 155.995);
+  --color-green-900: oklch(96.2% 0.044 156.743);
+  --color-green-950: oklch(98.2% 0.018 155.826);
+
+  --color-emerald-50: oklch(26.2% 0.051 172.552);
+  --color-emerald-100: oklch(37.8% 0.077 168.94);
+  --color-emerald-200: oklch(43.2% 0.095 166.913);
+  --color-emerald-300: oklch(50.8% 0.118 165.612);
+  --color-emerald-700: oklch(84.5% 0.143 164.978);
+  --color-emerald-800: oklch(90.5% 0.093 164.15);
+  --color-emerald-900: oklch(95% 0.052 163.051);
+  --color-emerald-950: oklch(97.9% 0.021 166.113);
+
+  --color-sky-50: oklch(29.3% 0.066 243.157);
+  --color-sky-100: oklch(39.1% 0.09 240.876);
+  --color-sky-200: oklch(44.3% 0.11 240.79);
+  --color-sky-300: oklch(50% 0.134 242.749);
+  --color-sky-700: oklch(82.8% 0.111 230.318);
+  --color-sky-800: oklch(90.1% 0.058 230.902);
+  --color-sky-900: oklch(95.1% 0.026 236.824);
+  --color-sky-950: oklch(97.7% 0.013 236.62);
+
+  --color-blue-50: oklch(28.2% 0.091 267.935);
+  --color-blue-100: oklch(37.9% 0.146 265.522);
+  --color-blue-200: oklch(42.4% 0.199 265.638);
+  --color-blue-300: oklch(48.8% 0.243 264.376);
+  --color-blue-700: oklch(80.9% 0.105 251.813);
+  --color-blue-800: oklch(88.2% 0.059 254.128);
+  --color-blue-900: oklch(93.2% 0.032 255.585);
+  --color-blue-950: oklch(97% 0.014 254.604);
 }

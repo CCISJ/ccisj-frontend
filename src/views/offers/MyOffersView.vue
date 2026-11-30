@@ -285,7 +285,7 @@ const iconButton =
 
       <button
         type="button"
-        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90"
+        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90"
         @click="newOffer"
       >
         <Plus class="h-4 w-4" />
@@ -355,7 +355,7 @@ const iconButton =
 
       <button
         type="button"
-        class="mx-auto mt-4 flex items-center gap-2 rounded-lg bg-ccisj px-3.5 py-2 text-base font-semibold text-white transition hover:opacity-90"
+        class="mx-auto mt-4 flex items-center gap-2 rounded-lg bg-ccisj px-3.5 py-2 text-base font-semibold text-blanco transition hover:opacity-90"
         @click="newOffer"
       >
         <Plus class="h-4 w-4" />
@@ -453,7 +453,7 @@ const iconButton =
                     name: 'postulaciones-recibidas',
                     query: { oferta: offer.id },
                   }"
-                  class="rounded-md px-2 py-1 text-ccisj transition hover:bg-ccisj-light hover:underline"
+                  class="rounded-md px-2 py-1 text-ccisj-ink transition hover:bg-ccisj-light hover:underline"
                   :title="`Ver las postulaciones a ${offer.titulo}`"
                 >
                   {{ offer.postulacionesActivas }}
@@ -483,7 +483,7 @@ const iconButton =
                     type="button"
                     :class="[
                       iconButton,
-                      'hover:bg-ccisj-light hover:text-ccisj',
+                      'hover:bg-ccisj-light hover:text-ccisj-ink',
                     ]"
                     title="Editar oferta"
                     :aria-label="`Editar ${offer.titulo}`"
@@ -511,7 +511,7 @@ const iconButton =
                     type="button"
                     :class="[
                       iconButton,
-                      'hover:bg-ccisj-light hover:text-ccisj',
+                      'hover:bg-ccisj-light hover:text-ccisj-ink',
                     ]"
                     :title="
                       isExpired(offer)
@@ -551,7 +551,7 @@ const iconButton =
 
                 <button
                   type="button"
-                  class="mt-2 text-base font-medium text-ccisj hover:underline"
+                  class="mt-2 text-base font-medium text-ccisj-ink hover:underline"
                   @click="clearFilters"
                 >
                   Limpiar filtros
@@ -590,7 +590,7 @@ const iconButton =
             class="rounded-lg px-2.5 py-1 transition"
             :class="
               n === page
-                ? 'bg-ccisj-light font-semibold text-ccisj'
+                ? 'bg-ccisj-light font-semibold text-ccisj-ink'
                 : 'hover:bg-slate-100'
             "
             @click="goToPage(n)"

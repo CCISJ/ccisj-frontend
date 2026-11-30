@@ -258,7 +258,7 @@ onMounted(loadData);
         <button
           v-if="configuration"
           type="button"
-          class="flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-slate-800 transition hover:border-ccisj hover:text-ccisj"
+          class="flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-slate-800 transition hover:border-ccisj hover:text-ccisj-ink"
           @click="openConfigurationModal()"
         >
           <Pencil class="h-4 w-4" />
@@ -267,7 +267,7 @@ onMounted(loadData);
 
         <button
           type="button"
-          class="flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-4 font-semibold max-sm:order-first text-white transition hover:bg-ccisj-dark"
+          class="flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-4 font-semibold max-sm:order-first text-blanco transition hover:bg-ccisj-dark"
           @click="showGenerateModal = true"
         >
           <Plus class="h-4 w-4" />
@@ -334,7 +334,7 @@ onMounted(loadData);
 
           <RouterLink
             :to="{ name: 'socios' }"
-            class="font-semibold text-ccisj hover:underline"
+            class="font-semibold text-ccisj-ink hover:underline"
           >
             Ver quiénes deben
           </RouterLink>
@@ -354,7 +354,7 @@ onMounted(loadData);
             :style="{ flexGrow: summary.sociosPendientes }"
           />
           <span
-            class="bg-red-700"
+            class="bg-peligro"
             :style="{ flexGrow: summary.sociosDeudores }"
           />
         </div>
@@ -513,7 +513,7 @@ onMounted(loadData);
                     <button
                       v-if="getConfigurationStatus(item) === 'FUTURO'"
                       type="button"
-                      class="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj"
+                      class="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj-ink"
                       title="Editar valor"
                       @click="openEditConfiguration(item)"
                     >
@@ -585,7 +585,7 @@ onMounted(loadData);
 
           <button
             type="button"
-            class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-white disabled:opacity-50"
+            class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco disabled:opacity-50"
             :disabled="savingConfiguration"
             @click="saveConfiguration"
           >
@@ -638,7 +638,7 @@ onMounted(loadData);
 
           <button
             type="button"
-            class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-white disabled:opacity-50"
+            class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco disabled:opacity-50"
             :disabled="savingEdit"
             @click="saveConfigurationEdit"
           >
@@ -691,7 +691,7 @@ onMounted(loadData);
           <button
             type="button"
             :disabled="generatingFees || !selectedMonth"
-            class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-white disabled:opacity-50"
+            class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco disabled:opacity-50"
             @click="handleGenerateFees"
           >
             {{ generatingFees ? 'Generando...' : 'Confirmar generación' }}

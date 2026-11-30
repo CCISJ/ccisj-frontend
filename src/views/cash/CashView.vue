@@ -241,7 +241,7 @@ onMounted(loadCash);
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          class="flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold text-slate-700 transition hover:bg-white hover:text-ccisj"
+          class="flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold text-slate-700 transition hover:bg-white hover:text-ccisj-ink"
           @click="showCategoriesModal = true"
         >
           <Settings2 class="h-4 w-4" />
@@ -250,7 +250,7 @@ onMounted(loadCash);
 
         <button
           type="button"
-          class="flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-slate-800 transition hover:border-ccisj hover:text-ccisj"
+          class="flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-slate-800 transition hover:border-ccisj hover:text-ccisj-ink"
           @click="showRegisterMemberPaymentModal = true"
         >
           <UserRoundCheck class="h-4 w-4" />
@@ -259,7 +259,7 @@ onMounted(loadCash);
 
         <button
           type="button"
-          class="flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-4 font-semibold max-sm:order-first text-white transition hover:bg-ccisj-dark"
+          class="flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-4 font-semibold max-sm:order-first text-blanco transition hover:bg-ccisj-dark"
           @click="showRegisterModal = true"
         >
           <Plus class="h-4 w-4" />
@@ -291,7 +291,9 @@ onMounted(loadCash);
         <p class="text-base text-slate-600">Balance del mes</p>
         <p
           class="mt-1 text-2xl font-bold"
-          :class="(summary?.balance ?? 0) >= 0 ? 'text-ccisj' : 'text-red-700'"
+          :class="
+            (summary?.balance ?? 0) >= 0 ? 'text-ccisj-ink' : 'text-red-700'
+          "
         >
           {{ money(summary?.balance ?? 0) }}
         </p>
@@ -346,7 +348,7 @@ onMounted(loadCash);
             class="flex min-h-11 items-center gap-2 rounded-lg border px-3 font-semibold transition"
             :class="
               showMoreFilters || extraFilterCount > 0
-                ? 'border-ccisj bg-ccisj-light text-ccisj-dark'
+                ? 'border-ccisj bg-ccisj-light text-ccisj-ink'
                 : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'
             "
             :aria-expanded="showMoreFilters"
@@ -506,7 +508,7 @@ onMounted(loadCash);
                   movement.anulado
                     ? 'text-slate-600 line-through'
                     : movement.tipo === 'INGRESO'
-                      ? 'text-ccisj'
+                      ? 'text-ccisj-ink'
                       : 'text-red-700'
                 "
               >
@@ -538,7 +540,7 @@ onMounted(loadCash);
                   <button
                     v-if="movement.comprobanteUrl"
                     type="button"
-                    class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-ccisj hover:bg-ccisj-light hover:text-ccisj"
+                    class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-ccisj hover:bg-ccisj-light hover:text-ccisj-ink"
                     @click="viewReceipt(movement.id)"
                   >
                     <Eye class="h-3.5 w-3.5" />
@@ -549,7 +551,7 @@ onMounted(loadCash);
                     v-if="!movement.anulado"
                     type="button"
                     :disabled="uploadingReceiptId === movement.id"
-                    class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-ccisj hover:bg-ccisj-light hover:text-ccisj disabled:opacity-50"
+                    class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-ccisj hover:bg-ccisj-light hover:text-ccisj-ink disabled:opacity-50"
                     @click="selectReceipt(movement.id)"
                   >
                     <Paperclip class="h-3.5 w-3.5" />
@@ -571,7 +573,7 @@ onMounted(loadCash);
       <button
         v-if="movements.length > visibleCount"
         type="button"
-        class="w-full border-t border-ccisj-line px-5 py-3 text-base font-semibold text-ccisj transition hover:bg-slate-50"
+        class="w-full border-t border-ccisj-line px-5 py-3 text-base font-semibold text-ccisj-ink transition hover:bg-slate-50"
         @click="visibleCount += PAGE"
       >
         Ver más movimientos ({{ movements.length - visibleCount }} más)
@@ -656,7 +658,7 @@ onMounted(loadCash);
 
           <button
             type="button"
-            class="rounded-lg bg-red-600 px-3.5 py-2 text-base font-semibold text-white transition hover:bg-red-700 disabled:opacity-50"
+            class="rounded-lg bg-red-600 px-3.5 py-2 text-base font-semibold text-blanco transition hover:bg-peligro disabled:opacity-50"
             :disabled="cancelling"
             @click="handleCancelMovement"
           >

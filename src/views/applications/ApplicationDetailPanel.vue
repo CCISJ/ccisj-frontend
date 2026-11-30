@@ -144,7 +144,7 @@ const sectionTitle = 'mb-2 text-sm font-semibold   text-slate-600';
   <Teleport to="body">
     <div class="fixed inset-0 z-40">
       <div
-        class="absolute inset-0 bg-slate-900/30"
+        class="absolute inset-0 bg-black/30"
         @click="!busy && emit('close')"
       />
 
@@ -218,7 +218,7 @@ const sectionTitle = 'mb-2 text-sm font-semibold   text-slate-600';
                   :class="
                     application.estado === estado
                       ? STATUS_ACTIVE_CLASSES[estado]
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-ccisj hover:text-ccisj disabled:opacity-50 disabled:hover:border-slate-200 disabled:hover:text-slate-600'
+                      : 'border-slate-200 bg-white text-slate-600 hover:border-ccisj hover:text-ccisj-ink disabled:opacity-50 disabled:hover:border-slate-200 disabled:hover:text-slate-600'
                   "
                   :disabled="busy || application.estado === estado"
                   :aria-pressed="application.estado === estado"
@@ -246,7 +246,7 @@ const sectionTitle = 'mb-2 text-sm font-semibold   text-slate-600';
 
                 <a
                   :href="`mailto:${application.postulante.usuario.email}`"
-                  class="truncate text-ccisj hover:underline"
+                  class="truncate text-ccisj-ink hover:underline"
                 >
                   {{ application.postulante.usuario.email }}
                 </a>
@@ -258,7 +258,7 @@ const sectionTitle = 'mb-2 text-sm font-semibold   text-slate-600';
                 <a
                   v-if="phoneHref"
                   :href="phoneHref"
-                  class="text-ccisj hover:underline"
+                  class="text-ccisj-ink hover:underline"
                 >
                   {{ application.postulante.telefono }}
                 </a>
@@ -355,7 +355,7 @@ const sectionTitle = 'mb-2 text-sm font-semibold   text-slate-600';
 
                 <button
                   type="button"
-                  class="inline-flex items-center gap-1 text-base font-medium text-ccisj hover:underline"
+                  class="inline-flex items-center gap-1 text-base font-medium text-ccisj-ink hover:underline"
                   @click="openCvFile(file.id)"
                 >
                   Ver

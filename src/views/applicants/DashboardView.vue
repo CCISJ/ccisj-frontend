@@ -138,7 +138,7 @@ const card = 'rounded-xl border border-ccisj-line bg-white shadow-card';
 const cardHeader =
   'flex items-center justify-between gap-3 border-b border-ccisj-line px-5 py-3.5';
 const cardTitle = 'text-base font-semibold text-slate-800';
-const cardLink = 'text-sm font-medium text-ccisj hover:underline';
+const cardLink = 'text-sm font-medium text-ccisj-ink hover:underline';
 </script>
 
 <template>
@@ -157,7 +157,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
 
       <button
         type="button"
-        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90"
+        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90"
         @click="router.push({ name: 'ofertas' })"
       >
         <Search class="h-4 w-4" />
@@ -199,7 +199,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
         :class="
           cvPercent < 100
             ? 'bg-amber-100 text-amber-700'
-            : 'bg-ccisj-light text-ccisj'
+            : 'bg-ccisj-light text-ccisj-ink'
         "
       >
         <FileUser class="h-5 w-5" />
@@ -230,7 +230,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
       </div>
 
       <span
-        class="shrink-0 rounded-lg bg-ccisj px-3 py-1.5 text-sm font-semibold text-white"
+        class="shrink-0 rounded-lg bg-ccisj px-3 py-1.5 text-sm font-semibold text-blanco"
       >
         {{ cvPercent < 100 ? 'Completar' : 'Ver mi CV' }}
       </span>
@@ -283,7 +283,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
 
           <RouterLink
             :to="{ name: 'ofertas' }"
-            class="mt-2 inline-flex text-base font-medium text-ccisj hover:underline"
+            class="mt-2 inline-flex text-base font-medium text-ccisj-ink hover:underline"
           >
             Ver ofertas disponibles
           </RouterLink>
@@ -442,7 +442,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
 
               <span
                 v-if="appliedOfferIds.has(offer.id)"
-                class="shrink-0 rounded-full bg-ccisj-light px-2.5 py-1 text-sm font-medium text-ccisj"
+                class="shrink-0 rounded-full bg-ccisj-light px-2.5 py-1 text-sm font-medium text-ccisj-ink"
               >
                 Ya te postulaste
               </span>

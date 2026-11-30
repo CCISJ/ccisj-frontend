@@ -182,7 +182,7 @@ const closingLabel = computed(() => {
 
       <RouterLink
         :to="{ name: 'ofertas' }"
-        class="mt-3 inline-block text-base font-medium text-ccisj hover:underline"
+        class="mt-3 inline-block text-base font-medium text-ccisj-ink hover:underline"
       >
         Ver las ofertas abiertas
       </RouterLink>
@@ -261,7 +261,7 @@ const closingLabel = computed(() => {
           <span
             v-for="{ categoria } in offer.categorias"
             :key="categoria.id"
-            class="rounded-full bg-ccisj-light px-2.5 py-0.5 text-sm font-medium text-ccisj-dark"
+            class="rounded-full bg-ccisj-light px-2.5 py-0.5 text-sm font-medium text-ccisj-ink"
           >
             {{ categoria.nombre }}
           </span>
@@ -304,7 +304,7 @@ const closingLabel = computed(() => {
 
             <RouterLink
               :to="{ name: 'registro', query: { volver: route.fullPath } }"
-              class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-white transition hover:bg-ccisj-dark"
+              class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-blanco transition hover:bg-ccisj-dark"
             >
               <UserPlus class="h-4 w-4" />
               Crear cuenta para postularme
@@ -328,14 +328,16 @@ const closingLabel = computed(() => {
           v-else-if="alreadyApplied"
           class="flex w-full flex-wrap items-center justify-between gap-3"
         >
-          <p class="flex items-center gap-2 text-base font-medium text-ccisj">
+          <p
+            class="flex items-center gap-2 text-base font-medium text-ccisj-ink"
+          >
             <CheckCircle2 class="h-4 w-4" />
             Ya te postulaste a esta oferta.
           </p>
 
           <RouterLink
             :to="{ name: 'mis-postulaciones' }"
-            class="text-base font-medium text-ccisj hover:underline"
+            class="text-base font-medium text-ccisj-ink hover:underline"
           >
             Ver mis postulaciones
           </RouterLink>
@@ -352,7 +354,7 @@ const closingLabel = computed(() => {
 
           <RouterLink
             :to="{ name: 'mi-cv' }"
-            class="rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-white transition hover:bg-ccisj-dark"
+            class="rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-blanco transition hover:bg-ccisj-dark"
           >
             Completar mi CV
           </RouterLink>
@@ -440,7 +442,7 @@ const closingLabel = computed(() => {
             <button
               type="submit"
               :disabled="applying || selectedCv === ''"
-              class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-white transition hover:bg-ccisj-dark disabled:cursor-not-allowed disabled:opacity-50"
+              class="flex items-center gap-2 rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-blanco transition hover:bg-ccisj-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
               <LoaderCircle v-if="applying" class="h-4 w-4 animate-spin" />
               <Send v-else class="h-4 w-4" />

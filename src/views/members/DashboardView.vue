@@ -201,7 +201,7 @@ const card = 'rounded-xl border border-ccisj-line bg-white shadow-card';
 const cardHeader =
   'flex items-center justify-between gap-3 border-b border-ccisj-line px-5 py-3.5';
 const cardTitle = 'text-base font-semibold text-slate-800';
-const cardLink = 'text-sm font-medium text-ccisj hover:underline';
+const cardLink = 'text-sm font-medium text-ccisj-ink hover:underline';
 </script>
 
 <template>
@@ -220,7 +220,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
 
       <button
         type="button"
-        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90"
+        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90"
         @click="router.push({ name: 'mis-ofertas-nueva' })"
       >
         <Plus class="h-4 w-4" />
@@ -250,7 +250,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
     <section
       v-if="!loading && !failed.applications && newApplications > 0"
       aria-labelledby="por-revisar"
-      class="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-ccisj-deep px-6 py-5 text-white"
+      class="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-ccisj-deep px-6 py-5 text-blanco"
     >
       <h2 id="por-revisar" class="text-xl font-bold">
         {{
@@ -262,7 +262,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
 
       <RouterLink
         :to="{ name: 'postulaciones-recibidas', query: { estado: 'ENVIADA' } }"
-        class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 font-bold text-ccisj-deep transition hover:bg-ccisj-light"
+        class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 font-bold text-ccisj-heading transition hover:bg-ccisj-light"
       >
         {{ newApplications === 1 ? 'Revisarla' : 'Revisarlas' }}
         <ArrowRight class="h-5 w-5" />
@@ -297,7 +297,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
 
         <p
           class="mt-1 text-2xl font-bold tabular-nums"
-          :class="newApplications > 0 ? 'text-ccisj' : 'text-slate-900'"
+          :class="newApplications > 0 ? 'text-ccisj-ink' : 'text-slate-900'"
         >
           {{ loading || failed.applications ? '—' : newApplications }}
         </p>
@@ -498,7 +498,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
 
           <RouterLink
             :to="{ name: 'mis-ofertas-nueva' }"
-            class="mt-2 inline-flex text-base font-medium text-ccisj hover:underline"
+            class="mt-2 inline-flex text-base font-medium text-ccisj-ink hover:underline"
           >
             Publicar una oferta
           </RouterLink>
@@ -558,7 +558,7 @@ const cardLink = 'text-sm font-medium text-ccisj hover:underline';
               class="flex items-center gap-3 px-5 py-3 transition hover:bg-slate-50"
             >
               <span
-                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ccisj-light text-ccisj"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ccisj-light text-ccisj-ink"
               >
                 <component :is="shortcut.icon" class="h-4 w-4" />
               </span>

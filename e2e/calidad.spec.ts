@@ -139,3 +139,62 @@ for (const [rol, { cuenta, rutas }] of Object.entries(PANTALLAS)) {
     });
   });
 }
+
+/*
+ * Modo oscuro (30/11): la misma revisión de axe con el sistema en oscuro. Sin
+ * elección guardada, la página sigue al sistema, así que todas las pantallas
+ * se pintan con la paleta oscura. Es lo que atrapa un texto que en oscuro
+ * queda sin contraste.
+ */
+test.describe('modo oscuro', () => {
+  test.use({ colorScheme: 'dark' });
+
+  test('sin sesión: accesible en oscuro', async ({ page }) => {
+    const problemas: string[] = [];
+
+    for (const ruta of ['/login', '/registro', '/ofertas']) {
+      await abrir(page, ruta);
+      await expect(page.locator('html')).toHaveClass(/dark/);
+
+      for (const problema of await problemasDeAccesibilidad(page)) {
+        problemas.push(`${ruta} → ${problema}`);
+      }
+    }
+
+    expect(problemas).toEqual([]);
+  });
+
+  for (const [rol, { cuenta, rutas }] of Object.entries(PANTALLAS)) {
+    test(`${rol}: ninguna pantalla tiene problemas de accesibilidad graves`, async ({
+      page,
+    }) => {
+      await iniciarSesion(page, cuenta);
+
+      const problemas: string[] = [];
+
+      for (const ruta of rutas) {
+        await abrir(page, ruta);
+        await expect(page.locator('html')).toHaveClass(/dark/);
+
+        for (const problema of await problemasDeAccesibilidad(page)) {
+          problemas.push(`${ruta} → ${problema}`);
+        }
+      }
+
+      expect(problemas).toEqual([]);
+    });
+  }
+
+  test('el botón vuelve a claro y lo recuerda al recargar', async ({
+    page,
+  }) => {
+    await abrir(page, '/login');
+    await expect(page.locator('html')).toHaveClass(/dark/);
+
+    await page.getByRole('button', { name: 'Modo claro' }).click();
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+  });
+});

@@ -119,7 +119,7 @@ const hidden = computed(() => props.payments.length - visible.value.length);
                 <button
                   v-if="payment.movimientoCaja?.comprobanteUrl"
                   type="button"
-                  class="rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj"
+                  class="rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj-ink"
                   title="Ver comprobante"
                   aria-label="Ver comprobante"
                   @click="emit('viewReceipt', payment.movimientoCaja.id)"
@@ -147,7 +147,7 @@ const hidden = computed(() => props.payments.length - visible.value.length);
     <button
       v-if="hidden > 0 || (limit && expanded)"
       type="button"
-      class="w-full border-t border-ccisj-line px-5 py-3 text-base font-semibold text-ccisj transition hover:bg-slate-50"
+      class="w-full border-t border-ccisj-line px-5 py-3 text-base font-semibold text-ccisj-ink transition hover:bg-slate-50"
       :aria-expanded="expanded"
       @click="expanded = !expanded"
     >

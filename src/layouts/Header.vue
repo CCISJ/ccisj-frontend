@@ -37,13 +37,13 @@ const { unreadCount } = storeToRefs(useNotificationsStore());
     <img
       :src="logoVerde"
       alt="Centro Comercial e Industrial de San José"
-      class="h-10 w-auto"
+      class="h-10 w-auto dark:brightness-0 dark:invert"
     />
 
     <RouterLink
       v-if="!auth.isAdmin"
       to="/notificaciones"
-      class="relative ml-auto flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:text-ccisj"
+      class="relative ml-auto flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:text-ccisj-ink"
       :aria-label="
         unreadCount > 0
           ? `Notificaciones, ${unreadCount} sin leer`
@@ -55,7 +55,7 @@ const { unreadCount } = storeToRefs(useNotificationsStore());
       <span
         v-if="unreadCount > 0"
         aria-hidden="true"
-        class="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-red-700 px-1 text-sm font-bold text-white"
+        class="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-peligro px-1 text-sm font-bold text-blanco"
       >
         {{ unreadCount > 99 ? '99+' : unreadCount }}
       </span>

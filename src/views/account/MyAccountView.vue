@@ -301,7 +301,7 @@ const inputClass =
 
             <button
               type="submit"
-              class="rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              class="rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               :disabled="saving"
             >
               {{ saving ? 'Guardando...' : 'Cambiar contraseña' }}

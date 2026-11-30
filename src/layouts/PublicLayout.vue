@@ -4,6 +4,8 @@ import { RouterView, useRoute } from 'vue-router';
 import logoVerde from '@/assets/CCISJ logo sin fondo - Letras verdes.png';
 import { LogIn, UserPlus } from 'lucide-vue-next';
 
+import ThemeToggle from '@/components/ThemeToggle.vue';
+
 const route = useRoute();
 </script>
 
@@ -26,13 +28,15 @@ const route = useRoute();
           <img
             :src="logoVerde"
             alt="Centro Comercial e Industrial de San José"
-            class="h-10 w-auto"
+            class="h-10 w-auto dark:brightness-0 dark:invert"
           />
 
           <span class="sr-only">Inicio de la bolsa de trabajo</span>
         </RouterLink>
 
         <div class="flex items-center gap-2">
+          <ThemeToggle compacto />
+
           <RouterLink
             :to="{ name: 'registro', query: { volver: route.fullPath } }"
             class="flex items-center gap-1.5 rounded-xl px-3 py-2 text-base font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-800"
@@ -43,7 +47,7 @@ const route = useRoute();
 
           <RouterLink
             :to="{ name: 'login', query: { volver: route.fullPath } }"
-            class="flex items-center gap-1.5 rounded-xl bg-ccisj px-4 py-2 text-base font-semibold text-white transition hover:bg-ccisj-dark"
+            class="flex items-center gap-1.5 rounded-xl bg-ccisj px-4 py-2 text-base font-semibold text-blanco transition hover:bg-ccisj-dark"
           >
             <LogIn class="h-4 w-4" />
             Ingresar

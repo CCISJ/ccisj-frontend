@@ -169,7 +169,7 @@ onMounted(load);
   <div class="mx-auto max-w-5xl space-y-6">
     <RouterLink
       :to="{ name: 'gestoria' }"
-      class="inline-flex items-center gap-2 font-semibold text-ccisj hover:underline"
+      class="inline-flex items-center gap-2 font-semibold text-ccisj-ink hover:underline"
     >
       <ArrowLeft class="h-5 w-5" />
       Volver a Gestoría
@@ -189,7 +189,7 @@ onMounted(load);
       >
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div class="min-w-0">
-            <p class="font-semibold text-ccisj">{{ gestion.categoria }}</p>
+            <p class="font-semibold text-ccisj-ink">{{ gestion.categoria }}</p>
             <h1 class="mt-1 text-3xl font-bold text-slate-900">
               {{ gestion.titulo }}
             </h1>
@@ -202,7 +202,7 @@ onMounted(load);
           <div v-if="auth.isAdmin" class="flex flex-wrap gap-2">
             <RouterLink
               :to="{ name: 'gestion-editar', params: { id: gestion.id } }"
-              class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-slate-700 transition hover:border-ccisj hover:text-ccisj"
+              class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-slate-700 transition hover:border-ccisj hover:text-ccisj-ink"
             >
               <Pencil class="h-5 w-5" />
               Editar
@@ -246,7 +246,7 @@ onMounted(load);
             <button
               type="button"
               :disabled="uploading"
-              class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-4 font-semibold text-white transition hover:bg-ccisj-dark disabled:opacity-60"
+              class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-4 font-semibold text-blanco transition hover:bg-ccisj-dark disabled:opacity-60"
               @click="fileInput?.click()"
             >
               <Upload class="h-5 w-5" />
@@ -292,7 +292,7 @@ onMounted(load);
             <button
               type="button"
               :disabled="opening !== null"
-              class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 font-semibold text-slate-700 transition hover:border-ccisj hover:text-ccisj disabled:opacity-60"
+              class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 font-semibold text-slate-700 transition hover:border-ccisj hover:text-ccisj-ink disabled:opacity-60"
               :aria-label="`Abrir ${archivo.nombre}`"
               @click="openFile(archivo)"
             >

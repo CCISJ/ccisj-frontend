@@ -117,7 +117,7 @@ watch(
             class="flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-base font-semibold transition"
             :class="
               type === 'ADICIONAL'
-                ? 'border-ccisj bg-ccisj-light text-ccisj'
+                ? 'border-ccisj bg-ccisj-light text-ccisj-ink'
                 : 'border-slate-200 text-slate-600 hover:border-slate-300'
             "
             @click="type = 'ADICIONAL'"
@@ -131,7 +131,7 @@ watch(
             class="flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-base font-semibold transition"
             :class="
               type === 'DESCUENTO'
-                ? 'border-ccisj bg-ccisj-light text-ccisj'
+                ? 'border-ccisj bg-ccisj-light text-ccisj-ink'
                 : 'border-slate-200 text-slate-600 hover:border-slate-300'
             "
             @click="type = 'DESCUENTO'"
@@ -290,7 +290,7 @@ watch(
         <button
           type="button"
           :disabled="!valid"
-          class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           @click="confirm"
         >
           Agregar ajuste

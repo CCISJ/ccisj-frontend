@@ -15,6 +15,7 @@ import {
 } from 'lucide-vue-next';
 
 import CategoryPicker from '@/components/CategoryPicker.vue';
+import ThemeToggle from '@/components/ThemeToggle.vue';
 
 import {
   PASSWORD_HINT,
@@ -145,7 +146,7 @@ async function handleRegister() {
   <div class="flex min-h-screen bg-slate-50">
     <!-- Panel izquierdo -->
     <section
-      class="hidden w-1/2 flex-col justify-between bg-ccisj-deep p-12 text-white lg:flex"
+      class="hidden w-1/2 flex-col justify-between bg-ccisj-deep p-12 text-blanco lg:flex"
     >
       <div>
         <img
@@ -158,26 +159,29 @@ async function handleRegister() {
       <div class="max-w-lg">
         <h1 class="text-4xl font-bold leading-tight">Bolsa de trabajo</h1>
 
-        <p class="mt-5 text-base leading-relaxed text-white/75">
+        <p class="mt-5 text-base leading-relaxed text-blanco/75">
           Creá tu cuenta para postularte a las ofertas laborales de las empresas
           socias del Centro Comercial e Industrial de San José.
         </p>
       </div>
 
-      <p class="text-sm text-white">
+      <p class="text-sm text-blanco">
         © 2026 Centro Comercial e Industrial de San José
       </p>
     </section>
 
     <!-- Registro -->
-    <section class="flex flex-1 items-center justify-center px-6 py-12">
+    <section
+      class="relative flex flex-1 items-center justify-center px-6 py-12"
+    >
+      <ThemeToggle compacto class="absolute right-4 top-4" />
       <div class="w-full max-w-md">
         <!-- Logo mobile -->
         <div class="mb-10 lg:hidden">
           <img
             :src="logoVerde"
             alt="Centro Comercial e Industrial de San José"
-            class="mx-auto w-52"
+            class="mx-auto w-52 dark:brightness-0 dark:invert"
           />
         </div>
 
@@ -351,7 +355,7 @@ async function handleRegister() {
               <li
                 v-for="check in passwordChecks"
                 :key="check.label"
-                :class="check.ok ? 'text-ccisj' : 'text-slate-600'"
+                :class="check.ok ? 'text-ccisj-ink' : 'text-slate-600'"
               >
                 {{ check.ok ? '✓' : '•' }} {{ check.label }}
               </li>
@@ -417,7 +421,7 @@ async function handleRegister() {
           <button
             type="submit"
             :disabled="loading"
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-ccisj px-4 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-ccisj px-4 py-3 font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
 
@@ -429,7 +433,7 @@ async function handleRegister() {
           ¿Ya tenés cuenta?
           <RouterLink
             to="/login"
-            class="font-semibold text-ccisj hover:underline"
+            class="font-semibold text-ccisj-ink hover:underline"
           >
             Iniciá sesión
           </RouterLink>

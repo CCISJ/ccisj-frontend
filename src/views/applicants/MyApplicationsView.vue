@@ -219,7 +219,7 @@ const withdrawMessage = computed(() => {
 
       <RouterLink
         :to="{ name: 'ofertas' }"
-        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-white transition hover:opacity-90"
+        class="flex items-center gap-2 rounded-xl bg-ccisj px-4 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90"
       >
         <Search class="h-4 w-4" />
         Buscar ofertas
@@ -291,7 +291,7 @@ const withdrawMessage = computed(() => {
 
       <RouterLink
         :to="{ name: 'ofertas' }"
-        class="mt-4 inline-flex text-base font-medium text-ccisj hover:underline"
+        class="mt-4 inline-flex text-base font-medium text-ccisj-ink hover:underline"
       >
         Ver ofertas disponibles
       </RouterLink>
@@ -308,7 +308,7 @@ const withdrawMessage = computed(() => {
 
       <button
         type="button"
-        class="mt-2 text-base font-medium text-ccisj hover:underline"
+        class="mt-2 text-base font-medium text-ccisj-ink hover:underline"
         @click="clearFilters"
       >
         Limpiar filtros
@@ -377,7 +377,7 @@ const withdrawMessage = computed(() => {
           <button
             v-if="item.cv"
             type="button"
-            class="font-medium text-ccisj hover:underline"
+            class="font-medium text-ccisj-ink hover:underline"
             :title="`Abrir ${item.cv.nombreArchivo ?? 'el PDF'}`"
             @click="openCv(item.cv.id)"
           >
@@ -414,7 +414,7 @@ const withdrawMessage = computed(() => {
           <RouterLink
             v-if="item.oferta.estado === 'ACTIVA'"
             :to="{ name: 'oferta-detalle', params: { id: item.oferta.id } }"
-            class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-base font-medium text-ccisj transition hover:border-ccisj hover:bg-ccisj-light/40"
+            class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-base font-medium text-ccisj-ink transition hover:border-ccisj hover:bg-ccisj-light/40"
           >
             <ExternalLink class="h-4 w-4" />
             Ver oferta

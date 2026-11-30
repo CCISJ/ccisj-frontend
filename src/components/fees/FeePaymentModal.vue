@@ -176,7 +176,7 @@ watch(
 
         <button
           type="button"
-          class="rounded-lg bg-ccisj px-4 py-2 text-base font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          class="rounded-lg bg-ccisj px-4 py-2 text-base font-medium text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           :disabled="!valid"
           @click="confirm"
         >

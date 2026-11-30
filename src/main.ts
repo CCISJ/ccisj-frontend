@@ -10,12 +10,15 @@ import router from './router';
 import { setUnauthorizedHandler } from './services/api';
 import { useAuthStore } from './stores/auth';
 import { useNotificationsStore } from './stores/notifications';
+import { useThemeStore } from './stores/theme';
 
 const app = createApp(App);
 const pinia = createPinia();
 
 app.use(pinia);
 app.use(router);
+
+useThemeStore(pinia).init();
 
 // Si el backend rechaza la sesión en medio del uso, se vuelve al login con un
 // aviso en vez de dejar la pantalla llena de errores. Al volver a entrar se
