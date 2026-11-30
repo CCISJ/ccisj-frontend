@@ -13,6 +13,7 @@ import {
 } from '@/services/applicantService';
 
 import type { CandidateDetail } from '@/types/applicants.type';
+import { isCvFile } from '@/types/cv.type';
 
 import { formatMonth, formatPeriod } from '@/utils/date';
 
@@ -257,7 +258,9 @@ watch(() => route.params.id, loadCandidate, { immediate: true });
       <section
         class="rounded-2xl border border-ccisj-line bg-white shadow-card p-6"
       >
-        <h2 class="mb-4 text-lg font-bold text-slate-900">CV en PDF</h2>
+        <h2 class="mb-4 text-lg font-bold text-slate-900">
+          CV y certificados en PDF
+        </h2>
 
         <p v-if="!candidate.cvs.length" class="text-base text-slate-600">
           No tiene archivos PDF cargados.
@@ -274,7 +277,12 @@ watch(() => route.params.id, loadCandidate, { immediate: true });
         >
           <div>
             <p class="font-medium text-slate-800">
-              {{ cv.nombreArchivo || `CV #${cv.id}` }}
+              {{ cv.nombreArchivo || `PDF #${cv.id}` }}
+              <span
+                class="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-sm font-medium text-slate-700"
+              >
+                {{ isCvFile(cv) ? 'CV' : 'Certificado' }}
+              </span>
             </p>
             <p v-if="cv.descripcion" class="text-base text-slate-600">
               {{ cv.descripcion }}

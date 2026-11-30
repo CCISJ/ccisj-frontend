@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-vue-next';
 
+import ApplicationHistory from '@/components/ApplicationHistory.vue';
 import ApplicationStatusBadge from '@/components/ApplicationStatusBadge.vue';
 import ConfirmModal from '@/components/ConfirmModal.vue';
 
@@ -396,6 +397,19 @@ const withdrawMessage = computed(() => {
           <span class="font-medium text-slate-700">Tu mensaje:</span>
           {{ item.observaciones }}
         </p>
+
+        <!-- Historial de estados (RF-39), plegado: casi siempre alcanza con el actual -->
+        <details v-if="(item.historial?.length ?? 0) > 1" class="mt-3">
+          <summary
+            class="cursor-pointer text-base font-medium text-ccisj-ink hover:underline"
+          >
+            Ver historial ({{ item.historial!.length }} cambios)
+          </summary>
+
+          <div class="mt-2 rounded-lg bg-slate-50 px-3 py-3">
+            <ApplicationHistory :historial="item.historial!" applicant />
+          </div>
+        </details>
 
         <div
           v-if="item.oferta.estado === 'ACTIVA' || canWithdraw(item)"

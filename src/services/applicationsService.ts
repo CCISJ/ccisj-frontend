@@ -1,10 +1,16 @@
 import type {
+  AdminApplication,
   MemberApplicationStatus,
   OwnApplication,
   ReceivedApplication,
 } from '@/types/application.type';
 
 import { apiFetch } from './api';
+
+/** Todas las postulaciones, para la administración (RF-37). */
+export function getAllApplications() {
+  return apiFetch<AdminApplication[]>('/postulaciones');
+}
 
 /** Las postulaciones del postulante de la sesión, la más reciente primero. */
 export function getMyApplications() {

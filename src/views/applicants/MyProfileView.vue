@@ -23,6 +23,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useToastStore } from '@/stores/toast';
 
 import type { Cv, ProfileData } from '@/types/cv.type';
+import { isCvFile } from '@/types/cv.type';
 
 const auth = useAuthStore();
 const toast = useToastStore();
@@ -139,7 +140,15 @@ const cvSummary = computed(() => {
     },
     {
       label: 'CV en PDF (opcional)',
-      value: count(cv.value.cvs.length, 'archivo', 'archivos'),
+      value: count(cv.value.cvs.filter(isCvFile).length, 'archivo', 'archivos'),
+    },
+    {
+      label: 'Certificados',
+      value: count(
+        cv.value.cvs.filter((file) => !isCvFile(file)).length,
+        'certificado',
+        'certificados',
+      ),
     },
   ];
 });

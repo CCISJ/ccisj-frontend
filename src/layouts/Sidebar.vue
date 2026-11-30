@@ -102,6 +102,11 @@ const groups = computed<NavGroup[]>(() => {
           items: [
             { label: 'Ofertas laborales', icon: Briefcase, to: '/ofertas' },
             {
+              label: 'Postulaciones',
+              icon: ClipboardList,
+              to: '/postulaciones',
+            },
+            {
               label: 'Buscar candidatos',
               icon: UserRoundSearch,
               to: '/candidatos',

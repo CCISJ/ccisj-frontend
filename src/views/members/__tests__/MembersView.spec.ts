@@ -7,6 +7,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getMembers } from '@/services/membersService';
+import { reactivateAccount } from '@/services/usersService';
 
 import { useAuthStore } from '@/stores/auth';
 
@@ -21,6 +22,10 @@ vi.mock('@/services/membersService', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/membersService')>()),
   getMembers: vi.fn(),
   deleteMember: vi.fn(),
+}));
+
+vi.mock('@/services/usersService', () => ({
+  reactivateAccount: vi.fn(),
 }));
 
 vi.mock('@/utils/csv', async (importOriginal) => ({
@@ -233,6 +238,38 @@ describe('MembersView', () => {
     await wrapper.get('#members-fee-filter').setValue('DEUDOR');
 
     expect(wrapper.get('#members-export').attributes('disabled')).toBeDefined();
+  });
+
+  it('reactiva a un socio dado de baja, avisando que lo cerrado no se reabre (RF-12)', async () => {
+    const baja = {
+      ...member(9, 'Librería Cerrada', AL_DIA),
+      usuario: { id: 109, email: 'socio9@ccisj.uy', activo: false },
+    };
+    vi.mocked(reactivateAccount).mockResolvedValue({ id: 109, activo: true });
+
+    const wrapper = await mountAs('ADMIN', [SOCIOS[0], baja]);
+
+    // Solo el dado de baja tiene el botón.
+    const buttons = wrapper.findAll('[data-test="reactivar"]');
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]!.attributes('aria-label')).toBe(
+      'Reactivar a Librería Cerrada',
+    );
+
+    await buttons[0]!.trigger('click');
+    expect(document.body.textContent).toContain('no se reabren');
+
+    const confirm = [...document.body.querySelectorAll('button')].find(
+      (b) => b.textContent?.trim() === 'Reactivar',
+    );
+    confirm!.click();
+    await flushPromises();
+
+    expect(reactivateAccount).toHaveBeenCalledWith(109);
+    // Vuelve a pedir la lista para mostrarlo activo.
+    expect(getMembers).toHaveBeenCalledTimes(2);
+
+    wrapper.unmount();
   });
 
   it('al directivo no le muestra las cuotas de los demás', async () => {

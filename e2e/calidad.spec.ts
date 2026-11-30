@@ -29,6 +29,7 @@ const PANTALLAS = {
       '/notificaciones',
       '/ofertas',
       '/ofertas/nueva',
+      '/postulaciones',
       '/candidatos',
       '/gestoria',
       '/gestoria/nueva',

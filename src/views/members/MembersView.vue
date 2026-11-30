@@ -9,6 +9,7 @@ import {
   Plus,
   RefreshCw,
   Search,
+  UserCheck,
   UserX,
   X,
 } from 'lucide-vue-next';
@@ -20,6 +21,7 @@ import {
   getMembers,
   isFullMember,
 } from '@/services/membersService';
+import { reactivateAccount } from '@/services/usersService';
 
 import { useAuthStore } from '@/stores/auth';
 import { useToastStore } from '@/stores/toast';
@@ -62,6 +64,7 @@ const router = useRouter();
 type MemberRow = MemberDirectoryEntry & {
   rut?: string;
   activo?: boolean;
+  usuarioId?: number;
   estadoCuotas?: MemberFeeState;
 };
 
@@ -78,6 +81,9 @@ const feeFilter = ref('TODOS');
 const memberToDelete = ref<MemberRow | null>(null);
 const deleting = ref(false);
 
+const memberToReactivate = ref<MemberRow | null>(null);
+const reactivating = ref(false);
+
 const PAGE_SIZE = 10;
 const page = ref(1);
 
@@ -89,7 +95,11 @@ async function loadMembers() {
 
     socios.value = members.map((member) =>
       isFullMember(member)
-        ? { ...member, activo: member.usuario.activo }
+        ? {
+            ...member,
+            activo: member.usuario.activo,
+            usuarioId: member.usuario.id,
+          }
         : member,
     );
   } catch (err) {
@@ -271,6 +281,30 @@ async function confirmDelete() {
   } finally {
     deleting.value = false;
     memberToDelete.value = null;
+  }
+}
+
+/**
+ * Vuelve a habilitar la cuenta de un socio dado de baja (RF-12). Lo que se
+ * cerró en la baja (ofertas, postulaciones) queda como estaba.
+ */
+async function confirmReactivate() {
+  const socio = memberToReactivate.value;
+
+  if (!socio?.usuarioId) return;
+
+  try {
+    reactivating.value = true;
+    await reactivateAccount(socio.usuarioId);
+    toast.success(`${socio.razonSocial} vuelve a estar activo`);
+    await loadMembers();
+  } catch (err) {
+    toast.error(
+      err instanceof Error ? err.message : 'No se pudo reactivar el socio',
+    );
+  } finally {
+    reactivating.value = false;
+    memberToReactivate.value = null;
   }
 }
 </script>
@@ -558,6 +592,19 @@ async function confirmDelete() {
                   >
                     <UserX class="h-4 w-4" />
                   </button>
+
+                  <!-- Reactivar (RF-12) -->
+                  <button
+                    v-else-if="socio.usuarioId"
+                    type="button"
+                    data-test="reactivar"
+                    class="rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj-ink"
+                    title="Reactivar socio"
+                    :aria-label="`Reactivar a ${socio.razonSocial}`"
+                    @click="memberToReactivate = socio"
+                  >
+                    <UserCheck class="h-4 w-4" />
+                  </button>
                 </div>
               </td>
             </tr>
@@ -643,5 +690,18 @@ async function confirmDelete() {
     :loading="deleting"
     @cancel="closeDeleteModal"
     @confirm="confirmDelete"
+  />
+  <ConfirmModal
+    :open="memberToReactivate !== null"
+    title="Reactivar socio"
+    :message="
+      memberToReactivate
+        ? `${memberToReactivate.razonSocial} va a poder volver a entrar al sistema con su contraseña de siempre. Las ofertas que se cerraron y las postulaciones que quedaron finalizadas en la baja no se reabren.`
+        : ''
+    "
+    confirm-text="Reactivar"
+    :loading="reactivating"
+    @cancel="!reactivating && (memberToReactivate = null)"
+    @confirm="confirmReactivate"
   />
 </template>

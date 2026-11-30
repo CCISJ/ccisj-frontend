@@ -32,6 +32,10 @@ export function getCashMovements(filters: CashMovementFilters = {}) {
     params.set('buscar', filters.buscar);
   }
 
+  if (filters.socioId) {
+    params.set('socioId', String(filters.socioId));
+  }
+
   const query = params.toString();
 
   return apiFetch<CashMovement[]>(

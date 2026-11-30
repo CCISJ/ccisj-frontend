@@ -99,5 +99,7 @@ export type CandidateDetail = {
     nombreArchivo: string | null;
     descripcion: string | null;
     fechaActualizacion: string;
+    // CV o certificado (RF-17). Sin el dato, es un CV.
+    tipo?: 'CV' | 'CERTIFICADO';
   }[];
 };
