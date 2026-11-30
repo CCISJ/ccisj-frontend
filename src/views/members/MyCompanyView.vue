@@ -596,8 +596,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
                 empresa. Para iniciar sesión seguís usando
                 <span class="font-medium text-slate-600">{{
                   socio.usuario.email
-                }}</span
-                >.
+                }}</span>.
               </template>
 
               <template v-else-if="item.hint">{{ item.hint }}</template>

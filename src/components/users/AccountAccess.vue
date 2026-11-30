@@ -79,8 +79,7 @@ async function copy() {
 
         <p class="mt-1 text-base text-slate-600">
           Entra al sistema con
-          <span class="font-medium text-slate-800">{{ email }}</span
-          >.
+          <span class="font-medium text-slate-800">{{ email }}</span>.
         </p>
 
         <p class="mt-1 text-base text-slate-600">
@@ -108,8 +107,7 @@ async function copy() {
         <template v-if="!password">
           <p>
             Se va a generar una contraseña nueva para
-            <strong class="text-slate-900">{{ nombre }}</strong
-            >.
+            <strong class="text-slate-900">{{ nombre }}</strong>.
           </p>
 
           <p>
@@ -125,8 +123,8 @@ async function copy() {
         <template v-else>
           <p>
             Entregale esta contraseña a
-            <strong class="text-slate-900">{{ nombre }}</strong
-            >. <strong class="text-slate-900">No se vuelve a mostrar.</strong>
+            <strong class="text-slate-900">{{ nombre }}</strong>.
+            <strong class="text-slate-900">No se vuelve a mostrar.</strong>
           </p>
 
           <p
