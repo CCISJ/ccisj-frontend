@@ -4,7 +4,7 @@ import MyCvView from '@/views/applicants/MyCvView.vue';
 import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getMyCv, saveMyCv } from '@/services/cvService';
+import { getMyCv, saveMyCv, uploadMyCvFiles } from '@/services/cvService';
 
 import type { Cv } from '@/types/cv.type';
 
@@ -12,6 +12,7 @@ vi.mock('@/services/cvService', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/cvService')>()),
   getMyCv: vi.fn(),
   saveMyCv: vi.fn(),
+  uploadMyCvFiles: vi.fn(),
 }));
 
 const CV: Cv = {
@@ -125,5 +126,52 @@ describe('Mi CV: lo cargado se ve resumido', () => {
 
     expect(saveMyCv).toHaveBeenCalled();
     expect(wrapper.find('#experiencia-0-empresa').exists()).toBe(false);
+  });
+
+  it('muestra CV y certificados por separado y sube cada uno con su tipo (RF-17)', async () => {
+    vi.mocked(getMyCv).mockResolvedValue({
+      ...structuredClone(CV),
+      cvs: [
+        {
+          id: 10,
+          nombreArchivo: 'cv-ventas.pdf',
+          descripcion: null,
+          fechaActualizacion: '2026-11-01T00:00:00.000Z',
+          tipo: 'CV',
+        },
+        {
+          id: 11,
+          nombreArchivo: 'curso-excel.pdf',
+          descripcion: null,
+          fechaActualizacion: '2026-11-02T00:00:00.000Z',
+          tipo: 'CERTIFICADO',
+        },
+      ],
+    });
+    vi.mocked(uploadMyCvFiles).mockResolvedValue([]);
+
+    const wrapper = await mountCv();
+
+    const cvSection = wrapper.get('[aria-labelledby="cv-archivos-titulo"]');
+    const certSection = wrapper.get(
+      '[aria-labelledby="cv-certificados-titulo"]',
+    );
+
+    expect(cvSection.text()).toContain('cv-ventas.pdf');
+    expect(cvSection.text()).not.toContain('curso-excel.pdf');
+    expect(certSection.text()).toContain('curso-excel.pdf');
+
+    // "Subir certificado" y elegir un PDF lo manda como certificado.
+    await wrapper.get('[data-test="subir-CERTIFICADO"]').trigger('click');
+
+    const pdf = new File(['%PDF-1.4'], 'titulo.pdf', {
+      type: 'application/pdf',
+    });
+    const input = wrapper.get('#cv-archivos-input');
+    Object.defineProperty(input.element, 'files', { value: [pdf] });
+    await input.trigger('change');
+    await flushPromises();
+
+    expect(uploadMyCvFiles).toHaveBeenCalledWith([pdf], 'CERTIFICADO');
   });
 });

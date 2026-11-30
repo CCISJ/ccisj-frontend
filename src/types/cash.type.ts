@@ -69,4 +69,6 @@ export type CashMovementFilters = {
   tipo?: 'INGRESO' | 'EGRESO';
   categoriaId?: number;
   buscar?: string;
+  // Solo los ingresos por pagos de cuota de ese socio (RF-63).
+  socioId?: number;
 };

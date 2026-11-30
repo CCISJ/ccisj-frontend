@@ -107,6 +107,8 @@ const ACCESO: Record<string, { url: string; entran: Actor[] }> = {
     url: '/postulaciones-recibidas',
     entran: SOCIOS,
   },
+  // RF-37: todas las postulaciones, solo para la administración.
+  postulaciones: { url: '/postulaciones', entran: ['admin'] },
 
   notificaciones: { url: '/notificaciones', entran: CON_SESION },
   'mi-cuenta': { url: '/mi-cuenta', entran: CON_SESION },

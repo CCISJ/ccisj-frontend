@@ -35,10 +35,12 @@ import type {
   CvEducation,
   CvExperience,
   CvFile,
+  CvFileType,
   CvReference,
   EducationType,
   ReferenceType,
 } from '@/types/cv.type';
+import { isCvFile } from '@/types/cv.type';
 
 import { formatDate, todayLocal } from '@/utils/date';
 
@@ -51,6 +53,41 @@ const uploading = ref(false);
 const email = ref('');
 const files = ref<CvFile[]>([]);
 const fileInput = ref<HTMLInputElement | null>(null);
+
+/*
+ * Dos listas de PDF (RF-17): los CV, que se pueden mandar a una oferta, y los
+ * certificados (títulos, cursos, constancias), que acompañan el perfil. Un
+ * solo selector de archivos sirve a las dos: el botón anota qué se sube.
+ */
+const uploadType = ref<CvFileType>('CV');
+
+const fileSections = computed(() => [
+  {
+    tipo: 'CV' as const,
+    id: 'cv-archivos',
+    title: 'Mis CV en PDF',
+    description:
+      'Opcional. Podés tener varios (por ejemplo, uno por rubro) y elegir cuál mandar en cada postulación.',
+    empty: 'Todavía no subiste ningún CV en PDF.',
+    button: 'Subir CV',
+    files: files.value.filter(isCvFile),
+  },
+  {
+    tipo: 'CERTIFICADO' as const,
+    id: 'cv-certificados',
+    title: 'Certificados',
+    description:
+      'Títulos, cursos o constancias que respalden tu CV. Los ven las empresas que te encuentran en la bolsa de candidatos.',
+    empty: 'Todavía no subiste ningún certificado.',
+    button: 'Subir certificado',
+    files: files.value.filter((file) => !isCvFile(file)),
+  },
+]);
+
+function pickFiles(tipo: CvFileType) {
+  uploadType.value = tipo;
+  fileInput.value?.click();
+}
 
 const form = reactive<CvData>({
   nombre: '',
@@ -308,12 +345,15 @@ async function onFilesSelected(event: Event) {
   uploading.value = true;
 
   try {
-    const created = await uploadMyCvFiles(selected);
+    const tipo = uploadType.value;
+    const created = await uploadMyCvFiles(selected, tipo);
 
     files.value = [...created, ...files.value];
-    toast.success(
-      created.length === 1 ? 'CV subido' : `${created.length} CV subidos`,
-    );
+
+    const one = tipo === 'CV' ? 'CV subido' : 'Certificado subido';
+    const many = tipo === 'CV' ? 'CV subidos' : 'certificados subidos';
+
+    toast.success(created.length === 1 ? one : `${created.length} ${many}`);
   } catch (err) {
     toast.error(err instanceof Error ? err.message : 'Error al subir el CV');
   } finally {
@@ -325,17 +365,17 @@ async function openFile(file: CvFile) {
   try {
     await openSignedFile(() => getMyCvFileUrl(file.id));
   } catch (err) {
-    toast.error(err instanceof Error ? err.message : 'Error al abrir el CV');
+    toast.error(err instanceof Error ? err.message : 'Error al abrir el PDF');
   }
 }
 
 async function removeFile(file: CvFile) {
-  if (!window.confirm(`¿Eliminar "${file.nombreArchivo ?? 'CV'}"?`)) return;
+  if (!window.confirm(`¿Eliminar "${file.nombreArchivo ?? 'PDF'}"?`)) return;
 
   try {
     await deleteMyCvFile(file.id);
     files.value = files.value.filter((item) => item.id !== file.id);
-    toast.success('CV eliminado');
+    toast.success(isCvFile(file) ? 'CV eliminado' : 'Certificado eliminado');
   } catch (err) {
     toast.error(err instanceof Error ? err.message : 'Error al eliminar el CV');
   }
@@ -1030,52 +1070,65 @@ const empty = 'text-base text-slate-600';
         </button>
       </div>
 
-      <!-- PDF -->
-      <section :class="card">
+      <!-- PDF: CV y certificados -->
+      <label for="cv-archivos-input" class="sr-only">Subir PDF</label>
+      <input
+        id="cv-archivos-input"
+        ref="fileInput"
+        type="file"
+        accept="application/pdf"
+        multiple
+        class="hidden"
+        @change="onFilesSelected"
+      />
+
+      <section
+        v-for="section in fileSections"
+        :key="section.tipo"
+        :class="card"
+        :aria-labelledby="`${section.id}-titulo`"
+      >
         <div :class="cardHeader">
           <div>
-            <h2 :class="cardTitle">Mis CV en PDF</h2>
+            <h2 :id="`${section.id}-titulo`" :class="cardTitle">
+              {{ section.title }}
+            </h2>
             <p class="text-sm text-slate-600">
-              Opcional. Podés tener varios (por ejemplo, uno por rubro) y elegir
-              cuál mandar en cada postulación. Hasta
-              {{ CV_MAX_FILE_MB }} MB cada uno.
+              {{ section.description }} Hasta {{ CV_MAX_FILE_MB }} MB cada uno.
             </p>
           </div>
 
           <button
             type="button"
+            :data-test="`subir-${section.tipo}`"
             :disabled="uploading"
             class="flex items-center gap-1.5 rounded-lg bg-ccisj px-3 py-1.5 text-sm font-semibold text-blanco transition hover:opacity-90 disabled:opacity-60"
-            @click="fileInput?.click()"
+            @click="pickFiles(section.tipo)"
           >
-            <LoaderCircle v-if="uploading" class="h-3.5 w-3.5 animate-spin" />
+            <LoaderCircle
+              v-if="uploading && uploadType === section.tipo"
+              class="h-3.5 w-3.5 animate-spin"
+            />
             <Upload v-else class="h-3.5 w-3.5" />
-            {{ uploading ? 'Subiendo...' : 'Subir PDF' }}
+            {{
+              uploading && uploadType === section.tipo
+                ? 'Subiendo...'
+                : section.button
+            }}
           </button>
-
-          <label for="cv-archivos" class="sr-only">Subir CV en PDF</label>
-          <input
-            id="cv-archivos"
-            ref="fileInput"
-            type="file"
-            accept="application/pdf"
-            multiple
-            class="hidden"
-            @change="onFilesSelected"
-          />
         </div>
 
         <p
-          v-if="files.length === 0"
+          v-if="section.files.length === 0"
           class="px-5 py-6 text-center"
           :class="empty"
         >
-          Todavía no subiste ningún PDF.
+          {{ section.empty }}
         </p>
 
         <ul v-else class="divide-y divide-ccisj-line">
           <li
-            v-for="file in files"
+            v-for="file in section.files"
             :key="file.id"
             class="flex items-center gap-3 px-5 py-3"
           >
@@ -1083,7 +1136,7 @@ const empty = 'text-base text-slate-600';
 
             <div class="min-w-0 flex-1">
               <p class="truncate text-base font-medium text-slate-800">
-                {{ file.nombreArchivo ?? 'CV' }}
+                {{ file.nombreArchivo ?? 'PDF' }}
               </p>
               <p class="text-sm text-slate-600">
                 Subido el {{ formatDate(file.fechaActualizacion) }}
@@ -1101,7 +1154,7 @@ const empty = 'text-base text-slate-600';
             <button
               type="button"
               class="rounded-md p-1 text-slate-600 transition hover:bg-red-50 hover:text-red-600"
-              aria-label="Eliminar"
+              :aria-label="`Eliminar ${file.nombreArchivo ?? 'PDF'}`"
               @click="removeFile(file)"
             >
               <Trash2 class="h-4 w-4" />

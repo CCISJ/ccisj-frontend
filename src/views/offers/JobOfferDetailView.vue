@@ -30,6 +30,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useToastStore } from '@/stores/toast';
 
 import type { Cv } from '@/types/cv.type';
+import { isCvFile } from '@/types/cv.type';
 import { OFFER_MODALITY_LABELS, type Offer } from '@/types/offer.type';
 
 import { formatDate, uruguayDay } from '@/utils/date';
@@ -54,9 +55,12 @@ const hasFormCv = computed(
     (cv.value.estudios.length > 0 || cv.value.experiencias.length > 0),
 );
 
-/** Lo mismo que exige el backend: un PDF o el formulario con algo. */
+/** Los PDF que se pueden mandar: los CV, no los certificados (RF-17). */
+const pdfCvs = computed(() => cv.value?.cvs.filter(isCvFile) ?? []);
+
+/** Lo mismo que exige el backend: un CV en PDF o el formulario con algo. */
 const canApply = computed(
-  () => !!cv.value && (cv.value.cvs.length > 0 || hasFormCv.value),
+  () => !!cv.value && (pdfCvs.value.length > 0 || hasFormCv.value),
 );
 
 async function loadApplicantData(offerId: number) {
@@ -74,7 +78,7 @@ async function loadApplicantData(offerId: number) {
       (item) => item.oferta.id === offerId && item.estado !== 'RETIRADA',
     );
     // Sin PDF no hay nada que elegir: va el formulario.
-    selectedCv.value = myCv.cvs.length === 0 ? 'NINGUNO' : '';
+    selectedCv.value = myCv.cvs.filter(isCvFile).length === 0 ? 'NINGUNO' : '';
   } catch {
     cv.value = null;
   }
@@ -362,14 +366,14 @@ const closingLabel = computed(() => {
 
         <!-- Formulario de postulación -->
         <form v-else-if="cv" class="w-full space-y-4" @submit.prevent="apply">
-          <fieldset v-if="cv.cvs.length > 0">
+          <fieldset v-if="pdfCvs.length > 0">
             <legend class="mb-2 text-base font-medium text-slate-700">
               ¿Qué CV querés enviar?
             </legend>
 
             <div class="space-y-2">
               <label
-                v-for="file in cv.cvs"
+                v-for="file in pdfCvs"
                 :key="file.id"
                 class="flex cursor-pointer items-center gap-3 rounded-lg border bg-white px-3 py-2.5 text-base transition"
                 :class="

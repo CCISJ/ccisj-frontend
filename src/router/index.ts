@@ -170,6 +170,16 @@ const router = createRouter({
           },
         },
         {
+          // RF-37: la administración consulta todas las postulaciones.
+          path: 'postulaciones',
+          name: 'postulaciones',
+          component: () =>
+            import('@/views/applications/AdminApplicationsView.vue'),
+          meta: {
+            roles: ['ADMIN'],
+          },
+        },
+        {
           path: 'postulaciones-recibidas',
           name: 'postulaciones-recibidas',
           component: () =>

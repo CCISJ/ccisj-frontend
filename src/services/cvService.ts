@@ -1,4 +1,10 @@
-import type { Cv, CvData, CvFile, ProfileData } from '@/types/cv.type';
+import type {
+  Cv,
+  CvData,
+  CvFile,
+  CvFileType,
+  ProfileData,
+} from '@/types/cv.type';
 
 import { apiFetch } from './api';
 
@@ -23,10 +29,11 @@ export function saveMyProfile(data: ProfileData) {
   });
 }
 
-/** Sube uno o varios PDF de una vez. */
-export function uploadMyCvFiles(files: File[]) {
+/** Sube uno o varios PDF de una vez, todos CV o todos certificados. */
+export function uploadMyCvFiles(files: File[], tipo: CvFileType = 'CV') {
   const body = new FormData();
 
+  body.append('tipo', tipo);
   for (const file of files) body.append('archivos', file);
 
   return apiFetch<CvFile[]>('/postulantes/me/cv/archivos', {

@@ -24,6 +24,7 @@ import {
   getSummary,
   uploadCashMovementReceipt,
 } from '@/services/cashService';
+import { getMembers } from '@/services/membersService';
 
 import { useToastStore } from '@/stores/toast';
 
@@ -46,7 +47,11 @@ const filters = ref<CashMovementFilters>({
   tipo: undefined,
   categoriaId: undefined,
   buscar: undefined,
+  socioId: undefined,
 });
+
+/** Para el filtro por socio: nombre de cada uno, también los dados de baja. */
+const members = ref<{ id: number; razonSocial: string }[]>([]);
 const toast = useToastStore();
 const { viewReceipt } = useReceiptViewer();
 
@@ -113,6 +118,18 @@ async function loadCash() {
     movements.value = cashMovements;
     summary.value = cashSummary;
     categories.value = cashCategories;
+
+    // La lista de socios se pide una sola vez; si falla, el filtro no aparece
+    // y el resto de la caja se ve igual.
+    if (members.value.length === 0) {
+      members.value = await getMembers()
+        .then((list) =>
+          list
+            .map(({ id, razonSocial }) => ({ id, razonSocial }))
+            .sort((a, b) => a.razonSocial.localeCompare(b.razonSocial, 'es')),
+        )
+        .catch(() => []);
+    }
   } catch (err) {
     toast.error(
       err instanceof Error
@@ -163,6 +180,7 @@ function clearFilters() {
     tipo: undefined,
     categoriaId: undefined,
     buscar: undefined,
+    socioId: undefined,
   };
 }
 
@@ -185,6 +203,7 @@ const extraFilterCount = computed(
       filters.value.desde,
       filters.value.hasta,
       filters.value.categoriaId,
+      filters.value.socioId,
     ].filter((value) => value !== undefined && value !== '').length,
 );
 
@@ -374,7 +393,7 @@ onMounted(loadCash);
         <div
           v-show="showMoreFilters"
           id="cash-mas-filtros"
-          class="grid gap-3 rounded-lg bg-slate-50 p-4 sm:grid-cols-3"
+          class="grid gap-3 rounded-lg bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           <div>
             <label
@@ -431,6 +450,36 @@ onMounted(loadCash);
                 {{ category.nombre }}
               </option>
             </select>
+          </div>
+
+          <div v-if="members.length > 0">
+            <label
+              for="cash-socio"
+              class="mb-1 block text-sm font-medium text-slate-700"
+            >
+              Socio
+            </label>
+
+            <select
+              id="cash-socio"
+              v-model="filters.socioId"
+              aria-describedby="cash-socio-ayuda"
+              class="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none transition focus:border-ccisj"
+            >
+              <option :value="undefined">Todos</option>
+
+              <option
+                v-for="member in members"
+                :key="member.id"
+                :value="member.id"
+              >
+                {{ member.razonSocial }}
+              </option>
+            </select>
+
+            <p id="cash-socio-ayuda" class="mt-1 text-sm text-slate-600">
+              Muestra solo los pagos de cuota de ese socio.
+            </p>
           </div>
         </div>
       </div>

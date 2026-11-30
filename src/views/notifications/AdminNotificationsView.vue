@@ -458,8 +458,16 @@ onMounted(async () => {
           No se encontraron notificaciones.
         </div>
 
+        <!--
+          Con muchas enviadas la lista se desplaza sola. Sin `tabindex` no se
+          podía mover con el teclado, porque adentro no hay nada enfocable
+          (H-20, axe `scrollable-region-focusable`).
+        -->
         <div
           v-else
+          tabindex="0"
+          role="region"
+          aria-label="Notificaciones enviadas"
           class="min-h-0 flex-1 divide-y divide-ccisj-line overflow-y-auto"
         >
           <article

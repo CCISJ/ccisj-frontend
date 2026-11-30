@@ -43,6 +43,12 @@ export const MEMBER_APPLICATION_STATES = [
 export type MemberApplicationStatus =
   (typeof MEMBER_APPLICATION_STATES)[number];
 
+/** Un paso del historial de una postulación (RF-39). */
+export type ApplicationHistoryEntry = {
+  estado: ApplicationStatus;
+  fecha: string;
+};
+
 // El CV del formulario del postulante, como lo ve la empresa (sin sus PDF ni
 // su elección de aparecer en la bolsa, que es solo de él).
 export type ApplicantCv = Omit<Cv, 'cvs' | 'visibleParaEmpresas'>;
@@ -66,6 +72,31 @@ export type ReceivedApplication = {
   postulante: ApplicantCv;
   // El PDF que eligió mandar a esta oferta; null si no mandó ninguno.
   cv: CvFile | null;
+  // Los estados por los que pasó, del primero al último. Puede faltar si el
+  // backend todavía no lo manda.
+  historial?: ApplicationHistoryEntry[];
+};
+
+/**
+ * Una postulación como la ve la administración (`GET /postulaciones`): todas,
+ * de todas las ofertas (RF-37). Solo lo que usa la pantalla.
+ */
+export type AdminApplication = {
+  id: number;
+  fechaPostulacion: string;
+  estado: ApplicationStatus;
+  oferta: {
+    id: number;
+    titulo: string;
+    estado: OfferStatus;
+  };
+  postulante: {
+    id: number;
+    nombre: string;
+    apellido: string;
+    usuario: { email: string };
+  };
+  historial?: ApplicationHistoryEntry[];
 };
 
 /** Una postulación del postulante de la sesión (`GET /postulaciones/mias`). */
@@ -77,6 +108,8 @@ export type OwnApplication = {
   observaciones: string | null;
   // El PDF que mandó; null si mandó el CV del formulario (o borró el PDF).
   cv: CvFile | null;
+  // Los estados por los que pasó, del primero al último (RF-39).
+  historial?: ApplicationHistoryEntry[];
   oferta: {
     id: number;
     titulo: string;

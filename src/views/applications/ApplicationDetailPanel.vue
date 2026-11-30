@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-vue-next';
 
+import ApplicationHistory from '@/components/ApplicationHistory.vue';
 import ApplicationStatusBadge from '@/components/ApplicationStatusBadge.vue';
 
 import { getReceivedCvFileUrl, openSignedFile } from '@/services/cvService';
@@ -234,6 +235,12 @@ const sectionTitle = 'mb-2 text-sm font-semibold   text-slate-600';
                 notificación.
               </p>
             </template>
+          </section>
+
+          <!-- Historial de estados (RF-39) -->
+          <section v-if="application.historial?.length">
+            <h3 :class="sectionTitle">Historial</h3>
+            <ApplicationHistory :historial="application.historial" />
           </section>
 
           <!-- Contacto -->

@@ -32,13 +32,22 @@ export type CvReference = {
   email: string | null;
 };
 
+export type CvFileType = 'CV' | 'CERTIFICADO';
+
 /** Un PDF subido. Se abre con un enlace firmado que se pide al hacer clic. */
 export type CvFile = {
   id: number;
   nombreArchivo: string | null;
   descripcion: string | null;
   fechaActualizacion: string;
+  // Su CV o un certificado (RF-17). Sin el dato, es un CV.
+  tipo?: CvFileType;
 };
+
+/** Si el PDF es un CV (y no un certificado): solo un CV se manda a una oferta. */
+export function isCvFile(file: Pick<CvFile, 'tipo'>) {
+  return (file.tipo ?? 'CV') === 'CV';
+}
 
 /** El CV completo (`GET /postulantes/me/cv`). */
 export type Cv = {

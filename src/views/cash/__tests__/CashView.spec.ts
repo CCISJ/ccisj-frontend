@@ -12,6 +12,7 @@ import {
   getCashMovements,
   getSummary,
 } from '@/services/cashService';
+import { getMembers } from '@/services/membersService';
 
 vi.mock('@/services/cashService', () => ({
   getCashMovements: vi.fn(),
@@ -22,9 +23,14 @@ vi.mock('@/services/cashService', () => ({
   getCashMovementReceipt: vi.fn(),
 }));
 
+vi.mock('@/services/membersService', () => ({
+  getMembers: vi.fn(),
+}));
+
 describe('CashView', () => {
   beforeEach(() => {
     setActivePinia(createPinia());
+    vi.mocked(getMembers).mockResolvedValue([]);
   });
 
   it('muestra la fecha del movimiento sin correrla un día', async () => {
@@ -63,5 +69,41 @@ describe('CashView', () => {
     expect(wrapper.text()).toContain('Cuota de octubre');
     expect(wrapper.text()).toContain('16/10/2026');
     expect(wrapper.text()).not.toContain('15/10/2026');
+  });
+
+  it('filtra por socio: manda socioId y lo cuenta entre los filtros (RF-63)', async () => {
+    vi.useFakeTimers();
+    vi.mocked(getCashMovements).mockResolvedValue([]);
+    vi.mocked(getSummary).mockResolvedValue({
+      ingresos: 0,
+      egresos: 0,
+      balance: 0,
+    } as never);
+    vi.mocked(getCashCategories).mockResolvedValue([]);
+    vi.mocked(getMembers).mockResolvedValue([
+      { id: 7, razonSocial: 'Zapatería Central' },
+      { id: 3, razonSocial: 'Almacén Doña Rosa' },
+    ] as never);
+
+    const wrapper = mount(CashView);
+    await flushPromises();
+
+    const select = wrapper.get('#cash-socio');
+    // Ordenados por nombre, con "Todos" primero.
+    expect(select.findAll('option').map((o) => o.text())).toEqual([
+      'Todos',
+      'Almacén Doña Rosa',
+      'Zapatería Central',
+    ]);
+
+    await select.setValue(7);
+    await vi.advanceTimersByTimeAsync(400);
+    await flushPromises();
+
+    expect(vi.mocked(getCashMovements).mock.lastCall?.[0]).toMatchObject({
+      socioId: 7,
+    });
+
+    vi.useRealTimers();
   });
 });
