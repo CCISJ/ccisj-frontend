@@ -108,17 +108,21 @@ test('caja filtrada por socio y reactivar un socio dado de baja', async ({
   await page.goto('/caja');
   await page.getByRole('button', { name: /Más filtros/ }).click();
   const socio = page.getByLabel('Socio');
+
+  // El filtro se aplica con una pausa: se espera la respuesta ya filtrada
+  // antes de mirar la tabla, para no leerla a mitad de refresco.
+  const filtrada = page.waitForResponse(
+    (r) =>
+      r.url().includes('/caja/movimientos?') && r.url().includes('socioId='),
+  );
   await socio.selectOption({ label: EMPRESA.nombre });
-  await expect(
-    page.getByRole('cell', { name: /Pago de cuota/ }).first(),
-  ).toBeVisible();
-  // Ningún movimiento manual (sin socio) queda en la lista: cada fila es un
-  // pago de cuota.
+  await filtrada;
+
+  // Ningún movimiento manual (sin socio) queda en la lista: todas las filas
+  // son pagos de cuota.
   const filas = page.locator('tbody tr');
-  await expect(filas.first()).toBeVisible();
-  for (const fila of await filas.all()) {
-    await expect(fila).toContainText('Pago de cuota');
-  }
+  await expect(filas.first()).toContainText('Pago de cuota');
+  await expect(filas.filter({ hasNotText: 'Pago de cuota' })).toHaveCount(0);
 
   // RF-12: se da de baja y se reactiva; vuelve a entrar con su contraseña.
   const nuevo = await altaDeSocio(page.request, `Reactivable ${unico()}`);
