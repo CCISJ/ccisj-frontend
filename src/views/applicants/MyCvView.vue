@@ -52,19 +52,19 @@ const saving = ref(false);
 const uploading = ref(false);
 const email = ref('');
 const files = ref<CvFile[]>([]);
-const fileInput = ref<HTMLInputElement | null>(null);
-
 /*
  * Dos listas de PDF (RF-17): los CV, que se pueden mandar a una oferta, y los
- * certificados (títulos, cursos, constancias), que acompañan el perfil. Un
- * solo selector de archivos sirve a las dos: el botón anota qué se sube.
+ * certificados (títulos, cursos, constancias), que acompañan el perfil. Cada
+ * una tiene su selector de archivos; `uploadType` dice cuál se está subiendo.
  */
 const uploadType = ref<CvFileType>('CV');
+const fileInputs: Partial<Record<CvFileType, HTMLInputElement>> = {};
 
 const fileSections = computed(() => [
   {
     tipo: 'CV' as const,
     id: 'cv-archivos',
+    inputLabel: 'Subir CV en PDF',
     title: 'Mis CV en PDF',
     description:
       'Opcional. Podés tener varios (por ejemplo, uno por rubro) y elegir cuál mandar en cada postulación.',
@@ -75,6 +75,7 @@ const fileSections = computed(() => [
   {
     tipo: 'CERTIFICADO' as const,
     id: 'cv-certificados',
+    inputLabel: 'Subir certificado en PDF',
     title: 'Certificados',
     description:
       'Títulos, cursos o constancias que respalden tu CV. Los ven las empresas que te encuentran en la bolsa de candidatos.',
@@ -85,8 +86,7 @@ const fileSections = computed(() => [
 ]);
 
 function pickFiles(tipo: CvFileType) {
-  uploadType.value = tipo;
-  fileInput.value?.click();
+  fileInputs[tipo]?.click();
 }
 
 const form = reactive<CvData>({
@@ -316,7 +316,7 @@ async function save() {
 
 // PDF
 
-async function onFilesSelected(event: Event) {
+async function onFilesSelected(event: Event, tipo: CvFileType) {
   const input = event.target as HTMLInputElement;
   const selected = [...(input.files ?? [])];
 
@@ -343,9 +343,9 @@ async function onFilesSelected(event: Event) {
   }
 
   uploading.value = true;
+  uploadType.value = tipo;
 
   try {
-    const tipo = uploadType.value;
     const created = await uploadMyCvFiles(selected, tipo);
 
     files.value = [...created, ...files.value];
@@ -1071,17 +1071,6 @@ const empty = 'text-base text-slate-600';
       </div>
 
       <!-- PDF: CV y certificados -->
-      <label for="cv-archivos-input" class="sr-only">Subir PDF</label>
-      <input
-        id="cv-archivos-input"
-        ref="fileInput"
-        type="file"
-        accept="application/pdf"
-        multiple
-        class="hidden"
-        @change="onFilesSelected"
-      />
-
       <section
         v-for="section in fileSections"
         :key="section.tipo"
@@ -1116,6 +1105,23 @@ const empty = 'text-base text-slate-600';
                 : section.button
             }}
           </button>
+
+          <label :for="section.id" class="sr-only">
+            {{ section.inputLabel }}
+          </label>
+          <input
+            :id="section.id"
+            :ref="
+              (el) => {
+                if (el) fileInputs[section.tipo] = el as HTMLInputElement;
+              }
+            "
+            type="file"
+            accept="application/pdf"
+            multiple
+            class="hidden"
+            @change="onFilesSelected($event, section.tipo)"
+          />
         </div>
 
         <p

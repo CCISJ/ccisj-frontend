@@ -167,7 +167,7 @@ describe('Mi CV: lo cargado se ve resumido', () => {
     const pdf = new File(['%PDF-1.4'], 'titulo.pdf', {
       type: 'application/pdf',
     });
-    const input = wrapper.get('#cv-archivos-input');
+    const input = wrapper.get('#cv-certificados');
     Object.defineProperty(input.element, 'files', { value: [pdf] });
     await input.trigger('change');
     await flushPromises();
