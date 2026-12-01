@@ -2,6 +2,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 import { onBeforeRouteLeave } from 'vue-router';
 
+import { useAuthStore } from '@/stores/auth';
+
 /**
  * Avisa antes de perder lo escrito: al navegar a otra pantalla del sistema
  * (con una confirmación) y al cerrar o recargar la pestaña (el aviso propio
@@ -23,7 +25,13 @@ export function useUnsavedChanges(state: () => unknown, message: string) {
     saved.value = snapshot();
   }
 
-  onBeforeRouteLeave(() => !isDirty.value || window.confirm(message));
+  const auth = useAuthStore();
+
+  // Sin sesión (tocó "Cerrar sesión" o la sesión venció) no se pregunta: la
+  // sesión ya se cerró, y quedarse en la pantalla no salvaría nada.
+  onBeforeRouteLeave(
+    () => !auth.isAuthenticated || !isDirty.value || window.confirm(message),
+  );
 
   function warnBeforeUnload(event: BeforeUnloadEvent) {
     if (isDirty.value) event.preventDefault();

@@ -30,14 +30,27 @@ export function useQueryRef<T extends string | number | boolean>(
   const route = useRoute();
   const router = useRouter();
 
-  const raw = route.query[key];
-  const initial = typeof raw === 'string' ? (parse(raw) ?? fallback) : fallback;
+  const read = (raw: unknown) =>
+    typeof raw === 'string' ? (parse(raw) ?? fallback) : fallback;
 
-  const value = ref(initial) as Ref<T>;
+  const value = ref(read(route.query[key])) as Ref<T>;
 
   watch(value, (current) => {
     schedule(router, key, current === fallback ? undefined : String(current));
   });
+
+  // Y al revés: si la URL cambia sin desmontar la pantalla (tocar "Socios" en
+  // el menú estando en Socios la deja sin filtros, o el botón Atrás), el
+  // filtro la sigue. Cuando el cambio lo hizo este mismo filtro, el valor ya
+  // coincide y no pasa nada.
+  watch(
+    () => route.query[key],
+    (raw) => {
+      const next = read(raw);
+
+      if (next !== value.value) value.value = next;
+    },
+  );
 
   return value;
 }

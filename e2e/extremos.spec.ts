@@ -1,6 +1,14 @@
 import { type Page, expect, test } from '@playwright/test';
 
-import { ADMIN, cerrarSesion, iniciarSesion, pdf, unico } from './apoyo';
+import {
+  ADMIN,
+  API,
+  POSTULANTE,
+  cerrarSesion,
+  iniciarSesion,
+  pdf,
+  unico,
+} from './apoyo';
 
 /**
  * Datos extremos (revisión de diseño del 01/12). Las pantallas se probaban
@@ -9,8 +17,6 @@ import { ADMIN, cerrarSesion, iniciarSesion, pdf, unico } from './apoyo';
  * quedaba más ancha que la pantalla. Estos son valores reales: cooperativas,
  * apellidos compuestos y archivos con el nombre que les pone la gente.
  */
-const API = 'http://localhost:3201';
-
 const RAZON_SOCIAL =
   'Cooperativa Agropecuaria de Productores Lecheros y Servicios Múltiples del Departamento de San José (COAPROLESAJ) Sociedad Cooperativa Limitada'.slice(
     0,
@@ -176,4 +182,74 @@ test('"Saltar al contenido" es lo primero que alcanza el teclado', async ({
 
   await page.keyboard.press('Enter');
   await expect(page.locator('main#contenido')).toBeFocused();
+});
+
+/** Ir al inicio desde el menú lateral: una navegación interna, la que vigila el aviso. */
+async function irAlInicio(page: Page) {
+  await page
+    .getByRole('navigation', { name: 'Menú principal' })
+    .getByRole('link', { name: 'Inicio' })
+    .click();
+}
+
+test('los formularios sin tocar no preguntan al salir', async ({ page }) => {
+  // Playwright rechaza solo cualquier confirmación: si un formulario se
+  // creyera modificado sin estarlo, la navegación no ocurriría.
+  const preguntas: string[] = [];
+  page.on('dialog', (dialog) => preguntas.push(dialog.message()));
+
+  await iniciarSesion(page, ADMIN);
+
+  for (const ruta of ['/socios/nuevo', '/gestoria/nueva']) {
+    await page.goto(ruta);
+    await page.waitForLoadState('networkidle');
+    await irAlInicio(page);
+    await expect(page, `${ruta} no dejó salir`).toHaveURL(/\/$/);
+  }
+
+  // Editar un socio: el formulario se llena con lo guardado y no cuenta
+  // como cambio.
+  await page.goto('/socios');
+  await page.getByRole('link', { name: 'Panadería La Espiga' }).click();
+  const id = page.url().match(/\/socios\/(\d+)/)?.[1];
+  await page.goto(`/socios/${id}/editar`);
+  await page.waitForLoadState('networkidle');
+  await irAlInicio(page);
+  await expect(page).toHaveURL(/\/$/);
+
+  await cerrarSesion(page, ADMIN.nombre);
+  await iniciarSesion(page, POSTULANTE);
+
+  for (const ruta of ['/mi-cv', '/mi-perfil']) {
+    await page.goto(ruta);
+    await page.waitForLoadState('networkidle');
+    await irAlInicio(page);
+    await expect(page, `${ruta} no dejó salir`).toHaveURL(/\/$/);
+  }
+
+  expect(preguntas).toEqual([]);
+});
+
+test('Mi CV con cambios sin guardar pregunta antes de salir', async ({
+  page,
+}) => {
+  await iniciarSesion(page, POSTULANTE);
+  await page.goto('/mi-cv');
+  await page.waitForLoadState('networkidle');
+
+  await page.getByLabel('Dirección').fill('Calle nueva 1234, San José');
+
+  // Dice que no: se queda, con lo escrito.
+  page.once('dialog', (dialog) => {
+    expect(dialog.message()).toContain('cambios sin guardar en tu CV');
+    void dialog.dismiss();
+  });
+  await irAlInicio(page);
+  await expect(page).toHaveURL(/\/mi-cv/);
+  await expect(page.getByLabel('Dirección')).toHaveValue(
+    'Calle nueva 1234, San José',
+  );
+
+  // Cerrar sesión no pregunta: la sesión ya se cerró.
+  await cerrarSesion(page, POSTULANTE.nombre);
 });

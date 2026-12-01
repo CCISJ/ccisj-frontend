@@ -72,4 +72,15 @@ describe('useQueryRef: los filtros de una lista en la URL', () => {
 
     expect(router.currentRoute.value.query).toEqual({ estado: 'CERRADA' });
   });
+  it('si la URL cambia sin salir de la pantalla, los filtros la siguen', async () => {
+    const { router, filters } = await setup('/socios?buscar=espiga&pagina=2');
+
+    // Tocar "Socios" en el menú estando en Socios: la misma pantalla, sin filtros.
+    await router.push('/socios');
+    await flushPromises();
+
+    expect(filters.search.value).toBe('');
+    expect(filters.page.value).toBe(1);
+    expect(router.currentRoute.value.query).toEqual({});
+  });
 });

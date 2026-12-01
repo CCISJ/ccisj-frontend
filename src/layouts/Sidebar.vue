@@ -271,9 +271,26 @@ watch(
   },
 );
 
+/*
+ * El panel solo existe por debajo de `lg`. Si la pantalla se agranda con el
+ * menú abierto (una tablet que se gira), se cierra: si no, la página quedaba
+ * sin scroll y sin fondo oscuro que tocar para destrabarla.
+ */
+const desktop =
+  typeof window.matchMedia === 'function'
+    ? window.matchMedia('(min-width: 64rem)')
+    : null;
+
+function onBreakpoint(event: MediaQueryListEvent) {
+  if (event.matches) ui.closeSidebar();
+}
+
+desktop?.addEventListener('change', onBreakpoint);
+
 onBeforeUnmount(() => {
   releaseScroll?.();
   window.removeEventListener('keydown', onKeydown);
+  desktop?.removeEventListener('change', onBreakpoint);
 });
 
 onMounted(async () => {
