@@ -10,7 +10,6 @@ import {
   FileText,
   MapPin,
   Search,
-  Trash2,
   X,
 } from 'lucide-vue-next';
 
@@ -421,8 +420,9 @@ const withdrawMessage = computed(() => {
             class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-base font-medium text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
             @click="askWithdraw(item)"
           >
-            <Trash2 class="h-4 w-4" />
-            Retirar
+            <!-- Una cruz y no un tacho: no se borra, queda como retirada. -->
+            <X class="h-4 w-4" />
+            Retirar postulación
           </button>
 
           <RouterLink

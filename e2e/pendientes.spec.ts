@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import {
   ADMIN,
   EMPRESA,
+  abrirArchivo,
   altaDeSocio,
   cerrarSesion,
   iniciarSesion,
@@ -83,6 +84,18 @@ test('certificado aparte del CV, historial de estados y postulaciones de la admi
   await expect(historialEmpresa).toHaveCount(2);
   await expect(historialEmpresa.nth(0)).toContainText('Nueva');
   await expect(historialEmpresa.nth(1)).toContainText('En revisión');
+
+  // RF-17: la empresa también recibe el certificado (no solo el CV elegido)
+  // y lo puede abrir.
+  const certificadosEmpresa = panel.locator('[data-test="certificados"]');
+  await expect(certificadosEmpresa).toContainText(`curso-${id}.pdf`);
+
+  const certificado = await abrirArchivo(
+    page,
+    certificadosEmpresa.getByRole('button', { name: `Ver curso-${id}.pdf` }),
+  );
+  expect(certificado.status()).toBe(200);
+  expect((await certificado.body()).toString()).toContain(`Curso ${id}`);
   await cerrarSesion(page, EMPRESA.nombre);
 
   // RF-37: la administración la encuentra, con su historial.

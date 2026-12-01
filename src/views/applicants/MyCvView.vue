@@ -78,7 +78,7 @@ const fileSections = computed(() => [
     inputLabel: 'Subir certificado en PDF',
     title: 'Certificados',
     description:
-      'Títulos, cursos o constancias que respalden tu CV. Los ven las empresas que te encuentran en la bolsa de candidatos.',
+      'Títulos, cursos o constancias que respalden tu CV. Van con todas tus postulaciones y también los ven las empresas que te encuentran en la bolsa de candidatos.',
     empty: 'Todavía no subiste ningún certificado.',
     button: 'Subir certificado',
     files: files.value.filter((file) => !isCvFile(file)),
@@ -448,10 +448,11 @@ const empty = 'text-base text-slate-600';
     <template v-else>
       <!-- Progreso -->
       <div :class="[card, 'px-5 py-4']">
-        <div class="flex items-center justify-between text-base">
-          <span class="font-medium text-slate-700">CV completo al</span>
+        <!-- El porcentaje va pegado al texto: separado, a la derecha, no se leía junto. -->
+        <p class="text-base font-medium text-slate-700">
+          CV completo al
           <span class="font-semibold text-ccisj-ink">{{ progress }}%</span>
-        </div>
+        </p>
 
         <!--
           La barra se corre con `transform` y no cambiando el ancho: no obliga

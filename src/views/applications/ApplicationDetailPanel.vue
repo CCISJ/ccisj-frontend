@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted } from 'vue';
 
 import {
+  Award,
   CheckCircle2,
   ExternalLink,
   Eye,
@@ -25,6 +26,7 @@ import {
   type MemberApplicationStatus,
   type ReceivedApplication,
 } from '@/types/application.type';
+import type { CvFile } from '@/types/cv.type';
 
 import { formatDate } from '@/utils/date';
 import { telHref } from '@/utils/url';
@@ -52,6 +54,14 @@ const phoneHref = computed(() =>
 );
 
 const cv = computed(() => props.application.postulante);
+
+// Puede faltar si el backend todavía no los manda.
+const certificates = computed(() => props.application.certificados ?? []);
+
+/** Lo que escribió el postulante al subirlo; si no, el nombre del archivo. */
+function certificateName(file: CvFile) {
+  return file.descripcion || file.nombreArchivo || 'Certificado';
+}
 
 const period = (from: string | null, to: string | null, current: boolean) => {
   if (!from && !to && !current) return '';
@@ -370,6 +380,42 @@ const sectionTitle = 'mb-2 text-sm font-semibold   text-slate-600';
                 </button>
               </li>
             </ul>
+
+            <!-- Los certificados van con todas sus postulaciones (RF-17). -->
+            <template v-if="certificates.length">
+              <p class="mb-1.5 mt-4 text-sm font-semibold text-slate-600">
+                Certificados
+              </p>
+
+              <ul class="space-y-2" data-test="certificados">
+                <li
+                  v-for="file in certificates"
+                  :key="file.id"
+                  class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2"
+                >
+                  <Award class="h-4 w-4 shrink-0 text-slate-600" />
+
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-base text-slate-700">
+                      {{ certificateName(file) }}
+                    </p>
+                    <p class="text-sm text-slate-600">
+                      {{ formatDate(file.fechaActualizacion) }}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="inline-flex items-center gap-1 text-base font-medium text-ccisj-ink hover:underline"
+                    :aria-label="`Ver ${certificateName(file)}`"
+                    @click="openCvFile(file.id)"
+                  >
+                    Ver
+                    <ExternalLink class="h-3.5 w-3.5" />
+                  </button>
+                </li>
+              </ul>
+            </template>
           </section>
         </div>
       </aside>

@@ -279,14 +279,22 @@ onMounted(async () => {
         />
       </RouterLink>
 
-      <button
-        type="button"
-        class="-mr-2 rounded-lg p-2 text-blanco/80 transition hover:bg-blanco/10 hover:text-blanco lg:hidden"
-        aria-label="Cerrar menú"
-        @click="ui.closeSidebar"
-      >
-        <X class="h-6 w-6" />
-      </button>
+      <!--
+        El modo oscuro va arriba, al lado del logo, y no abajo con "Cerrar
+        sesión": pegados, un clic de más cerraba la sesión sin querer.
+      -->
+      <div class="flex items-center gap-1">
+        <ThemeToggle sobre-verde compacto />
+
+        <button
+          type="button"
+          class="-mr-2 rounded-lg p-2 text-blanco/80 transition hover:bg-blanco/10 hover:text-blanco lg:hidden"
+          aria-label="Cerrar menú"
+          @click="ui.closeSidebar"
+        >
+          <X class="h-6 w-6" />
+        </button>
+      </div>
     </div>
 
     <nav aria-label="Menú principal" class="flex-1 overflow-y-auto px-4 pb-4">
@@ -384,8 +392,6 @@ onMounted(async () => {
           Cerrar sesión
         </button>
       </div>
-
-      <ThemeToggle sobre-verde class="mt-2 w-full" />
     </div>
   </aside>
 </template>

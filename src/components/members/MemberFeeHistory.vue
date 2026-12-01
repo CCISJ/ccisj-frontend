@@ -1,16 +1,53 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 
-import type { Fee } from '@/types/fee.type.ts';
+import type { Fee, FeePayment } from '@/types/fee.type.ts';
 
 import { formatDate, uruguayDay } from '@/utils/date';
 import { formatMoney } from '@/utils/money';
 
 const props = defineProps<{
   fees: Fee[];
+  // Los pagos del socio: con ellos se calcula cuánto falta de una cuota con
+  // pago parcial. Sin pagos, se dice que es parcial pero no cuánto falta.
+  payments?: FeePayment[];
   // Cuántas mostrar antes de "Ver todas". Sin límite, todas.
   limit?: number;
 }>();
+
+/**
+ * Lo pagado de cada cuota, sin los pagos anulados (la misma cuenta que hace
+ * el backend para el estado del socio). En centésimos, para no arrastrar
+ * errores de coma flotante al restar.
+ */
+const paidCents = computed(() => {
+  const byFee = new Map<number, number>();
+
+  for (const payment of props.payments ?? []) {
+    if (payment.anulado) continue;
+
+    for (const detail of payment.detalles) {
+      byFee.set(
+        detail.cuotaId,
+        (byFee.get(detail.cuotaId) ?? 0) +
+          Math.round(detail.importeAplicado * 100),
+      );
+    }
+  }
+
+  return byFee;
+});
+
+/** Lo que falta pagar de una cuota parcial; null si no se puede saber. */
+function remaining(fee: Fee) {
+  const paid = paidCents.value.get(fee.id);
+
+  if (fee.estado !== 'PARCIAL' || paid === undefined) return null;
+
+  const cents = Math.round(fee.importeTotal * 100) - paid;
+
+  return cents > 0 ? cents / 100 : null;
+}
 
 const expanded = ref(false);
 
@@ -33,23 +70,34 @@ function monthOf(value: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** La misma regla que el backend: vencida desde el día siguiente al vencimiento. */
-function isOverdue(fee: Fee) {
-  return (
-    fee.estado === 'PENDIENTE' &&
-    fee.fechaVencimiento.slice(0, 10) < uruguayDay()
-  );
+/** Le falta pagar algo: pendiente o con un pago parcial. */
+function isOwed(fee: Fee) {
+  return fee.estado === 'PENDIENTE' || fee.estado === 'PARCIAL';
 }
 
-/** Pagada y anulada van en texto normal: solo lo que hay que cobrar resalta. */
+/** La misma regla que el backend: vencida desde el día siguiente al vencimiento. */
+function isOverdue(fee: Fee) {
+  return isOwed(fee) && fee.fechaVencimiento.slice(0, 10) < uruguayDay();
+}
+
+/**
+ * Pagada y anulada van en texto normal: solo lo que hay que cobrar resalta.
+ * Una parcial se marca como tal ("Pago parcial · vencida"): antes caía en
+ * "Por vencer" en gris aunque ya hubiera vencido.
+ */
 function statusLabel(fee: Fee) {
   if (fee.estado === 'PAGADA') return 'Pagada';
   if (fee.estado === 'ANULADA') return 'Anulada';
-  return isOverdue(fee) ? 'Vencida' : 'Por vencer';
+
+  const due = isOverdue(fee) ? 'vencida' : 'por vencer';
+
+  return fee.estado === 'PARCIAL'
+    ? `Pago parcial · ${due}`
+    : due.charAt(0).toUpperCase() + due.slice(1);
 }
 
 function statusClass(fee: Fee) {
-  if (fee.estado !== 'PENDIENTE') return 'text-slate-600';
+  if (!isOwed(fee)) return 'text-slate-600';
   return isOverdue(fee)
     ? 'font-semibold text-red-700'
     : 'font-semibold text-amber-800';
@@ -112,6 +160,13 @@ function statusClass(fee: Fee) {
 
             <td class="whitespace-nowrap px-5 py-3 text-base">
               <span :class="statusClass(fee)">{{ statusLabel(fee) }}</span>
+
+              <span
+                v-if="remaining(fee) !== null"
+                class="block text-sm text-slate-600"
+              >
+                Faltan {{ formatMoney(remaining(fee)!) }}
+              </span>
             </td>
           </tr>
         </tbody>

@@ -72,6 +72,9 @@ export type ReceivedApplication = {
   postulante: ApplicantCv;
   // El PDF que eligió mandar a esta oferta; null si no mandó ninguno.
   cv: CvFile | null;
+  // Sus certificados (RF-17): van con todas sus postulaciones. Puede faltar
+  // si el backend todavía no lo manda.
+  certificados?: CvFile[];
   // Los estados por los que pasó, del primero al último. Puede faltar si el
   // backend todavía no lo manda.
   historial?: ApplicationHistoryEntry[];
