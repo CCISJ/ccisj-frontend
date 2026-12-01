@@ -402,7 +402,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
       v-if="loading"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando datos de la empresa...
+      Cargando datos de la empresa…
     </div>
 
     <!-- Error -->
@@ -427,7 +427,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
     <template v-else>
       <!-- Encabezado -->
       <div
-        class="flex flex-wrap items-center gap-4 rounded-xl border border-ccisj-line bg-white shadow-card p-5"
+        class="flex flex-wrap items-start gap-4 rounded-xl border border-ccisj-line bg-white shadow-card p-5"
       >
         <div
           class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ccisj-light text-base font-bold text-ccisj-ink"
@@ -435,18 +435,22 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
           {{ socio.razonSocial.slice(0, 2).toUpperCase() }}
         </div>
 
-        <div class="min-w-0 flex-1">
-          <p class="truncate text-lg font-semibold text-slate-900">
+        <!--
+          Es el nombre de la propia empresa: hasta dos líneas, nunca "Coopera…".
+          Con `basis-56`, en el celular la etiqueta pasa abajo y le deja el ancho.
+        -->
+        <div class="min-w-0 flex-1 basis-56">
+          <p class="line-clamp-2 text-lg font-semibold text-slate-900">
             {{ socio.razonSocial }}
           </p>
 
-          <p class="mt-0.5 truncate text-base text-slate-600">
+          <p class="mt-0.5 line-clamp-2 text-base text-slate-600">
             {{ socio.giroComercial }}
           </p>
         </div>
 
         <span
-          class="inline-flex rounded-full px-2.5 py-1 text-sm font-medium"
+          class="inline-flex shrink-0 rounded-full px-2.5 py-1 text-sm font-medium"
           :class="
             socio.tipo === 'DIRECTIVO'
               ? 'bg-amber-50 text-amber-700'
@@ -480,7 +484,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
         </div>
 
         <p v-if="feeLoading" class="mt-4 text-base text-slate-600">
-          Cargando el estado de tu cuota...
+          Cargando el estado de tu cuota…
         </p>
 
         <div
@@ -594,7 +598,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
               <template v-else-if="item.field === 'email'">
                 Es el email donde el Centro Comercial se comunica con tu
                 empresa. Para iniciar sesión seguís usando
-                <span class="font-medium text-slate-600">{{
+                <span class="wrap-anywhere font-medium text-slate-600">{{
                   socio.usuario.email
                 }}</span>.
               </template>
@@ -627,7 +631,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
           >
             <Save class="h-4 w-4" />
 
-            {{ saving ? 'Guardando...' : 'Guardar cambios' }}
+            {{ saving ? 'Guardando…' : 'Guardar cambios' }}
           </button>
         </div>
       </form>
@@ -648,7 +652,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
           <div v-for="field in readOnlyFields" :key="field.label">
             <dt class="text-sm text-slate-600">{{ field.label }}</dt>
 
-            <dd class="mt-0.5 break-words text-base text-slate-800">
+            <dd class="mt-0.5 wrap-anywhere text-base text-slate-800">
               {{ field.value || '—' }}
             </dd>
           </div>

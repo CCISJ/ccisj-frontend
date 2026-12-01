@@ -239,7 +239,7 @@ const withdrawMessage = computed(() => {
         <input
           v-model="search"
           type="search"
-          placeholder="Buscar por puesto o empresa..."
+          placeholder="Buscar por puesto o empresa…"
           aria-label="Buscar postulaciones"
           class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-base text-slate-700 outline-none transition focus:border-ccisj focus:ring-2 focus:ring-emerald-100"
         />
@@ -272,7 +272,7 @@ const withdrawMessage = computed(() => {
       v-if="loading && applications.length === 0"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando postulaciones...
+      Cargando postulaciones…
     </div>
 
     <!-- Sin postulaciones -->
@@ -324,24 +324,26 @@ const withdrawMessage = computed(() => {
       >
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
-            <h2 class="truncate text-base font-semibold text-slate-900">
+            <h2 class="line-clamp-2 text-base font-semibold text-slate-900">
               {{ item.oferta.titulo }}
             </h2>
 
             <div
               class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600"
             >
-              <span class="flex items-center gap-1">
-                <Building2 class="h-3.5 w-3.5" />
-                {{ item.oferta.socio.razonSocial }}
+              <span class="flex min-w-0 items-start gap-1">
+                <Building2 class="mt-1 h-3.5 w-3.5 shrink-0" />
+                <span class="line-clamp-2">{{
+                  item.oferta.socio.razonSocial
+                }}</span>
               </span>
 
               <span
                 v-if="item.oferta.ubicacion"
-                class="flex items-center gap-1"
+                class="flex min-w-0 items-start gap-1"
               >
-                <MapPin class="h-3.5 w-3.5" />
-                {{ item.oferta.ubicacion }}
+                <MapPin class="mt-1 h-3.5 w-3.5 shrink-0" />
+                <span class="line-clamp-2">{{ item.oferta.ubicacion }}</span>
               </span>
 
               <span v-if="item.oferta.modalidad">
@@ -377,7 +379,7 @@ const withdrawMessage = computed(() => {
           <button
             v-if="item.cv"
             type="button"
-            class="font-medium text-ccisj-ink hover:underline"
+            class="min-w-0 wrap-anywhere text-left font-medium text-ccisj-ink hover:underline"
             :title="`Abrir ${item.cv.nombreArchivo ?? 'el PDF'}`"
             @click="openCv(item.cv.id)"
           >

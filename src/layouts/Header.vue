@@ -36,6 +36,8 @@ const { unreadCount } = storeToRefs(useNotificationsStore());
 
     <img
       :src="logoVerde"
+      width="798"
+      height="330"
       alt="Centro Comercial e Industrial de San José"
       class="h-10 w-auto dark:brightness-0 dark:invert"
     />

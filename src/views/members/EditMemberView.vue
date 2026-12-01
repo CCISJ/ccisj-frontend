@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue';
 
 import { useRoute, useRouter } from 'vue-router';
 
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import { ArrowLeft, RefreshCw } from 'lucide-vue-next';
 
 import {
@@ -87,6 +88,12 @@ const changes = computed(() => {
 
 const hasChanges = computed(() => Object.keys(changes.value).length > 0);
 
+// Avisa antes de perder cambios sin guardar.
+const { markSaved } = useUnsavedChanges(
+  () => form,
+  'Tenés cambios sin guardar en este socio. ¿Salir igual?',
+);
+
 async function loadMember() {
   if (!Number.isInteger(memberId) || memberId <= 0) {
     toast.error('El identificador del socio no es válido');
@@ -107,6 +114,7 @@ async function loadMember() {
     razonSocial.value = member.razonSocial;
     original.value = toFormData(member);
     Object.assign(form, original.value);
+    markSaved();
   } catch (err) {
     toast.error(
       err instanceof Error ? err.message : 'No se pudo cargar el socio',
@@ -127,6 +135,7 @@ async function handleSubmit() {
     await updateMember(memberId, changes.value);
 
     toast.success('Socio actualizado correctamente');
+    markSaved();
 
     await router.push({ name: 'socio-detalle', params: { id: memberId } });
   } catch (err) {
@@ -166,7 +175,7 @@ function goBack() {
       v-if="loading"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando socio...
+      Cargando socio…
     </div>
 
     <MemberForm

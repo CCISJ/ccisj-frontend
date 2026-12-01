@@ -241,7 +241,7 @@ onMounted(async () => {
               v-model="mensaje"
               rows="5"
               maxlength="5000"
-              placeholder="Escribí el mensaje..."
+              placeholder="Escribí el mensaje…"
               class="w-full resize-none rounded-lg border border-slate-300 px-3 py-2 text-base outline-none transition focus:border-ccisj"
             />
           </div>
@@ -278,7 +278,7 @@ onMounted(async () => {
                   v-model="recipientSearch"
                   type="text"
                   aria-label="Buscar destinatarios"
-                  placeholder="Buscar por nombre o email..."
+                  placeholder="Buscar por nombre o email…"
                   class="w-full rounded-lg border border-slate-300 px-3 py-2 text-base outline-none transition focus:border-ccisj"
                 />
               </div>
@@ -287,7 +287,7 @@ onMounted(async () => {
                 v-if="loadingRecipients"
                 class="p-4 text-center text-base text-slate-600"
               >
-                Cargando usuarios...
+                Cargando usuarios…
               </div>
 
               <div
@@ -375,7 +375,7 @@ onMounted(async () => {
           >
             <Send :size="17" />
 
-            {{ sending ? 'Enviando...' : 'Enviar notificación' }}
+            {{ sending ? 'Enviando…' : 'Enviar notificación' }}
           </button>
         </form>
       </section>
@@ -416,7 +416,7 @@ onMounted(async () => {
               v-model="search"
               type="text"
               aria-label="Buscar notificaciones enviadas"
-              placeholder="Buscar por título o mensaje..."
+              placeholder="Buscar por título o mensaje…"
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-base outline-none transition focus:border-ccisj"
             />
 
@@ -448,7 +448,7 @@ onMounted(async () => {
           v-if="loading"
           class="flex flex-1 items-center justify-center p-8 text-center text-base text-slate-600"
         >
-          Cargando notificaciones...
+          Cargando notificaciones…
         </div>
 
         <div

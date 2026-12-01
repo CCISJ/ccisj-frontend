@@ -101,7 +101,15 @@ async function mountAs(role: 'ADMIN' | 'SOCIO', socios: unknown[]) {
 
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: '/:p(.*)*', component: { template: '<div />' } }],
+    routes: [
+      // La razón social es un enlace a la ficha (revisión del 01/12).
+      {
+        path: '/socios/:id',
+        name: 'socio-detalle',
+        component: { template: '<div />' },
+      },
+      { path: '/:p(.*)*', component: { template: '<div />' } },
+    ],
   });
 
   const wrapper = mount(MembersView, {

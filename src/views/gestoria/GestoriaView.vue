@@ -167,7 +167,7 @@ onMounted(async () => {
       role="status"
       class="text-slate-600"
     >
-      Cargando...
+      Cargando…
     </p>
 
     <div

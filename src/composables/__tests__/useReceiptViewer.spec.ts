@@ -44,7 +44,7 @@ describe('useReceiptViewer', () => {
     // tabnabbing). El archivo lo subió una persona, no es de confianza.
     expect(tab.opener).toBeNull();
     expect(getCashMovementReceipt).toHaveBeenCalledWith(42);
-    // `replace` y no `href`: el "Cargando..." no queda en el historial.
+    // `replace` y no `href`: el "Cargando…" no queda en el historial.
     expect(tab.location.replace).toHaveBeenCalledWith(SIGNED_URL);
   });
 

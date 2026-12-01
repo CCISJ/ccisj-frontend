@@ -22,13 +22,13 @@ export function useReceiptViewer() {
       // la suya con `window.opener` (reverse tabnabbing).
       tab.opener = null;
 
-      tab.document.title = 'Cargando comprobante...';
+      tab.document.title = 'Cargando comprobante…';
       tab.document.body.style.cssText =
         'margin:0;display:flex;align-items:center;justify-content:center;' +
         'min-height:100vh;font-family:Arial,sans-serif;' +
         'background:#f8fafc;color:#475569;';
 
-      tab.document.body.textContent = 'Cargando comprobante...';
+      tab.document.body.textContent = 'Cargando comprobante…';
     }
 
     try {

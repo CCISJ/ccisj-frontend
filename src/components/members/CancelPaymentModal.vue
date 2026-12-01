@@ -62,7 +62,7 @@ const emit = defineEmits<{
           :disabled="loading || !reason.trim()"
           @click="emit('confirm')"
         >
-          {{ loading ? 'Anulando...' : 'Anular pago' }}
+          {{ loading ? 'Anulando…' : 'Anular pago' }}
         </button>
       </div>
     </div>

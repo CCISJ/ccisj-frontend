@@ -79,7 +79,9 @@ async function copy() {
 
         <p class="mt-1 text-base text-slate-600">
           Entra al sistema con
-          <span class="font-medium text-slate-800">{{ email }}</span>.
+          <span class="wrap-anywhere font-medium text-slate-800">{{
+            email
+          }}</span>.
         </p>
 
         <p class="mt-1 text-base text-slate-600">
@@ -134,7 +136,7 @@ async function copy() {
             {{ password }}
           </p>
 
-          <p class="text-slate-600">
+          <p class="wrap-anywhere text-slate-600">
             Entra con {{ email }}. Conviene que la cambie desde Mi cuenta apenas
             entre.
           </p>
@@ -159,7 +161,7 @@ async function copy() {
               :disabled="loading"
               @click="generate"
             >
-              {{ loading ? 'Generando...' : 'Generar contraseña nueva' }}
+              {{ loading ? 'Generando…' : 'Generar contraseña nueva' }}
             </button>
           </template>
 

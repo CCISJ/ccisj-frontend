@@ -234,7 +234,7 @@ watch(
           v-model="reason"
           rows="3"
           maxlength="255"
-          placeholder="Ej: beneficio especial, servicio adicional..."
+          placeholder="Ej: beneficio especial, servicio adicional…"
           class="w-full resize-none rounded-lg border border-slate-200 px-3 py-2.5 text-base outline-none transition focus:border-ccisj"
         />
 

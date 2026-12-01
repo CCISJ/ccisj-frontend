@@ -185,7 +185,7 @@ watch(
           required
         >
           <option :value="null" disabled>
-            {{ loadingMembers ? 'Cargando socios...' : 'Seleccionar socio' }}
+            {{ loadingMembers ? 'Cargando socios…' : 'Seleccionar socio' }}
           </option>
 
           <option v-for="member in members" :key="member.id" :value="member.id">
@@ -203,7 +203,7 @@ watch(
           v-if="loadingSummary"
           class="py-3 text-center text-base text-slate-600"
         >
-          Cargando estado de cuenta...
+          Cargando estado de cuenta…
         </div>
 
         <template v-else-if="feeSummary">
@@ -346,7 +346,7 @@ watch(
             submitting || !selectedMemberId || loadingSummary || !feeSummary
           "
         >
-          {{ submitting ? 'Registrando...' : 'Registrar pago' }}
+          {{ submitting ? 'Registrando…' : 'Registrar pago' }}
         </button>
       </div>
     </form>

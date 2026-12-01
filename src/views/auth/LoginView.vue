@@ -90,6 +90,8 @@ async function handleLogin() {
       <div>
         <img
           :src="logoVerde"
+          width="798"
+          height="330"
           alt="Centro Comercial e Industrial de San José"
           class="w-56 brightness-0 invert"
         />
@@ -120,6 +122,8 @@ async function handleLogin() {
         <div class="mb-10 lg:hidden">
           <img
             :src="logoVerde"
+            width="798"
+            height="330"
             alt="Centro Comercial e Industrial de San José"
             class="mx-auto w-52 dark:brightness-0 dark:invert"
           />
@@ -158,7 +162,7 @@ async function handleLogin() {
               class="mt-3 font-semibold underline disabled:opacity-50"
               @click="retrySession"
             >
-              {{ retrying ? 'Reintentando...' : 'Reintentar conexión' }}
+              {{ retrying ? 'Reintentando…' : 'Reintentar conexión' }}
             </button>
 
             <p v-if="retryError" class="mt-2 text-base text-red-700">
@@ -185,6 +189,7 @@ async function handleLogin() {
               <input
                 id="email"
                 v-model="email"
+                spellcheck="false"
                 type="email"
                 placeholder="correo@ejemplo.com"
                 autocomplete="email"
@@ -276,7 +281,7 @@ async function handleLogin() {
           >
             <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
 
-            {{ loading ? 'Iniciando sesión...' : 'Iniciar sesión' }}
+            {{ loading ? 'Iniciando sesión…' : 'Iniciar sesión' }}
           </button>
         </form>
 

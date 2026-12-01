@@ -468,7 +468,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
       v-if="loading"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando...
+      Cargando…
     </div>
 
     <!-- Error -->
@@ -795,7 +795,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
               v-model="form.descripcion"
               rows="8"
               :maxlength="DESCRIPTION_MAX"
-              placeholder="Tareas, requisitos, horario y condiciones..."
+              placeholder="Tareas, requisitos, horario y condiciones…"
               :aria-invalid="!!visibleError('descripcion')"
               aria-describedby="oferta-descripcion-ayuda"
               :class="[inputClass, fieldClass('descripcion'), 'resize-y']"
@@ -908,7 +908,7 @@ const labelClass = 'mb-2 block text-base font-medium text-slate-700';
 
           {{
             saving
-              ? 'Guardando...'
+              ? 'Guardando…'
               : isEdit
                 ? 'Guardar cambios'
                 : 'Publicar oferta'

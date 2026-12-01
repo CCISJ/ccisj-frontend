@@ -174,7 +174,7 @@ const closingLabel = computed(() => {
       v-if="loading"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando oferta...
+      Cargando oferta…
     </div>
 
     <!-- Error / no disponible -->
@@ -219,17 +219,23 @@ const closingLabel = computed(() => {
           </RouterLink>
         </div>
 
-        <p class="mt-2 flex items-center gap-1.5 text-slate-600">
-          <Building2 class="h-4 w-4 shrink-0 text-slate-600" />
-          <span class="font-medium">{{ offer.socio.razonSocial }}</span>
-          <span class="text-slate-600">· {{ offer.socio.giroComercial }}</span>
+        <!--
+          Un solo texto que corre, no dos columnas: con una razón social larga,
+          razón social y giro quedaban en dos columnas angostas en el celular.
+        -->
+        <p class="mt-2 flex items-start gap-1.5 text-slate-600">
+          <Building2 class="mt-1 h-4 w-4 shrink-0 text-slate-600" />
+          <span class="min-w-0">
+            <span class="font-medium">{{ offer.socio.razonSocial }}</span>
+            · {{ offer.socio.giroComercial }}
+          </span>
         </p>
 
         <div
           class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base text-slate-600"
         >
-          <span class="flex items-center gap-1.5">
-            <MapPin class="h-4 w-4 text-slate-600" />
+          <span class="flex min-w-0 items-start gap-1.5">
+            <MapPin class="mt-1 h-4 w-4 shrink-0 text-slate-600" />
             {{ offer.ubicacion || offer.socio.ciudad }}
           </span>
 
@@ -450,12 +456,12 @@ const closingLabel = computed(() => {
             >
               <LoaderCircle v-if="applying" class="h-4 w-4 animate-spin" />
               <Send v-else class="h-4 w-4" />
-              {{ applying ? 'Enviando...' : 'Postularme' }}
+              {{ applying ? 'Enviando…' : 'Postularme' }}
             </button>
           </div>
         </form>
 
-        <p v-else class="text-base text-slate-600">Cargando...</p>
+        <p v-else class="text-base text-slate-600">Cargando…</p>
       </footer>
     </article>
   </div>
