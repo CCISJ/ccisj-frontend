@@ -492,7 +492,11 @@ function goBack() {
             "
           />
 
-          <MemberFeeHistory :fees="memberFees" :limit="6" />
+          <MemberFeeHistory
+            :fees="memberFees"
+            :payments="feePayments"
+            :limit="6"
+          />
         </div>
 
         <!-- Datos: la ficha de la empresa y su cuenta -->
@@ -557,7 +561,11 @@ function goBack() {
           </dl>
         </section>
 
-        <MemberFeeHistory :fees="memberFees" :limit="6" />
+        <MemberFeeHistory
+          :fees="memberFees"
+          :payments="feePayments"
+          :limit="6"
+        />
       </template>
     </template>
     <FeeAdjustmentModal
