@@ -340,7 +340,7 @@ const editableFields: {
     field: 'direccion',
     label: 'Dirección',
     type: 'text',
-    autocomplete: 'street-address',
+    autocomplete: 'address-line1',
   },
   {
     field: 'ciudad',

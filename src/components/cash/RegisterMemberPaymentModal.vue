@@ -154,7 +154,7 @@ watch(
   (open) => {
     if (open) {
       resetForm();
-      loadMembers();
+      void loadMembers();
     }
   },
 );

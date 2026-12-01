@@ -118,7 +118,7 @@ watch(
   () => props.open,
   (open) => {
     if (open) {
-      loadCategories();
+      void loadCategories();
     }
   },
 );
