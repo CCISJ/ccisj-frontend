@@ -488,7 +488,7 @@ onMounted(loadCash);
         v-if="loading && movements.length === 0"
         class="p-10 text-center text-base text-slate-600"
       >
-        Cargando movimientos...
+        Cargando movimientos…
       </div>
 
       <div
@@ -606,7 +606,7 @@ onMounted(loadCash);
                     <Paperclip class="h-3.5 w-3.5" />
                     {{
                       uploadingReceiptId === movement.id
-                        ? 'Subiendo...'
+                        ? 'Subiendo…'
                         : movement.comprobanteUrl
                           ? 'Reemplazar'
                           : 'Adjuntar'
@@ -711,7 +711,7 @@ onMounted(loadCash);
             :disabled="cancelling"
             @click="handleCancelMovement"
           >
-            {{ cancelling ? 'Anulando...' : 'Anular movimiento' }}
+            {{ cancelling ? 'Anulando…' : 'Anular movimiento' }}
           </button>
         </div>
       </div>

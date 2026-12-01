@@ -151,6 +151,8 @@ async function handleRegister() {
       <div>
         <img
           :src="logoVerde"
+          width="798"
+          height="330"
           alt="Centro Comercial e Industrial de San José"
           class="w-56 brightness-0 invert"
         />
@@ -180,6 +182,8 @@ async function handleRegister() {
         <div class="mb-10 lg:hidden">
           <img
             :src="logoVerde"
+            width="798"
+            height="330"
             alt="Centro Comercial e Industrial de San José"
             class="mx-auto w-52 dark:brightness-0 dark:invert"
           />
@@ -270,6 +274,7 @@ async function handleRegister() {
               <input
                 id="email"
                 v-model="form.email"
+                spellcheck="false"
                 type="email"
                 placeholder="correo@ejemplo.com"
                 autocomplete="email"
@@ -425,7 +430,7 @@ async function handleRegister() {
           >
             <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
 
-            {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
+            {{ loading ? 'Creando cuenta…' : 'Crear cuenta' }}
           </button>
         </form>
 

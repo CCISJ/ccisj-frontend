@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 
 import { RouterLink } from 'vue-router';
 
+import { useQueryRef } from '@/composables/useQueryRef';
 import { Check, ChevronDown, Search, UserRoundSearch } from 'lucide-vue-next';
 
 import { searchCandidates } from '@/services/applicantService';
@@ -24,11 +25,13 @@ const categoryDropdownOpen = ref(false);
 const categorySearch = ref('');
 const categoryDropdown = ref<HTMLElement | null>(null);
 
-const search = ref('');
-const categoriaId = ref('');
-const conEstudios = ref(false);
-const conExperiencia = ref(false);
-const page = ref(1);
+// Los filtros y la página viven en la URL: al abrir un candidato y volver,
+// la búsqueda sigue como estaba.
+const search = useQueryRef('buscar', '');
+const categoriaId = useQueryRef('categoria', '');
+const conEstudios = useQueryRef('estudios', false);
+const conExperiencia = useQueryRef('experiencia', false);
+const page = useQueryRef('pagina', 1);
 
 const result = ref<CandidateResponse | null>(null);
 const loading = ref(false);
@@ -237,7 +240,7 @@ onUnmounted(() => {
             v-model="search"
             type="search"
             maxlength="100"
-            placeholder="Buscar candidato..."
+            placeholder="Buscar candidato…"
             class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-emerald-600"
           />
         </label>
@@ -265,7 +268,7 @@ onUnmounted(() => {
             >
               {{
                 categoriesLoading
-                  ? 'Cargando categorías...'
+                  ? 'Cargando categorías…'
                   : selectedCategory?.nombre || 'Todas las categorías'
               }}
             </span>
@@ -284,7 +287,7 @@ onUnmounted(() => {
               <input
                 v-model="categorySearch"
                 type="search"
-                placeholder="Buscar categoría..."
+                placeholder="Buscar categoría…"
                 aria-label="Buscar categoría"
                 class="w-full rounded-lg border border-slate-200 px-3 py-2 text-base outline-none focus:border-emerald-600"
               />
@@ -401,7 +404,7 @@ onUnmounted(() => {
       </div>
 
       <p v-if="loading" role="status" class="text-base text-slate-600">
-        Cargando candidatos...
+        Cargando candidatos…
       </p>
 
       <div

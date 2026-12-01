@@ -164,7 +164,7 @@ const inputClass =
         <dl class="space-y-4">
           <div>
             <dt class="text-sm text-slate-600">Email de acceso</dt>
-            <dd class="mt-0.5 break-all text-base text-slate-800">
+            <dd class="mt-0.5 wrap-anywhere text-base text-slate-800">
               {{ auth.user?.email }}
             </dd>
           </div>
@@ -304,7 +304,7 @@ const inputClass =
               class="rounded-xl bg-ccisj px-5 py-2.5 text-base font-semibold text-blanco transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               :disabled="saving"
             >
-              {{ saving ? 'Guardando...' : 'Cambiar contraseña' }}
+              {{ saving ? 'Guardando…' : 'Cambiar contraseña' }}
             </button>
           </div>
         </form>

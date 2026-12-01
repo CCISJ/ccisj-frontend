@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue';
 
 import { RouterLink } from 'vue-router';
 
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import {
   ChevronRight,
   FileUser,
@@ -44,6 +45,11 @@ const form = reactive<ProfileData>({
   visibleParaEmpresas: false,
 });
 
+const { markSaved } = useUnsavedChanges(
+  () => form,
+  'Tenés cambios sin guardar en tu perfil. ¿Salir igual?',
+);
+
 function fill(data: Cv) {
   cv.value = data;
 
@@ -56,6 +62,8 @@ function fill(data: Cv) {
     categoriaIds: data.categorias.map(({ categoria }) => categoria.id),
     visibleParaEmpresas: data.visibleParaEmpresas,
   });
+
+  markSaved();
 }
 
 async function load() {
@@ -175,7 +183,7 @@ const input =
     </div>
 
     <p v-if="loading" class="py-10 text-center text-base text-slate-600">
-      Cargando...
+      Cargando…
     </p>
 
     <div
@@ -202,6 +210,7 @@ const input =
               <input
                 id="perfil-nombre"
                 v-model="form.nombre"
+                autocomplete="given-name"
                 maxlength="100"
                 :class="input"
               />
@@ -212,6 +221,7 @@ const input =
               <input
                 id="perfil-apellido"
                 v-model="form.apellido"
+                autocomplete="family-name"
                 maxlength="100"
                 :class="input"
               />
@@ -222,6 +232,7 @@ const input =
               <input
                 id="perfil-telefono"
                 v-model="form.telefono"
+                autocomplete="tel"
                 type="tel"
                 maxlength="50"
                 :class="input"
@@ -245,6 +256,7 @@ const input =
               <input
                 id="perfil-direccion"
                 v-model="form.direccion"
+                autocomplete="street-address"
                 maxlength="255"
                 placeholder="Calle, número y ciudad"
                 :class="input"
@@ -253,7 +265,9 @@ const input =
 
             <div class="sm:col-span-2">
               <p :class="label">Correo electrónico</p>
-              <p class="text-base text-slate-700">{{ cv?.usuario.email }}</p>
+              <p class="wrap-anywhere text-base text-slate-700">
+                {{ cv?.usuario.email }}
+              </p>
             </div>
           </div>
         </section>
@@ -322,7 +336,7 @@ const input =
           >
             <LoaderCircle v-if="saving" class="h-4 w-4 animate-spin" />
             <Save v-else class="h-4 w-4" />
-            {{ saving ? 'Guardando...' : 'Guardar cambios' }}
+            {{ saving ? 'Guardando…' : 'Guardar cambios' }}
           </button>
         </div>
       </div>

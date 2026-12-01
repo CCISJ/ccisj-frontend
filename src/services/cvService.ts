@@ -65,7 +65,7 @@ export function getReceivedCvFileUrl(applicationId: number, cvId: number) {
  */
 export async function openSignedFile(
   getUrl: () => Promise<{ url: string }>,
-  cargando = 'Cargando CV...',
+  cargando = 'Cargando CV…',
 ) {
   const tab = window.open('', '_blank');
 

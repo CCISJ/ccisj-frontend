@@ -305,7 +305,7 @@ const iconButton =
         <input
           v-model="search"
           type="search"
-          placeholder="Buscar por título, categoría o ubicación..."
+          placeholder="Buscar por título, categoría o ubicación…"
           aria-label="Buscar ofertas"
           class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-base text-slate-700 outline-none transition focus:border-ccisj focus:ring-2 focus:ring-emerald-100"
         />
@@ -337,7 +337,7 @@ const iconButton =
       v-if="loading && offers.length === 0"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando ofertas...
+      Cargando ofertas…
     </div>
 
     <!-- Sin ofertas -->
@@ -390,9 +390,14 @@ const iconButton =
             >
               <!-- Oferta -->
               <td class="max-w-80 px-5 py-3.5">
-                <p class="truncate font-semibold text-slate-900">
+                <!-- Enlace de verdad, además del clic en la fila: se llega con el teclado. -->
+                <RouterLink
+                  :to="{ name: 'mis-ofertas-editar', params: { id: offer.id } }"
+                  class="block truncate rounded font-semibold text-slate-900 hover:underline"
+                  @click.stop
+                >
                   {{ offer.titulo }}
-                </p>
+                </RouterLink>
 
                 <p class="mt-0.5 truncate text-sm text-slate-600">
                   {{

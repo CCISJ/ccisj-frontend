@@ -20,5 +20,12 @@
     (elegido !== 'claro' &&
       window.matchMedia('(prefers-color-scheme: dark)').matches);
 
-  if (oscuro) document.documentElement.classList.add('dark');
+  if (oscuro) {
+    document.documentElement.classList.add('dark');
+
+    // La barra del navegador en el celular, del color del encabezado oscuro
+    // (el mismo valor que THEME_COLORS en src/stores/theme.ts).
+    var barra = document.querySelector('meta[name="theme-color"]');
+    if (barra) barra.setAttribute('content', '#171e1a');
+  }
 })();

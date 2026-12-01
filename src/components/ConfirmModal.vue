@@ -52,7 +52,7 @@ const emit = defineEmits<{
           :disabled="loading"
           @click="emit('confirm')"
         >
-          {{ loading ? 'Procesando...' : confirmText }}
+          {{ loading ? 'Procesando…' : confirmText }}
         </button>
       </div>
     </template>

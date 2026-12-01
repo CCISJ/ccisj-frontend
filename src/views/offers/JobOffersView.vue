@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 
+import { useQueryRef } from '@/composables/useQueryRef';
 import {
   Briefcase,
   Building2,
@@ -34,7 +35,7 @@ const auth = useAuthStore();
 // Rubros que eligió el postulante (vacío = todos). Por defecto se muestran
 // solo esas ofertas, con un botón para ver todas.
 const preferred = ref<{ id: number; nombre: string }[]>([]);
-const showAll = ref(false);
+const showAll = useQueryRef('todas', false);
 
 async function loadPreferences() {
   if (auth.user?.role !== 'POSTULANTE') return;
@@ -74,14 +75,29 @@ const offers = ref<Offer[]>([]);
 const loading = ref(true);
 const loadError = ref(false);
 
-const search = ref('');
-const categoryFilter = ref<number | 'TODAS'>('TODAS');
+// Los filtros viven en la URL: al abrir una oferta y volver, siguen como
+// estaban.
+const search = useQueryRef('buscar', '');
+const categoryFilter = useQueryRef<number | 'TODAS'>(
+  'categoria',
+  'TODAS',
+  (raw) => (/^[1-9]\d*$/.test(raw) ? Number(raw) : undefined),
+);
 
 // La administración ve también las cerradas (el backend se las manda); por
 // defecto, igual que todos, solo las abiertas.
 const isAdmin = computed(() => auth.isAdmin);
-const statusFilter = ref<'ACTIVA' | 'CERRADA' | 'TODAS'>('ACTIVA');
-const modalityFilter = ref<OfferModality | 'TODAS'>('TODAS');
+const statusFilter = useQueryRef<'ACTIVA' | 'CERRADA' | 'TODAS'>(
+  'estado',
+  'ACTIVA',
+  (raw) =>
+    raw === 'CERRADA' || raw === 'TODAS' || raw === 'ACTIVA' ? raw : undefined,
+);
+const modalityFilter = useQueryRef<OfferModality | 'TODAS'>(
+  'modalidad',
+  'TODAS',
+  (raw) => (raw in OFFER_MODALITY_LABELS ? (raw as OfferModality) : undefined),
+);
 
 async function loadOffers() {
   try {
@@ -281,7 +297,7 @@ function details(offer: Offer) {
         <input
           v-model="search"
           type="search"
-          placeholder="Buscar por puesto, empresa, categoría o ubicación..."
+          placeholder="Buscar por puesto, empresa, categoría o ubicación…"
           aria-label="Buscar ofertas"
           class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-base text-slate-700 outline-none transition focus:border-ccisj focus:ring-2 focus:ring-emerald-100"
         />
@@ -366,7 +382,7 @@ function details(offer: Offer) {
       v-if="loading && offers.length === 0"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando ofertas...
+      Cargando ofertas…
     </div>
 
     <!-- Error -->
@@ -471,9 +487,12 @@ function details(offer: Offer) {
               </span>
             </div>
 
-            <p class="mt-1 flex items-center gap-1.5 text-base text-slate-600">
-              <Building2 class="h-4 w-4 shrink-0 text-slate-600" />
-              {{ offer.socio.razonSocial }}
+            <!-- Hasta dos líneas: es lo que identifica la oferta; el ícono va con la primera. -->
+            <p class="mt-1 flex items-start gap-1.5 text-base text-slate-600">
+              <Building2 class="mt-1 h-4 w-4 shrink-0 text-slate-600" />
+              <span class="line-clamp-2 min-w-0">{{
+                offer.socio.razonSocial
+              }}</span>
             </p>
 
             <span
@@ -487,9 +506,12 @@ function details(offer: Offer) {
             <div
               class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600"
             >
-              <span v-if="details(offer)" class="flex items-center gap-1">
-                <MapPin class="h-3.5 w-3.5" />
-                {{ details(offer) }}
+              <span
+                v-if="details(offer)"
+                class="flex min-w-0 items-start gap-1"
+              >
+                <MapPin class="mt-1 h-3.5 w-3.5 shrink-0" />
+                <span class="line-clamp-2">{{ details(offer) }}</span>
               </span>
 
               <span class="flex items-center gap-1">

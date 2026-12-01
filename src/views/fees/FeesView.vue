@@ -281,7 +281,7 @@ onMounted(loadData);
       v-if="loading"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando información de cuotas...
+      Cargando información de cuotas…
     </div>
 
     <template v-else-if="configuration && summary">
@@ -515,6 +515,7 @@ onMounted(loadData);
                       type="button"
                       class="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj-ink"
                       title="Editar valor"
+                      aria-label="Editar valor"
                       @click="openEditConfiguration(item)"
                     >
                       <Pencil class="h-4 w-4" />
@@ -589,7 +590,7 @@ onMounted(loadData);
             :disabled="savingConfiguration"
             @click="saveConfiguration"
           >
-            {{ savingConfiguration ? 'Guardando...' : 'Guardar' }}
+            {{ savingConfiguration ? 'Guardando…' : 'Guardar' }}
           </button>
         </div>
       </div>
@@ -642,7 +643,7 @@ onMounted(loadData);
             :disabled="savingEdit"
             @click="saveConfigurationEdit"
           >
-            {{ savingEdit ? 'Guardando...' : 'Guardar cambios' }}
+            {{ savingEdit ? 'Guardando…' : 'Guardar cambios' }}
           </button>
         </div>
       </div>
@@ -694,7 +695,7 @@ onMounted(loadData);
             class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco disabled:opacity-50"
             @click="handleGenerateFees"
           >
-            {{ generatingFees ? 'Generando...' : 'Confirmar generación' }}
+            {{ generatingFees ? 'Generando…' : 'Confirmar generación' }}
           </button>
         </div>
       </div>

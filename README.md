@@ -299,7 +299,16 @@ postulacion.service.ts
 
 ### `composables`
 
-Lógica reutilizable utilizando Composition API.
+Lógica reutilizable utilizando Composition API. Tres que conviene usar en
+pantallas nuevas (revisión de diseño del 01/12):
+
+- `useQueryRef('buscar', '')`: un filtro de una lista guardado en la URL. Al
+  abrir un detalle y volver, la búsqueda y la página siguen ahí.
+- `useUnsavedChanges(() => form, 'mensaje')`: avisa antes de salir de un
+  formulario con cambios sin guardar. Después de cargar y de guardar, llamar
+  a `markSaved()`.
+- `lockScroll()`: bloquea el scroll de la página mientras hay un modal o un
+  panel encima. Devuelve la función que lo libera.
 
 ### `types`
 

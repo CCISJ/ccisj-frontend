@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 
 import { useRouter } from 'vue-router';
 
+import { useQueryRef } from '@/composables/useQueryRef';
 import {
   Download,
   Pencil,
@@ -73,10 +74,12 @@ const socios = ref<MemberRow[]>([]);
 const isAdmin = computed(() => auth.role === 'ADMIN');
 const loading = ref(true);
 
-const search = ref('');
-const typeFilter = ref('TODOS');
-const statusFilter = ref('TODOS');
-const feeFilter = ref('TODOS');
+// Los filtros y la página viven en la URL: al abrir un socio y volver,
+// siguen como estaban.
+const search = useQueryRef('buscar', '');
+const typeFilter = useQueryRef('tipo', 'TODOS');
+const statusFilter = useQueryRef('estado', 'TODOS');
+const feeFilter = useQueryRef('cuotas', 'TODOS');
 
 const memberToDelete = ref<MemberRow | null>(null);
 const deleting = ref(false);
@@ -85,7 +88,7 @@ const memberToReactivate = ref<MemberRow | null>(null);
 const reactivating = ref(false);
 
 const PAGE_SIZE = 10;
-const page = ref(1);
+const page = useQueryRef('pagina', 1);
 
 async function loadMembers() {
   try {
@@ -359,8 +362,8 @@ async function confirmReactivate() {
           aria-label="Buscar socios"
           :placeholder="
             isAdmin
-              ? 'Buscar por empresa, RUT, titular, giro o contacto...'
-              : 'Buscar por empresa, titular, giro o contacto...'
+              ? 'Buscar por empresa, RUT, titular, giro o contacto…'
+              : 'Buscar por empresa, titular, giro o contacto…'
           "
           class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-base text-slate-700 outline-none transition focus:border-ccisj focus:ring-2 focus:ring-emerald-100"
         />
@@ -429,7 +432,7 @@ async function confirmReactivate() {
       v-if="loading"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando socios...
+      Cargando socios…
     </div>
 
     <!-- Sin socios cargados -->
@@ -478,9 +481,18 @@ async function confirmReactivate() {
               <td class="px-5 py-3.5">
                 <div class="flex items-center gap-3">
                   <div class="min-w-0">
-                    <p class="truncate font-semibold text-slate-900">
+                    <!--
+                      Un enlace de verdad, además del clic en la fila: se llega
+                      con el teclado (un directivo no tiene la columna
+                      Acciones) y anda Ctrl+clic para abrirlo en otra pestaña.
+                    -->
+                    <RouterLink
+                      :to="{ name: 'socio-detalle', params: { id: socio.id } }"
+                      class="block truncate rounded font-semibold text-slate-900 hover:underline"
+                      @click.stop
+                    >
                       {{ socio.razonSocial }}
-                    </p>
+                    </RouterLink>
 
                     <p class="truncate text-sm text-slate-600">
                       {{ socio.giroComercial || 'Sin giro comercial' }}
@@ -577,6 +589,7 @@ async function confirmReactivate() {
                     type="button"
                     class="rounded-lg p-2 text-slate-600 transition hover:bg-ccisj-light hover:text-ccisj-ink"
                     title="Editar socio"
+                    :aria-label="`Editar ${socio.razonSocial}`"
                     @click="editMember(socio.id)"
                   >
                     <Pencil class="h-4 w-4" />
@@ -588,6 +601,7 @@ async function confirmReactivate() {
                     type="button"
                     class="rounded-lg p-2 text-slate-600 transition hover:bg-red-50 hover:text-red-600"
                     title="Desactivar socio"
+                    :aria-label="`Desactivar ${socio.razonSocial}`"
                     @click="handleDelete(socio)"
                   >
                     <UserX class="h-4 w-4" />

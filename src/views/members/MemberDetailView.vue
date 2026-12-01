@@ -343,7 +343,7 @@ function goBack() {
       v-if="loading"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando socio...
+      Cargando socio…
     </div>
 
     <template v-if="socio">
@@ -438,7 +438,7 @@ function goBack() {
               <dl class="mt-3 space-y-3">
                 <div v-for="field in contact" :key="field.label">
                   <dt class="text-sm text-slate-600">{{ field.label }}</dt>
-                  <dd class="wrap-break-word text-base text-slate-900">
+                  <dd class="wrap-anywhere text-base text-slate-900">
                     {{ field.value || '—' }}
                   </dd>
                 </div>
@@ -522,7 +522,7 @@ function goBack() {
               <div v-for="field in section.fields" :key="field.label">
                 <dt class="text-sm text-slate-600">{{ field.label }}</dt>
 
-                <dd class="mt-0.5 wrap-break-word text-base text-slate-900">
+                <dd class="mt-0.5 wrap-anywhere text-base text-slate-900">
                   {{ field.value || '—' }}
                 </dd>
               </div>
@@ -554,7 +554,7 @@ function goBack() {
             <div v-for="field in section.fields" :key="field.label">
               <dt class="text-sm text-slate-600">{{ field.label }}</dt>
 
-              <dd class="mt-0.5 wrap-break-word text-base text-slate-900">
+              <dd class="mt-0.5 wrap-anywhere text-base text-slate-900">
                 {{ field.value || '—' }}
               </dd>
             </div>

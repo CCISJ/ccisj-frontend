@@ -98,9 +98,7 @@ watch(() => route.params.id, loadCandidate, { immediate: true });
       Volver a candidatos
     </RouterLink>
 
-    <p v-if="loading" role="status" class="text-slate-600">
-      Cargando perfil...
-    </p>
+    <p v-if="loading" role="status" class="text-slate-600">Cargando perfil…</p>
 
     <div
       v-if="error"
@@ -249,7 +247,10 @@ watch(() => route.params.id, loadCandidate, { immediate: true });
           <p v-if="reference.telefono" class="mt-1 text-base text-slate-600">
             Teléfono: {{ reference.telefono }}
           </p>
-          <p v-if="reference.email" class="text-base text-slate-600">
+          <p
+            v-if="reference.email"
+            class="wrap-anywhere text-base text-slate-600"
+          >
             Email: {{ reference.email }}
           </p>
         </div>
@@ -275,8 +276,8 @@ watch(() => route.params.id, loadCandidate, { immediate: true });
           :key="cv.id"
           class="flex flex-wrap items-center justify-between gap-3 border-b border-ccisj-line py-3 last:border-0"
         >
-          <div>
-            <p class="font-medium text-slate-800">
+          <div class="min-w-0">
+            <p class="wrap-anywhere font-medium text-slate-800">
               {{ cv.nombreArchivo || `PDF #${cv.id}` }}
               <span
                 class="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-sm font-medium text-slate-700"
@@ -296,7 +297,7 @@ watch(() => route.params.id, loadCandidate, { immediate: true });
             @click="openCv(cv.id)"
           >
             <ExternalLink class="h-4 w-4" />
-            {{ openingCv === cv.id ? 'Abriendo...' : 'Ver PDF' }}
+            {{ openingCv === cv.id ? 'Abriendo…' : 'Ver PDF' }}
           </button>
         </div>
       </section>

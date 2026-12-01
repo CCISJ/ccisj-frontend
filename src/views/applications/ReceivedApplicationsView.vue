@@ -335,7 +335,7 @@ async function confirmStatusChange() {
         <input
           v-model="search"
           type="search"
-          placeholder="Buscar por nombre o email..."
+          placeholder="Buscar por nombre o email…"
           aria-label="Buscar postulantes"
           class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-base text-slate-700 outline-none transition focus:border-ccisj focus:ring-2 focus:ring-emerald-100"
         />
@@ -379,7 +379,7 @@ async function confirmStatusChange() {
       v-if="loading && applications.length === 0"
       class="rounded-xl border border-ccisj-line bg-white shadow-card p-10 text-center text-base text-slate-600"
     >
-      Cargando postulaciones...
+      Cargando postulaciones…
     </div>
 
     <!-- Sin postulaciones -->

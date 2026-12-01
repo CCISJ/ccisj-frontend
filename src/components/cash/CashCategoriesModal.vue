@@ -189,7 +189,7 @@ watch(
               @click="addCategory"
             >
               <Plus class="h-4 w-4" />
-              {{ saving ? 'Agregando...' : 'Agregar categoría' }}
+              {{ saving ? 'Agregando…' : 'Agregar categoría' }}
             </button>
           </div>
         </section>
@@ -197,7 +197,7 @@ watch(
         <div class="border-t border-ccisj-line" />
 
         <div v-if="loading" class="py-8 text-center text-base text-slate-600">
-          Cargando categorías...
+          Cargando categorías…
         </div>
 
         <template v-else>
@@ -242,6 +242,7 @@ watch(
                   type="button"
                   class="rounded-lg p-2 text-slate-600 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                   title="Desactivar categoría"
+                  :aria-label="`Desactivar ${category.nombre}`"
                   :disabled="deletingId === category.id"
                   @click="deactivateCategory(category)"
                 >
@@ -284,6 +285,7 @@ watch(
                   type="button"
                   class="rounded-lg p-2 text-slate-600 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                   title="Desactivar categoría"
+                  :aria-label="`Desactivar ${category.nombre}`"
                   :disabled="deletingId === category.id"
                   @click="deactivateCategory(category)"
                 >

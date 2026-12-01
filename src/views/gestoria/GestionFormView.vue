@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue';
 
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import { ArrowLeft } from 'lucide-vue-next';
 
 import {
@@ -43,6 +44,12 @@ const loading = ref(false);
 const saving = ref(false);
 const error = ref('');
 
+// Avisa antes de perder lo escrito o los archivos elegidos sin subir.
+const { markSaved } = useUnsavedChanges(
+  () => ({ ...form, archivos: files.value.map((file) => file.name) }),
+  'Tenés cambios sin guardar en esta gestión. ¿Salir igual?',
+);
+
 function onFiles(event: Event) {
   files.value = Array.from((event.target as HTMLInputElement).files ?? []);
 }
@@ -69,6 +76,9 @@ async function submit() {
     const gestion = editingId.value
       ? await updateGestion(editingId.value, data)
       : await createGestion(data);
+
+    // La gestión ya quedó guardada: ir a su ficha no tiene que preguntar.
+    markSaved();
 
     if (files.value.length) {
       try {
@@ -116,6 +126,7 @@ onMounted(async () => {
     form.titulo = gestion.titulo;
     form.descripcion = gestion.descripcion;
     form.categoria = gestion.categoria;
+    markSaved();
   } catch (err) {
     error.value =
       err instanceof Error ? err.message : 'No se pudo cargar la gestión';
@@ -148,7 +159,7 @@ onMounted(async () => {
       </p>
     </header>
 
-    <p v-if="loading" role="status" class="text-slate-600">Cargando...</p>
+    <p v-if="loading" role="status" class="text-slate-600">Cargando…</p>
 
     <form
       v-else
@@ -251,7 +262,7 @@ onMounted(async () => {
         >
           {{
             saving
-              ? 'Guardando...'
+              ? 'Guardando…'
               : editingId
                 ? 'Guardar cambios'
                 : 'Crear gestión'

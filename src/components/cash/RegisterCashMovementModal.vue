@@ -288,7 +288,7 @@ watch(
           class="rounded-lg bg-ccisj px-4 py-2 text-base font-semibold text-blanco transition disabled:opacity-50"
           :disabled="loading"
         >
-          {{ loading ? 'Registrando...' : 'Registrar movimiento' }}
+          {{ loading ? 'Registrando…' : 'Registrar movimiento' }}
         </button>
       </div>
     </form>

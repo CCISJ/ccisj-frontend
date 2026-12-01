@@ -3,6 +3,7 @@ import { reactive, ref } from 'vue';
 
 import { useRouter } from 'vue-router';
 
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import { ArrowLeft } from 'lucide-vue-next';
 
 import { createMember } from '@/services/membersService';
@@ -40,6 +41,12 @@ const form = reactive<CreateMemberData>({
   observaciones: '',
 });
 
+// Avisa antes de perder un alta a medio cargar.
+const { markSaved } = useUnsavedChanges(
+  () => form,
+  'El socio todavía no se creó y se pierde lo cargado. ¿Salir igual?',
+);
+
 async function handleSubmit() {
   // Ya creado: un segundo envío chocaría con el RUT recién registrado.
   if (loading.value || socioCreadoId.value !== null) return;
@@ -51,6 +58,7 @@ async function handleSubmit() {
 
     passwordInicial.value = response.passwordInicial;
     socioCreadoId.value = response.socioId;
+    markSaved();
 
     toast.success('Socio creado correctamente');
   } catch (err) {

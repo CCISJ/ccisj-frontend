@@ -5,6 +5,16 @@ export type Theme = 'claro' | 'oscuro';
 /** La misma clave que lee `public/tema.js` antes de pintar. */
 export const THEME_KEY = 'ccisj-tema';
 
+/**
+ * Color de la barra del navegador en el celular: el fondo del encabezado
+ * (`--color-white` en cada modo, ver assets/main.css). `public/tema.js` usa
+ * el mismo valor oscuro al entrar.
+ */
+export const THEME_COLORS: Record<Theme, string> = {
+  claro: '#ffffff',
+  oscuro: '#171e1a',
+};
+
 function readChoice(): Theme | null {
   try {
     const value = localStorage.getItem(THEME_KEY);
@@ -73,6 +83,9 @@ export const useThemeStore = defineStore('theme', {
       // se cambia la clase y se vuelven a prender en el cuadro siguiente.
       html.classList.add('cambiando-tema');
       html.classList.toggle('dark', this.theme === 'oscuro');
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', THEME_COLORS[this.theme]);
       html.getBoundingClientRect(); // fuerza a aplicar los estilos ya
       requestAnimationFrame(() => html.classList.remove('cambiando-tema'));
     },

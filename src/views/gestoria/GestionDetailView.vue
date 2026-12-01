@@ -80,7 +80,7 @@ async function openFile(archivo: ArchivoGestion) {
   try {
     await openSignedFile(
       () => getArchivoGestionUrl(id(), archivo.id),
-      'Cargando archivo...',
+      'Cargando archivo…',
     );
   } catch (err) {
     toast.error(
@@ -176,7 +176,7 @@ onMounted(load);
     </RouterLink>
 
     <p v-if="loading && !gestion" role="status" class="text-slate-600">
-      Cargando...
+      Cargando…
     </p>
 
     <p v-if="error" role="alert" class="rounded-xl bg-red-50 p-4 text-red-700">
@@ -250,7 +250,7 @@ onMounted(load);
               @click="fileInput?.click()"
             >
               <Upload class="h-5 w-5" />
-              {{ uploading ? 'Subiendo...' : 'Agregar archivos' }}
+              {{ uploading ? 'Subiendo…' : 'Agregar archivos' }}
             </button>
           </template>
         </div>
@@ -297,7 +297,7 @@ onMounted(load);
               @click="openFile(archivo)"
             >
               <ExternalLink class="h-5 w-5" />
-              {{ opening === archivo.id ? 'Abriendo...' : 'Abrir' }}
+              {{ opening === archivo.id ? 'Abriendo…' : 'Abrir' }}
             </button>
 
             <button

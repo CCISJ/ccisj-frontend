@@ -104,7 +104,7 @@ const hidden = computed(() => props.payments.length - visible.value.length);
 
                 <p
                   v-if="payment.anuladoPor"
-                  class="mt-0.5 text-sm text-slate-600"
+                  class="mt-0.5 wrap-anywhere text-sm text-slate-600"
                 >
                   Anulado por {{ payment.anuladoPor.email }}
                 </p>

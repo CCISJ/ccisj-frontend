@@ -1,0 +1,38 @@
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+
+import { onBeforeRouteLeave } from 'vue-router';
+
+/**
+ * Avisa antes de perder lo escrito: al navegar a otra pantalla del sistema
+ * (con una confirmación) y al cerrar o recargar la pestaña (el aviso propio
+ * del navegador). Es el mismo comportamiento que ya tenían Mi empresa y el
+ * formulario de ofertas, para los formularios que no lo tenían.
+ *
+ * Compara el formulario con una foto de lo último cargado o guardado. La
+ * pantalla llama a `markSaved()` después de cargar los datos y después de
+ * guardarlos (antes de navegar, si después de guardar se va a otra pantalla).
+ */
+export function useUnsavedChanges(state: () => unknown, message: string) {
+  const snapshot = () => JSON.stringify(state());
+
+  const saved = ref(snapshot());
+
+  const isDirty = computed(() => snapshot() !== saved.value);
+
+  function markSaved() {
+    saved.value = snapshot();
+  }
+
+  onBeforeRouteLeave(() => !isDirty.value || window.confirm(message));
+
+  function warnBeforeUnload(event: BeforeUnloadEvent) {
+    if (isDirty.value) event.preventDefault();
+  }
+
+  onMounted(() => window.addEventListener('beforeunload', warnBeforeUnload));
+  onBeforeUnmount(() =>
+    window.removeEventListener('beforeunload', warnBeforeUnload),
+  );
+
+  return { isDirty, markSaved };
+}

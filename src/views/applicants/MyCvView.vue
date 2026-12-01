@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue';
 
 import { RouterLink } from 'vue-router';
 
+import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import {
   Check,
   ExternalLink,
@@ -101,6 +102,12 @@ const form = reactive<CvData>({
   referencias: [],
 });
 
+// El formulario más largo del sistema: avisa antes de perder lo escrito.
+const { markSaved } = useUnsavedChanges(
+  () => form,
+  'Tenés cambios sin guardar en tu CV. ¿Salir igual?',
+);
+
 /** Las fechas no pueden ser futuras (el backend valida lo mismo). */
 const today = todayLocal();
 
@@ -139,6 +146,10 @@ function fill(cv: Cv) {
       email: item.email ?? '',
     })),
   });
+
+  // Lo que vino del servidor es lo guardado: desde acá, cualquier cambio
+  // avisa antes de salir.
+  markSaved();
 }
 
 async function load() {
@@ -427,12 +438,12 @@ const empty = 'text-base text-slate-600';
       >
         <LoaderCircle v-if="saving" class="h-4 w-4 animate-spin" />
         <Save v-else class="h-4 w-4" />
-        {{ saving ? 'Guardando...' : 'Guardar CV' }}
+        {{ saving ? 'Guardando…' : 'Guardar CV' }}
       </button>
     </div>
 
     <p v-if="loading" class="py-10 text-center text-base text-slate-600">
-      Cargando...
+      Cargando…
     </p>
 
     <div
@@ -485,6 +496,7 @@ const empty = 'text-base text-slate-600';
             <input
               id="cv-nombre"
               v-model="form.nombre"
+              autocomplete="given-name"
               maxlength="100"
               :class="input"
             />
@@ -495,6 +507,7 @@ const empty = 'text-base text-slate-600';
             <input
               id="cv-apellido"
               v-model="form.apellido"
+              autocomplete="family-name"
               maxlength="100"
               :class="input"
             />
@@ -517,6 +530,7 @@ const empty = 'text-base text-slate-600';
             <input
               id="cv-telefono"
               v-model="form.telefono"
+              autocomplete="tel"
               type="tel"
               maxlength="50"
               placeholder="099 123 456"
@@ -529,13 +543,14 @@ const empty = 'text-base text-slate-600';
             <input
               id="cv-direccion"
               v-model="form.direccion"
+              autocomplete="street-address"
               maxlength="255"
               placeholder="Calle, número y ciudad"
               :class="input"
             />
           </div>
 
-          <p class="text-sm text-slate-600 sm:col-span-2">
+          <p class="wrap-anywhere text-sm text-slate-600 sm:col-span-2">
             Correo electrónico: {{ email }}
           </p>
         </div>
@@ -987,6 +1002,7 @@ const empty = 'text-base text-slate-600';
                 <input
                   :id="`referencia-${index}-nombre`"
                   v-model="reference.nombre"
+                  autocomplete="off"
                   maxlength="150"
                   :class="input"
                 />
@@ -1011,6 +1027,7 @@ const empty = 'text-base text-slate-600';
                 <input
                   :id="`referencia-${index}-telefono`"
                   v-model="reference.telefono"
+                  autocomplete="off"
                   type="tel"
                   maxlength="50"
                   :class="input"
@@ -1024,6 +1041,8 @@ const empty = 'text-base text-slate-600';
                 <input
                   :id="`referencia-${index}-email`"
                   v-model="reference.email"
+                  autocomplete="off"
+                  spellcheck="false"
                   type="email"
                   maxlength="255"
                   :class="input"
@@ -1067,7 +1086,7 @@ const empty = 'text-base text-slate-600';
         >
           <LoaderCircle v-if="saving" class="h-4 w-4 animate-spin" />
           <Save v-else class="h-4 w-4" />
-          {{ saving ? 'Guardando...' : 'Guardar CV' }}
+          {{ saving ? 'Guardando…' : 'Guardar CV' }}
         </button>
       </div>
 
@@ -1102,7 +1121,7 @@ const empty = 'text-base text-slate-600';
             <Upload v-else class="h-3.5 w-3.5" />
             {{
               uploading && uploadType === section.tipo
-                ? 'Subiendo...'
+                ? 'Subiendo…'
                 : section.button
             }}
           </button>

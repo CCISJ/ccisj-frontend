@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
 
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 
 import { storeToRefs } from 'pinia';
 
 import logoBlanco from '@/assets/CCISJ logo sin fondo - Letras blancas.png';
+import { lockScroll } from '@/composables/useScrollLock';
 import {
   Bell,
   Briefcase,
@@ -245,6 +246,36 @@ async function handleLogout() {
 // En pantallas chicas el panel se cierra al navegar.
 watch(() => route.fullPath, ui.closeSidebar);
 
+/**
+ * Con el menú abierto en el celular: la página de atrás no scrollea y
+ * Escape lo cierra, como el fondo oscuro y la cruz. Entra en 300 ms con la
+ * curva de cajón y sale en 200: lo que responde a la persona no se demora.
+ */
+let releaseScroll: (() => void) | null = null;
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') ui.closeSidebar();
+}
+
+watch(
+  () => ui.sidebarOpen,
+  (open) => {
+    if (open) {
+      releaseScroll ??= lockScroll();
+      window.addEventListener('keydown', onKeydown);
+    } else {
+      releaseScroll?.();
+      releaseScroll = null;
+      window.removeEventListener('keydown', onKeydown);
+    }
+  },
+);
+
+onBeforeUnmount(() => {
+  releaseScroll?.();
+  window.removeEventListener('keydown', onKeydown);
+});
+
 onMounted(async () => {
   // El contador de avisos sin leer, para el menú. A la administración no le
   // llegan avisos: los manda.
@@ -260,20 +291,33 @@ onMounted(async () => {
 
 <template>
   <!-- Fondo oscuro detrás del panel, solo mientras está abierto en mobile -->
-  <div
-    v-if="ui.sidebarOpen"
-    class="fixed inset-0 z-40 bg-black/50 lg:hidden"
-    @click="ui.closeSidebar"
-  />
+  <Transition
+    enter-active-class="transition-opacity duration-200 ease-out"
+    enter-from-class="opacity-0"
+    leave-active-class="transition-opacity duration-200 ease-out"
+    leave-to-class="opacity-0"
+  >
+    <div
+      v-if="ui.sidebarOpen"
+      class="fixed inset-0 z-40 bg-black/50 lg:hidden"
+      @click="ui.closeSidebar"
+    />
+  </Transition>
 
   <aside
-    class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-ccisj-deep text-blanco transition-transform lg:translate-x-0"
-    :class="ui.sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+    class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-ccisj-deep text-blanco transition-transform ease-drawer motion-reduce:transition-none lg:translate-x-0"
+    :class="
+      ui.sidebarOpen
+        ? 'translate-x-0 duration-300'
+        : '-translate-x-full duration-200'
+    "
   >
     <div class="flex shrink-0 items-start justify-between gap-2 px-6 pb-4 pt-6">
       <RouterLink to="/" aria-label="Ir al inicio" class="rounded-lg">
         <img
           :src="logoBlanco"
+          width="798"
+          height="330"
           alt="Centro Comercial e Industrial de San José"
           class="h-16 w-auto"
         />
@@ -297,7 +341,10 @@ onMounted(async () => {
       </div>
     </div>
 
-    <nav aria-label="Menú principal" class="flex-1 overflow-y-auto px-4 pb-4">
+    <nav
+      aria-label="Menú principal"
+      class="flex-1 overflow-y-auto overscroll-contain px-4 pb-4"
+    >
       <p class="mb-3 px-3 text-sm font-semibold text-ccisj-mist">
         {{ sectionTitle }}
       </p>

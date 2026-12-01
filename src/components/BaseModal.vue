@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onUnmounted, useId, useTemplateRef, watch } from 'vue';
 
+import { lockScroll } from '@/composables/useScrollLock';
 import { X } from 'lucide-vue-next';
 
 type Props = {
@@ -51,10 +52,18 @@ function onKeydown(event: KeyboardEvent) {
 /** El elemento que tenía el foco al abrir, para devolvérselo al cerrar. */
 let previousFocus: HTMLElement | null = null;
 
+/** Libera el scroll de la página; existe mientras el modal está abierto. */
+let releaseScroll: (() => void) | null = null;
+
 watch(
   () => props.open,
   async (open, wasOpen) => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      releaseScroll ??= lockScroll();
+    } else {
+      releaseScroll?.();
+      releaseScroll = null;
+    }
 
     if (open) {
       window.addEventListener('keydown', onKeydown, true);
@@ -79,7 +88,7 @@ watch(
 );
 
 onUnmounted(() => {
-  document.body.style.overflow = '';
+  releaseScroll?.();
   window.removeEventListener('keydown', onKeydown, true);
 });
 </script>
@@ -119,7 +128,7 @@ onUnmounted(() => {
             aria-modal="true"
             :aria-labelledby="title || $slots.header ? titleId : undefined"
             tabindex="-1"
-            class="flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-2xl outline-none"
+            class="flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-2xl outline-none"
             :class="widthClasses[maxWidth]"
           >
             <!-- Header -->
@@ -146,7 +155,7 @@ onUnmounted(() => {
             </div>
 
             <!-- Contenido -->
-            <div class="min-h-0 flex-1 overflow-y-auto">
+            <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <slot />
             </div>
 

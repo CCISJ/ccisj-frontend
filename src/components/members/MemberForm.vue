@@ -40,7 +40,8 @@ const id = (field: string) => `socio-${props.mode}-${field}`;
 </script>
 
 <template>
-  <form class="space-y-5" @submit.prevent="emit('submit')">
+  <!-- Son datos de otra empresa: que el navegador no ofrezca los de la administración. -->
+  <form class="space-y-5" autocomplete="off" @submit.prevent="emit('submit')">
     <!-- Datos de la empresa -->
     <fieldset :class="fieldsetClass">
       <legend :class="legendClass">Datos de la empresa</legend>
@@ -85,7 +86,7 @@ const id = (field: string) => `socio-${props.mode}-${field}`;
             required
             maxlength="100"
             type="text"
-            placeholder="Ej. Supermercado, ferretería, servicios..."
+            placeholder="Ej. Supermercado, ferretería, servicios…"
             :class="inputClass"
           />
         </div>
@@ -206,6 +207,7 @@ const id = (field: string) => `socio-${props.mode}-${field}`;
           <input
             :id="id('email')"
             v-model.trim="form.email"
+            spellcheck="false"
             required
             maxlength="255"
             type="email"
@@ -300,7 +302,7 @@ const id = (field: string) => `socio-${props.mode}-${field}`;
       >
         <Save class="h-4 w-4" />
 
-        <template v-if="loading">Guardando...</template>
+        <template v-if="loading">Guardando…</template>
         <template v-else-if="mode === 'create'">Crear socio</template>
         <template v-else>Guardar cambios</template>
       </button>

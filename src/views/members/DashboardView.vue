@@ -359,7 +359,7 @@ const cardLink = 'text-sm font-medium text-ccisj-ink hover:underline';
           v-if="loading"
           class="px-5 py-8 text-center text-base text-slate-600"
         >
-          Cargando...
+          Cargando…
         </p>
 
         <p
@@ -423,7 +423,7 @@ const cardLink = 'text-sm font-medium text-ccisj-ink hover:underline';
           v-if="loading"
           class="px-5 py-8 text-center text-base text-slate-600"
         >
-          Cargando...
+          Cargando…
         </p>
 
         <p
@@ -480,7 +480,7 @@ const cardLink = 'text-sm font-medium text-ccisj-ink hover:underline';
           v-if="loading"
           class="px-5 py-8 text-center text-base text-slate-600"
         >
-          Cargando...
+          Cargando…
         </p>
 
         <p

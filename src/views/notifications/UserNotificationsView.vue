@@ -66,7 +66,7 @@ onMounted(async () => {
       class="overflow-hidden rounded-xl border border-ccisj-line bg-white shadow-card"
     >
       <div v-if="loading" class="p-10 text-center text-base text-slate-600">
-        Cargando notificaciones...
+        Cargando notificaciones…
       </div>
 
       <div
