@@ -178,7 +178,7 @@ const input =
       <h1 class="text-3xl font-bold text-slate-900">Mi perfil</h1>
 
       <p class="mt-1 text-base text-slate-600">
-        Tus datos de contacto y los rubros de los que querés recibir ofertas.
+        Tus datos de contacto y los rubros que te interesan.
       </p>
     </div>
 

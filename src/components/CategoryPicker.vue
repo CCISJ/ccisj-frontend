@@ -6,7 +6,7 @@ import { Check } from 'lucide-vue-next';
 import type { ActiveCategory } from '@/services/categoriesService';
 
 /**
- * Elige de qué categorías recibir ofertas. El valor es la lista de IDs
+ * Elige las categorías (rubros) que le interesan al postulante. El valor es la lista de IDs
  * elegidos; vacía significa "todas" (y así se guarda en el backend).
  */
 const props = defineProps<{
