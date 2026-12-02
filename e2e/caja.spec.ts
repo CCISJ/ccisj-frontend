@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import {
   ADMIN,
+  API,
   abrirArchivo,
   importe,
   iniciarSesion,
@@ -20,13 +21,17 @@ test('la administración registra un ingreso en caja, le adjunta el comprobante 
 
   // Lo que la API dice que entró este mes, antes de tocar nada. Los demás
   // recorridos también mueven la caja, pero corren de a uno.
-  const resumen = page.waitForResponse(
-    (r) => r.url().endsWith('/caja/movimientos/resumen') && r.ok(),
+  //
+  // Se le pregunta a la API directo (con la sesión de esta página) y no se
+  // espera la respuesta de la pantalla: el inicio ya pidió el resumen, y
+  // Firefox lo revalida con el ETag y recibe un 304 sin cuerpo, así que
+  // esperar un 200 colgaba la prueba.
+  const resumen = await page.request.get(`${API}/caja/movimientos/resumen`);
+  expect(resumen.ok()).toBe(true);
+  const antes = Number(
+    ((await resumen.json()) as { ingresos: number | string }).ingresos,
   );
   await page.goto('/caja');
-  const antes = Number(
-    ((await (await resumen).json()) as { ingresos: number | string }).ingresos,
-  );
 
   const ingresosDelMes = page
     .getByText('Ingresos del mes')
