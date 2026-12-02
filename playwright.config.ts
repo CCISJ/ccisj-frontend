@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
 // Tests punta a punta: la app en un navegador de verdad, contra la API de
@@ -55,17 +55,36 @@ export default defineConfig({
     // El certificado de la preproducción local es de una autoridad propia de
     // Caddy, que el navegador no conoce.
     ignoreHTTPSErrors: !!DESTINO,
-    // Un navegador ya instalado, sin descargar el de Playwright: Edge viene
-    // con Windows y Chrome está en las máquinas del CI. `E2E_CANAL` lo
-    // cambia (por ejemplo `chrome`, o `chromium` después de
-    // `pnpm exec playwright install chromium`).
-    channel: process.env.E2E_CANAL ?? (process.env.CI ? 'chrome' : 'msedge'),
     // Como la usa el cliente: los errores de fechas aparecen a las 21.
     locale: 'es-UY',
     timezoneId: 'America/Montevideo',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
+
+  // Los mismos recorridos en dos motores: Chromium (Edge y Chrome) y Firefox.
+  // `pnpm test:e2e` corre solo Chromium, como siempre;
+  // `pnpm test:e2e:firefox`, Firefox (antes, una vez:
+  // `pnpm exec playwright install firefox`). Safari (WebKit) queda afuera: en
+  // Windows no es el Safari de verdad.
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        // Un navegador ya instalado, sin descargar el de Playwright: Edge
+        // viene con Windows y Chrome está en las máquinas del CI.
+        // `E2E_CANAL` lo cambia (por ejemplo `chrome`, o `chromium` después
+        // de `pnpm exec playwright install chromium`).
+        channel:
+          process.env.E2E_CANAL ?? (process.env.CI ? 'chrome' : 'msedge'),
+      },
+    },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+  ],
 
   webServer: DESTINO
     ? []

@@ -16,6 +16,12 @@ Hace falta:
   `E2E_CANAL=chrome pnpm test:e2e`, o el de Playwright con
   `pnpm exec playwright install chromium` y `E2E_CANAL=chromium`.
 
+**En Firefox:** `pnpm test:e2e:firefox`, después de bajar el Firefox de
+Playwright una vez (`pnpm exec playwright install firefox`). En Windows,
+Smart App Control puede impedir que arranque (`browserType.launch: spawn
+UNKNOWN`): ahí se prueba en el CI, que lo corre en cada PR (job "E2E
+(Firefox)").
+
 Playwright levanta todo solo (`playwright.config.ts`) y lo apaga al terminar:
 
 | Qué | Dónde | Cómo |
@@ -55,7 +61,8 @@ El job "E2E (Playwright)" de `.github/workflows/ci.yml` los corre en cada PR
 con Chrome, contra el `main` del backend. No es un chequeo obligatorio: un PR
 que necesita un cambio del backend todavía sin mergear va a estar en rojo
 hasta que ese cambio entre. Si falla, las capturas y trazas quedan en el
-artefacto `e2e-resultados` de la corrida.
+artefacto `e2e-resultados` de la corrida. El job "E2E (Firefox)" corre los
+mismos recorridos en Firefox (artefacto `e2e-resultados-firefox`).
 
 ## Contra la preproducción
 

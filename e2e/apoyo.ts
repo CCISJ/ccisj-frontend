@@ -130,27 +130,40 @@ export async function cerrarSesion(page: Page, nombre: string) {
 }
 
 /**
- * Hace click en `boton`, que abre un archivo en una pestaña nueva con un
- * enlace firmado de Storage, y devuelve lo que contesta ese enlace.
+ * Hace click en `boton`, que abre un archivo con un enlace firmado de
+ * Storage, y devuelve lo que contesta ese enlace.
  *
- * El enlace se vuelve a pedir aparte porque la pestaña no sirve para leerlo:
- * el navegador muestra el PDF con su visor, y lo que queda en la pestaña es
- * la página del visor y no el archivo.
+ * El enlace se toma del pedido que hace el navegador y no de la pestaña,
+ * porque la pestaña no sirve para leerlo: Chromium muestra el PDF en su visor
+ * (lo que queda es la página del visor, no el archivo) y Firefox lo descarga,
+ * así que la pestaña nunca termina de cargar. Tampoco importa dónde se abre:
+ * en otra pestaña o, donde el navegador no muestra PDF, en esta (lo baja y
+ * la pantalla queda igual). Las pestañas que se abrieron se cierran.
  */
 export async function abrirArchivo(
   page: Page,
   boton: Locator,
 ): Promise<APIResponse> {
-  const pestaña = page.waitForEvent('popup');
+  const pestañas: Page[] = [];
+  const anotar = (pestaña: Page) => pestañas.push(pestaña);
+  const pedido = page
+    .context()
+    .waitForEvent('request', (request) =>
+      request.url().includes('/object/sign/'),
+    );
 
-  await boton.click();
+  page.on('popup', anotar);
 
-  const popup = await pestaña;
-  await popup.waitForURL(/\/object\/sign\//);
-  const enlace = popup.url();
-  await popup.close();
+  try {
+    await boton.click();
 
-  return page.request.get(enlace);
+    const enlace = (await pedido).url();
+
+    return await page.request.get(enlace);
+  } finally {
+    page.off('popup', anotar);
+    await Promise.all(pestañas.map((pestaña) => pestaña.close()));
+  }
 }
 
 export const DIRECTIVO = {
