@@ -37,8 +37,13 @@ export function getCandidateById(id: number) {
   return apiFetch<CandidateDetail>(`/postulantes/candidatos/${id}`);
 }
 
-export function getCandidateCvFileUrl(candidateId: number, cvId: number) {
+/** Con `descargar`, el enlace baja el PDF con su nombre (ver `openPdf`). */
+export function getCandidateCvFileUrl(
+  candidateId: number,
+  cvId: number,
+  descargar = false,
+) {
   return apiFetch<{ url: string }>(
-    `/postulantes/candidatos/${candidateId}/cvs/${cvId}/archivo`,
+    `/postulantes/candidatos/${candidateId}/cvs/${cvId}/archivo${descargar ? '?descargar=1' : ''}`,
   );
 }

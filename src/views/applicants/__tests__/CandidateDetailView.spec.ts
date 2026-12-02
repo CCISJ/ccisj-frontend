@@ -61,6 +61,8 @@ describe('CandidateDetailView', () => {
   it('abre el PDF del candidato en una pestaña sin acceso a esta', async () => {
     const tab = {
       opener: window as Window | null,
+      closed: false,
+      document: document.implementation.createHTMLDocument(''),
       location: { replace: vi.fn() },
       close: vi.fn(),
     };
@@ -73,7 +75,7 @@ describe('CandidateDetailView', () => {
     // El PDF lo subió el postulante: sin esto podría navegar esta pestaña
     // con `window.opener` (reverse tabnabbing).
     expect(tab.opener).toBeNull();
-    expect(getCandidateCvFileUrl).toHaveBeenCalledWith(12, 5);
+    expect(getCandidateCvFileUrl).toHaveBeenCalledWith(12, 5, false);
     expect(tab.location.replace).toHaveBeenCalledWith(SIGNED_URL);
   });
 

@@ -21,7 +21,7 @@ import {
   getMyApplications,
   withdrawApplication,
 } from '@/services/applicationsService';
-import { getMyCvFileUrl, openSignedFile } from '@/services/cvService';
+import { getMyCvFileUrl, openPdf } from '@/services/cvService';
 
 import { useToastStore } from '@/stores/toast';
 
@@ -129,7 +129,10 @@ const filteredApplications = computed(() => {
 /** Abre el PDF que mandó a esa postulación. */
 async function openCv(cvId: number) {
   try {
-    await openSignedFile(() => getMyCvFileUrl(cvId));
+    await openPdf(
+      (descargar) => getMyCvFileUrl(cvId, descargar),
+      'Abriendo tu CV…',
+    );
   } catch (err) {
     toast.error(err instanceof Error ? err.message : 'No se pudo abrir el CV');
   }

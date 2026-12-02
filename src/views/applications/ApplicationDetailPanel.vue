@@ -17,7 +17,7 @@ import {
 import ApplicationHistory from '@/components/ApplicationHistory.vue';
 import ApplicationStatusBadge from '@/components/ApplicationStatusBadge.vue';
 
-import { getReceivedCvFileUrl, openSignedFile } from '@/services/cvService';
+import { getReceivedCvFileUrl, openPdf } from '@/services/cvService';
 
 import { useToastStore } from '@/stores/toast';
 
@@ -117,13 +117,20 @@ const cvBlocks = computed(() => {
   ].filter((block) => block.lines.length > 0);
 });
 
-async function openCvFile(cvId: number) {
+/** El CV elegido o un certificado: cada uno avisa lo que es al abrirse. */
+async function openCvFile(cvId: number, tipo: 'CV' | 'CERTIFICADO' = 'CV') {
+  const nombre = tipo === 'CERTIFICADO' ? 'el certificado' : 'el CV';
+
   try {
-    await openSignedFile(() =>
-      getReceivedCvFileUrl(props.application.id, cvId),
+    await openPdf(
+      (descargar) =>
+        getReceivedCvFileUrl(props.application.id, cvId, descargar),
+      `Abriendo ${nombre}…`,
     );
   } catch (err) {
-    toast.error(err instanceof Error ? err.message : 'Error al abrir el CV');
+    toast.error(
+      err instanceof Error ? err.message : `No se pudo abrir ${nombre}`,
+    );
   }
 }
 
@@ -438,7 +445,7 @@ const sectionTitle = 'mb-2 text-sm font-semibold   text-slate-600';
                       type="button"
                       class="inline-flex items-center gap-1 text-base font-medium text-ccisj-ink hover:underline"
                       :aria-label="`Ver ${certificateName(file)}`"
-                      @click="openCvFile(file.id)"
+                      @click="openCvFile(file.id, 'CERTIFICADO')"
                     >
                       Ver
                       <ExternalLink class="h-3.5 w-3.5" />

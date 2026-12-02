@@ -399,12 +399,12 @@ async function handleRegister() {
           <!-- Categorías -->
           <div v-if="categories.length > 0">
             <p class="mb-1 text-base font-medium text-slate-700">
-              ¿De qué rubros querés recibir ofertas?
+              ¿Qué rubros te interesan?
             </p>
 
             <p class="mb-3 text-sm text-slate-600">
-              Tocá para marcar o desmarcar. Lo podés cambiar después en Mi
-              perfil.
+              En Ofertas laborales vas a ver primero las de estos rubros. Tocá
+              para marcar o desmarcar; lo podés cambiar después en Mi perfil.
             </p>
 
             <CategoryPicker

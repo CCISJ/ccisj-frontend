@@ -23,7 +23,7 @@ import {
   deleteMyCvFile,
   getMyCv,
   getMyCvFileUrl,
-  openSignedFile,
+  openPdf,
   saveMyCv,
   uploadMyCvFiles,
 } from '@/services/cvService';
@@ -374,7 +374,12 @@ async function onFilesSelected(event: Event, tipo: CvFileType) {
 
 async function openFile(file: CvFile) {
   try {
-    await openSignedFile(() => getMyCvFileUrl(file.id));
+    await openPdf(
+      (descargar) => getMyCvFileUrl(file.id, descargar),
+      file.tipo === 'CERTIFICADO'
+        ? 'Abriendo el certificado…'
+        : 'Abriendo tu CV…',
+    );
   } catch (err) {
     toast.error(err instanceof Error ? err.message : 'Error al abrir el PDF');
   }

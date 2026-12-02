@@ -10,9 +10,12 @@ import {
   MapPin,
   Plus,
   Search,
+  Settings2,
   Users,
   X,
 } from 'lucide-vue-next';
+
+import OfferCategoriesModal from '@/components/offers/OfferCategoriesModal.vue';
 
 import { getMyApplications } from '@/services/applicationsService';
 import { getMyCv } from '@/services/cvService';
@@ -115,6 +118,11 @@ async function loadOffers() {
     loading.value = false;
   }
 }
+
+// La administración gestiona las categorías desde acá. Al cambiar una se
+// recargan las ofertas: el filtro arma sus categorías a partir de ellas, y un
+// nombre cambiado quedaría viejo.
+const showCategoriesModal = ref(false);
 
 onMounted(() => {
   void loadOffers();
@@ -275,14 +283,24 @@ function details(offer: Offer) {
         </p>
       </div>
 
-      <RouterLink
-        v-if="isAdmin"
-        :to="{ name: 'oferta-nueva' }"
-        class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-5 font-semibold text-blanco transition hover:bg-ccisj-dark"
-      >
-        <Plus class="h-5 w-5" />
-        Publicar oferta
-      </RouterLink>
+      <div v-if="isAdmin" class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          class="flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold text-slate-700 transition hover:bg-white hover:text-ccisj-ink"
+          @click="showCategoriesModal = true"
+        >
+          <Settings2 class="h-4 w-4" />
+          Categorías
+        </button>
+
+        <RouterLink
+          :to="{ name: 'oferta-nueva' }"
+          class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ccisj px-5 font-semibold text-blanco transition hover:bg-ccisj-dark"
+        >
+          <Plus class="h-5 w-5" />
+          Publicar oferta
+        </RouterLink>
+      </div>
     </div>
 
     <!-- Filtros -->
@@ -546,5 +564,12 @@ function details(offer: Offer) {
         </li>
       </ul>
     </template>
+
+    <OfferCategoriesModal
+      v-if="isAdmin"
+      :open="showCategoriesModal"
+      @close="showCategoriesModal = false"
+      @updated="loadOffers"
+    />
   </div>
 </template>

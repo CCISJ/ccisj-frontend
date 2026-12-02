@@ -11,6 +11,7 @@ import {
   getCandidateById,
   getCandidateCvFileUrl,
 } from '@/services/applicantService';
+import { openPdf } from '@/services/cvService';
 
 import type { CandidateDetail } from '@/types/applicants.type';
 import { isCvFile } from '@/types/cv.type';
@@ -55,29 +56,19 @@ async function loadCandidate() {
 async function openCv(cvId: number) {
   if (!candidate.value || openingCv.value !== null) return;
 
-  // Abrir una pestaña en el clic evita que el navegador bloquee
-  // la apertura después de esperar la petición HTTP.
-  const tab = window.open('', '_blank');
-
-  if (!tab) {
-    pdfError.value = 'El navegador bloqueó la nueva pestaña.';
-    return;
-  }
-
-  // Sin esto, el archivo abierto (lo subió el postulante) podría navegar esta
-  // pestaña con `window.opener` (reverse tabnabbing), como en
-  // `useReceiptViewer` y `openSignedFile`.
-  tab.opener = null;
+  const candidateId = candidate.value.id;
 
   openingCv.value = cvId;
   pdfError.value = '';
 
+  // `openPdf` abre la pestaña en el clic (si no, el navegador la bloquea), le
+  // corta `window.opener` y, en un celular que no muestra PDF, lo baja.
   try {
-    const result = await getCandidateCvFileUrl(candidate.value.id, cvId);
-
-    tab.location.replace(result.url);
+    await openPdf(
+      (descargar) => getCandidateCvFileUrl(candidateId, cvId, descargar),
+      'Abriendo el CV…',
+    );
   } catch (err) {
-    tab.close();
     pdfError.value =
       err instanceof Error ? err.message : 'No se pudo abrir el CV';
   } finally {
