@@ -46,3 +46,9 @@ export async function create(data: CreateNotificationData) {
     body: JSON.stringify(data),
   });
 }
+
+export async function markAllAsRead() {
+  return apiFetch<{ count: number }>('/notificaciones/leidas', {
+    method: 'PATCH',
+  });
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 
 import { storeToRefs } from 'pinia';
 
@@ -15,6 +15,27 @@ const toast = useToastStore();
 const notificationsStore = useNotificationsStore();
 
 const { notifications, loading, unreadCount } = storeToRefs(notificationsStore);
+
+const markingAll = ref(false);
+
+async function markAllAsRead() {
+  if (markingAll.value || unreadCount.value === 0) return;
+
+  markingAll.value = true;
+
+  try {
+    await notificationsStore.markAllAsRead();
+    toast.success('Todas las notificaciones fueron marcadas como leídas');
+  } catch (error) {
+    toast.error(
+      error instanceof Error
+        ? error.message
+        : 'No se pudieron marcar las notificaciones como leídas',
+    );
+  } finally {
+    markingAll.value = false;
+  }
+}
 
 async function markAsRead(item: (typeof notifications.value)[number]) {
   if (item.leida) return;
@@ -54,11 +75,23 @@ onMounted(async () => {
         </p>
       </div>
 
-      <div
-        v-if="!loading && unreadCount > 0"
-        class="flex min-h-8 items-center justify-center rounded-full bg-green-50 px-3 text-base font-medium text-ccisj-ink"
-      >
-        {{ unreadCount }} sin leer
+      <div v-if="!loading" class="flex flex-wrap items-center gap-3">
+        <span
+          v-if="unreadCount > 0"
+          class="flex min-h-8 items-center justify-center rounded-full bg-green-50 px-3 text-base font-medium text-ccisj-ink"
+        >
+          {{ unreadCount }} sin leer
+        </span>
+
+        <button
+          type="button"
+          :disabled="markingAll || unreadCount === 0"
+          class="flex items-center gap-2 rounded-lg border border-ccisj-line bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+          @click="markAllAsRead"
+        >
+          <CheckCheck :size="18" />
+          {{ markingAll ? 'Marcando…' : 'Marcar todas como leídas' }}
+        </button>
       </div>
     </div>
 

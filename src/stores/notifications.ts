@@ -94,6 +94,11 @@ export const useNotificationsStore = defineStore('notifications', () => {
     await Promise.all([fetchMine(), fetchPendingPopups()]);
   }
 
+  async function markAllAsRead() {
+    await notificationsService.markAllAsRead();
+    await fetchMine();
+  }
+
   function onNewNotification() {
     void refreshReceivedNotifications().catch((error) => {
       console.error('Error actualizando notificaciones:', error);
@@ -171,5 +176,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
     startRealtime,
     stopRealtime,
+
+    markAllAsRead,
   };
 });

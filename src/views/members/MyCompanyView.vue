@@ -13,6 +13,7 @@ import {
   Wallet,
 } from 'lucide-vue-next';
 
+import { confirmAction } from '@/services/confirmService';
 import { feesService } from '@/services/feesService';
 import { getMyCompany, updateMyCompany } from '@/services/membersService';
 
@@ -290,9 +291,14 @@ async function handleSubmit() {
 onBeforeRouteLeave(() => {
   if (!isDirty.value) return true;
 
-  return window.confirm(
-    'Tenés cambios sin guardar en los datos de tu empresa. ¿Salir igual?',
-  );
+  return confirmAction({
+    title: 'Cambios sin guardar',
+    message:
+      'Tenés cambios sin guardar en los datos de tu empresa. ¿Salir igual?',
+    confirmText: 'Salir sin guardar',
+    cancelText: 'Seguir editando',
+    danger: true,
+  });
 });
 
 function warnBeforeUnload(event: BeforeUnloadEvent) {
