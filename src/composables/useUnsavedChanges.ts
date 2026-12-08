@@ -2,6 +2,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 import { onBeforeRouteLeave } from 'vue-router';
 
+import { confirmAction } from '@/services/confirmService';
+
 import { useAuthStore } from '@/stores/auth';
 
 /**
@@ -29,9 +31,17 @@ export function useUnsavedChanges(state: () => unknown, message: string) {
 
   // Sin sesión (tocó "Cerrar sesión" o la sesión venció) no se pregunta: la
   // sesión ya se cerró, y quedarse en la pantalla no salvaría nada.
-  onBeforeRouteLeave(
-    () => !auth.isAuthenticated || !isDirty.value || window.confirm(message),
-  );
+  onBeforeRouteLeave(() => {
+    if (!auth.isAuthenticated || !isDirty.value) return true;
+
+    return confirmAction({
+      title: 'Cambios sin guardar',
+      message,
+      confirmText: 'Salir sin guardar',
+      cancelText: 'Seguir editando',
+      danger: true,
+    });
+  });
 
   function warnBeforeUnload(event: BeforeUnloadEvent) {
     if (isDirty.value) event.preventDefault();

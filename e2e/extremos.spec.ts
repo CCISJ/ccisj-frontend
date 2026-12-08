@@ -239,17 +239,21 @@ test('Mi CV con cambios sin guardar pregunta antes de salir', async ({
 
   await page.getByLabel('Dirección').fill('Calle nueva 1234, San José');
 
-  // Dice que no: se queda, con lo escrito.
-  page.once('dialog', (dialog) => {
-    expect(dialog.message()).toContain('cambios sin guardar en tu CV');
-    void dialog.dismiss();
-  });
   await irAlInicio(page);
+
+  await expect(
+    page.getByText('Cambios sin guardar', { exact: true }),
+  ).toBeVisible();
+
+  await expect(page.getByText(/cambios sin guardar en tu CV/)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Seguir editando' }).click();
+
   await expect(page).toHaveURL(/\/mi-cv/);
+
   await expect(page.getByLabel('Dirección')).toHaveValue(
     'Calle nueva 1234, San José',
   );
 
-  // Cerrar sesión no pregunta: la sesión ya se cerró.
   await cerrarSesion(page, POSTULANTE.nombre);
 });

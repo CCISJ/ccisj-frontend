@@ -6,6 +6,7 @@ import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 import { ArrowLeft, Building2, Info, RefreshCw, Save } from 'lucide-vue-next';
 
 import { getCategories } from '@/services/categoriesService';
+import { confirmAction } from '@/services/confirmService';
 import { getMembers, isFullMember } from '@/services/membersService';
 import {
   createOffer,
@@ -416,9 +417,13 @@ function goBack() {
 onBeforeRouteLeave(() => {
   if (leaving || !isDirty.value) return true;
 
-  return window.confirm(
-    'Tenés cambios sin guardar en la oferta. ¿Salir igual?',
-  );
+  return confirmAction({
+    title: 'Cambios sin guardar',
+    message: 'Tenés cambios sin guardar en la oferta. ¿Salir igual?',
+    confirmText: 'Salir sin guardar',
+    cancelText: 'Seguir editando',
+    danger: true,
+  });
 });
 
 function warnBeforeUnload(event: BeforeUnloadEvent) {

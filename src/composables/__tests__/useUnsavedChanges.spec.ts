@@ -8,6 +8,8 @@ import { useUnsavedChanges } from '@/composables/useUnsavedChanges';
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import * as confirmService from '@/services/confirmService';
+
 import { useAuthStore } from '@/stores/auth';
 
 const form = reactive({ nombre: '' });
@@ -59,7 +61,7 @@ describe('useUnsavedChanges', () => {
   });
 
   it('sin cambios, sale sin preguntar', async () => {
-    const confirm = vi.spyOn(window, 'confirm');
+    const confirm = vi.spyOn(confirmService, 'confirmAction');
     const router = await setup();
 
     await router.push('/otra');
@@ -69,20 +71,28 @@ describe('useUnsavedChanges', () => {
   });
 
   it('con cambios sin guardar pregunta, y si dice que no se queda', async () => {
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const confirm = vi
+      .spyOn(confirmService, 'confirmAction')
+      .mockResolvedValue(false);
+
     const router = await setup();
 
     form.nombre = 'María';
     await router.push('/otra');
 
-    expect(confirm).toHaveBeenCalledWith(
-      'Tenés cambios sin guardar. ¿Salir igual?',
-    );
+    expect(confirm).toHaveBeenCalledWith({
+      title: 'Cambios sin guardar',
+      message: 'Tenés cambios sin guardar. ¿Salir igual?',
+      confirmText: 'Salir sin guardar',
+      cancelText: 'Seguir editando',
+      danger: true,
+    });
+
     expect(router.currentRoute.value.path).toBe('/mi-cv');
   });
 
   it('sin sesión (cerró la sesión) no pregunta: ya no hay nada que salvar', async () => {
-    const confirm = vi.spyOn(window, 'confirm');
+    const confirm = vi.spyOn(confirmService, 'confirmAction');
     const router = await setup({ conSesion: false });
 
     form.nombre = 'María';
@@ -93,7 +103,7 @@ describe('useUnsavedChanges', () => {
   });
 
   it('después de guardar, sale sin preguntar', async () => {
-    const confirm = vi.spyOn(window, 'confirm');
+    const confirm = vi.spyOn(confirmService, 'confirmAction');
     const router = await setup();
 
     form.nombre = 'María';

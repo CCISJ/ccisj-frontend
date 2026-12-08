@@ -105,6 +105,16 @@ async function handleReceiptSelected(event: Event) {
   }
 }
 
+function movementConcept(movement: CashMovement): string {
+  const socio = movement.pagoCuota?.socio;
+
+  if (socio && movement.concepto === `Pago de cuotas - Socio #${socio.id}`) {
+    return `Pago de cuotas - ${socio.razonSocial}`;
+  }
+
+  return movement.concepto;
+}
+
 async function loadCash() {
   loading.value = true;
 
@@ -346,7 +356,7 @@ onMounted(loadCash);
               id="cash-concepto"
               v-model="filters.buscar"
               type="search"
-              placeholder="Buscar por concepto"
+              placeholder="Buscar por concepto o socio"
               class="min-h-11 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-base text-slate-900 outline-none transition focus:border-ccisj"
             />
           </div>
@@ -534,7 +544,7 @@ onMounted(loadCash);
 
               <td class="px-5 py-3.5">
                 <p class="text-base font-medium text-slate-800">
-                  {{ movement.concepto }}
+                  {{ movementConcept(movement) }}
                 </p>
 
                 <p

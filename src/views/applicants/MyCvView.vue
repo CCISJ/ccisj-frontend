@@ -16,6 +16,8 @@ import {
   Upload,
 } from 'lucide-vue-next';
 
+import ConfirmModal from '@/components/ConfirmModal.vue';
+
 import {
   CV_MAX_FILES_PER_UPLOAD,
   CV_MAX_FILE_MB,
@@ -385,15 +387,39 @@ async function openFile(file: CvFile) {
   }
 }
 
-async function removeFile(file: CvFile) {
-  if (!window.confirm(`¿Eliminar "${file.nombreArchivo ?? 'PDF'}"?`)) return;
+const fileToRemove = ref<CvFile | null>(null);
+const removingFile = ref(false);
+
+function removeFile(file: CvFile) {
+  fileToRemove.value = file;
+}
+
+function cancelRemoveFile() {
+  if (removingFile.value) return;
+
+  fileToRemove.value = null;
+}
+
+async function confirmRemoveFile() {
+  const file = fileToRemove.value;
+
+  if (!file || removingFile.value) return;
+
+  removingFile.value = true;
 
   try {
     await deleteMyCvFile(file.id);
     files.value = files.value.filter((item) => item.id !== file.id);
+
     toast.success(isCvFile(file) ? 'CV eliminado' : 'Certificado eliminado');
+
+    fileToRemove.value = null;
   } catch (err) {
-    toast.error(err instanceof Error ? err.message : 'Error al eliminar el CV');
+    toast.error(
+      err instanceof Error ? err.message : 'Error al eliminar el archivo',
+    );
+  } finally {
+    removingFile.value = false;
   }
 }
 
@@ -1194,5 +1220,16 @@ const empty = 'text-base text-slate-600';
         </ul>
       </section>
     </template>
+    <ConfirmModal
+      :open="fileToRemove !== null"
+      title="Eliminar archivo"
+      :message="`¿Seguro que querés eliminar '${fileToRemove?.nombreArchivo ?? 'PDF'}'? Esta acción no se puede deshacer.`"
+      confirm-text="Eliminar"
+      cancel-text="Cancelar"
+      :danger="true"
+      :loading="removingFile"
+      @confirm="confirmRemoveFile"
+      @cancel="cancelRemoveFile"
+    />
   </div>
 </template>
